@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-primary: #08547A;
+  --color-brand-primary-dark: #06405E;
+  --color-brand-primary-light: #EBF5FA;
+
+  --color-brand-secondary: #38B6E8;
+  --color-brand-secondary-light: #E6F7FD;
+
+  --color-brand-accent: #F2541B;
+  --color-brand-accent-dark: #D9440E;
+  --color-brand-accent-light: #FFF1EC;
+
+  --color-brand-green: #167F2E;
+  --color-brand-green-light: #EAF7ED;
+
+  --font-heading: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #08547a;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle motion only; respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,74 @@
+"use client";
+
+import React, { useState } from "react";
+import { ChevronDown, Code2, FileQuestion, MonitorPlay, Wrench } from "lucide-react";
+import type { CourseModule } from "@/data/courses";
+
+const typeIcon = {
+  video: MonitorPlay,
+  simulation: Code2,
+  project: Wrench,
+  quiz: FileQuestion,
+};
+
+export function CurriculumAccordion({ modules }: { modules: CourseModule[] }) {
+  const [openModuleId, setOpenModuleId] = useState<string | null>(modules[0]?.id ?? null);
+
+  return (
+    <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      {modules.map((mod) => {
+        const isOpen = openModuleId === mod.id;
+        return (
+          <div key={mod.id}>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 cursor-pointer"
+            >
+              <div>
+                <h3 className="font-heading text-sm font-bold text-slate-900 sm:text-base">
+                  {mod.title}
+                </h3>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  {mod.lessons.length} lessons • {mod.duration}
+                </p>
+              </div>
+              <ChevronDown
+                className={`h-5 w-5 shrink-0 text-[#08547A] transition-transform duration-150 ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {isOpen && (
+              <ul className="border-t border-slate-100 bg-slate-50/70 divide-y divide-slate-100">
+                {mod.lessons.map((lesson) => {
+                  const Icon = typeIcon[lesson.type];
+                  return (
+                    <li
+                      key={lesson.title}
+                      className="flex items-center justify-between gap-3 px-5 py-3 text-sm"
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <Icon className="h-4 w-4 shrink-0 text-[#08547A]" aria-hidden="true" />
+                        <span className="truncate text-slate-800">{lesson.title}</span>
+                        {lesson.isPreview && (
+                          <span className="shrink-0 rounded-full bg-[#E6F7FD] px-2 py-0.5 text-[11px] font-semibold text-[#08547A]">
+                            Free Preview
+                          </span>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-xs text-slate-500">{lesson.duration}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
