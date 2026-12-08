@@ -15,40 +15,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract tested version 0.2.0
+        run: unzip -q STEMBotica-v0.2.0.zip -d release-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: release-source/package-lock.json
       - uses: actions/configure-pages@v5
-      - name: Prepare static export
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('next.config.ts')
-          s = p.read_text().replace('const nextConfig: NextConfig = {', 'const nextConfig: NextConfig = {\n  output: "export",\n  trailingSlash: true,\n  basePath: "/STEMBotica",')
-          p.write_text(s)
-          for name in ['sitemap.ts', 'robots.ts']:
-              p = Path('src/app') / name
-              p.write_text(p.read_text() + '\nexport const dynamic = "force-static";\n')
-          p = Path('src/app/courses/page.tsx')
-          s = p.read_text()
-          a = s.index('export default async function')
-          b = s.index('  return (', a)
-          p.write_text((s[:a] + 'export default function CoursesPage() {\n' + s[b:]).replace(' initialQuery={initialQuery}', ''))
-          p = Path('src/components/courses/CoursesCatalogClient.tsx')
-          s = p.read_text().replace('useMemo, useState', 'useEffect, useMemo, useState').replace('const [search, setSearch] = useState(initialQuery);', 'const [search, setSearch] = useState(initialQuery);\n  useEffect(() => { setSearch(new URLSearchParams(window.location.search).get("q") ?? initialQuery); }, [initialQuery]);')
-          p.write_text(s)
-          for p in Path('src').rglob('*'):
-              if p.suffix in {'.ts', '.tsx', '.css'}:
-                  s = p.read_text()
-                  if '/images/' in s:
-                      p.write_text(s.replace('/images/', '/STEMBotica/images/'))
-          PY
       - run: npm ci
+        working-directory: release-source
       - run: npm run build
+        working-directory: release-source
+        env:
+          NEXT_PUBLIC_BASE_PATH: /STEMBotica
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: release-source/out
   deploy:
     needs: build
     runs-on: ubuntu-latest
