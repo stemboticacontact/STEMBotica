@@ -110,7 +110,7 @@ export function SiteFooter() {
               </li>
             </ul>
             <div className="mt-4 rounded-xl border border-[#A8C6B0]/30 bg-[#102D27]/60 p-3 text-xs text-slate-200">
-              {t.footer.affiliationNote}
+              {siteConfig.brandTagline}
             </div>
           </div>
         </div>

@@ -36,7 +36,6 @@ export const en: LocaleDictionary = {
     legalTitle: "Policies & Legal",
     backToMainSite: "Back to main site (stembotica.co.in)",
     rights: "STEMBotica. All rights reserved.",
-    affiliationNote: "Create. Learn. Innovate.",
   },
   whatsapp: {
     tooltip: "Chat on WhatsApp",

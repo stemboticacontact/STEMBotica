@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="border-b border-slate-200 bg-[#EAF0E9] text-xs text-slate-700">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
           <p className="min-w-0 truncate font-medium text-[#183D35]">
-            {siteConfig.affiliation}
+            {siteConfig.brandTagline}
           </p>
           <a
             href={siteConfig.mainSiteUrl}

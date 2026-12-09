@@ -35,7 +35,6 @@ export interface LocaleDictionary {
     legalTitle: string;
     backToMainSite: string;
     rights: string;
-    affiliationNote: string;
   };
   whatsapp: {
     tooltip: string;

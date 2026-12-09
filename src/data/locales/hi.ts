@@ -41,7 +41,6 @@ export const hi: LocaleDictionary = {
     legalTitle: "नियम और नीतियां",
     backToMainSite: "मुख्य वेबसाइट (stembotica.co.in)",
     rights: "STEMBotica. सर्वाधिकार सुरक्षित।",
-    affiliationNote: "बनाएँ। सीखें। नवाचार करें।",
   },
   whatsapp: {
     tooltip: "WhatsApp पर बात करें",

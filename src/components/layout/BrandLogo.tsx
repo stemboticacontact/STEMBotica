@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/data/site";
 
 /**
  * ============================================================================
@@ -45,7 +46,7 @@ export function BrandLogo({
               inverted ? "text-slate-300" : "text-slate-500"
             }`}
           >
-            Create Learn Innovate
+            {siteConfig.brandTagline}
           </span>
         )}
       </div>

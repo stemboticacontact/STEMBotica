@@ -3,7 +3,7 @@ export const siteConfig = {
   subdomainUrl: "https://learn.stembotica.co.in",
   mainSiteUrl: "https://stembotica.co.in",
   tagline: "Learn Robotics, IoT, Arduino, Coding & AI by Building Real Projects",
-  affiliation: "Create. Learn. Innovate.",
+  brandTagline: "From Roots to Rockets",
   location: {
     city: "Muradnagar, Ghaziabad",
     state: "Uttar Pradesh",
