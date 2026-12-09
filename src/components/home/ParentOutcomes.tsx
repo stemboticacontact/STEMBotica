@@ -11,10 +11,10 @@ const outcomes = [
 
 export function ParentOutcomes() {
   return (
-    <section className="border-y border-slate-200 bg-[#EBF5FA]/60 py-12 md:py-20">
+    <section className="border-y border-slate-200 bg-[#EAF0E9]/60 py-12 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#08547A]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">
             For Parents
           </p>
           <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -28,7 +28,7 @@ export function ParentOutcomes() {
           <ul className="mt-6 space-y-3">
             {outcomes.map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-sm text-slate-800 sm:text-base">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#167F2E]" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#246447]" aria-hidden="true" />
                 <span>{point}</span>
               </li>
             ))}
@@ -47,7 +47,7 @@ export function ParentOutcomes() {
         <div className="lg:col-span-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1EC] text-[#F2541B]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E4] text-[#C44D08]">
                 <Lightbulb className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-3 font-heading text-base font-bold text-slate-900">
@@ -59,7 +59,7 @@ export function ParentOutcomes() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF5FA] text-[#08547A]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                 <Lightbulb className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-3 font-heading text-base font-bold text-slate-900">

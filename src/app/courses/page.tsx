@@ -9,14 +9,7 @@ export const metadata: Metadata = {
     "Explore project-based online courses in Robotics, IoT, Arduino, Python Coding, and AI for Class 4–12 students. Filter by level, class range, and Course + Kit bundles.",
 };
 
-export default async function CoursesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
-  const params = await searchParams;
-  const initialQuery = params.q ?? "";
-
+export default function CoursesPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: "Courses" }]} />
@@ -25,12 +18,11 @@ export default async function CoursesPage({
           STEM, Robotics &amp; Coding Courses
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
-          Filter by topic, class range, or hardware kit option. All prices and ratings shown are
-          sample placeholder data.
+          Filter by topic, class range, or hardware kit option. Course fees are indicative during this preview.
         </p>
       </div>
 
-      <CoursesCatalogClient courses={coursesData} initialQuery={initialQuery} />
+      <CoursesCatalogClient courses={coursesData} />
     </section>
   );
 }

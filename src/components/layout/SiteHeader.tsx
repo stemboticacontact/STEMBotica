@@ -19,17 +19,17 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Top utility bar with KIET affiliation & link back to stembotica.co.in */}
-      <div className="border-b border-slate-200 bg-[#EBF5FA] text-xs text-slate-700">
+      {/* Top utility bar with brand tagline & link back to stembotica.co.in */}
+      <div className="border-b border-slate-200 bg-[#EAF0E9] text-xs text-slate-700">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
-          <p className="min-w-0 truncate font-medium text-[#08547A]">
+          <p className="min-w-0 truncate font-medium text-[#183D35]">
             {siteConfig.affiliation}
           </p>
           <a
             href={siteConfig.mainSiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#08547A] hover:text-[#F2541B] transition-colors"
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#183D35] hover:text-[#C44D08] transition-colors"
           >
             <span>{t.nav.backToMainSite}</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -53,8 +53,8 @@ export function SiteHeader() {
                   href={item.href}
                   className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-[#EBF5FA] font-semibold text-[#08547A]"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-[#08547A]"
+                      ? "bg-[#EAF0E9] font-semibold text-[#183D35]"
+                      : "text-slate-700 hover:bg-slate-100 hover:text-[#183D35]"
                   }`}
                 >
                   {t.nav[item.key]}
@@ -73,7 +73,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search courses"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#08547A] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35] cursor-pointer"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -81,11 +81,11 @@ export function SiteHeader() {
             <Link
               href="/cart"
               aria-label={`${t.nav.cart} (${cartCount} items)`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#08547A]"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35]"
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2541B] px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B84B0B] px-1 text-[10px] font-bold text-white">
                   {cartCount}
                 </span>
               )}
@@ -93,7 +93,7 @@ export function SiteHeader() {
 
             <Link
               href="/login"
-              className="hidden sm:inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#08547A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#06405E]"
+              className="hidden sm:inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#183D35] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#102D27]"
             >
               <User className="h-4 w-4" aria-hidden="true" />
               <span>{t.nav.login}</span>

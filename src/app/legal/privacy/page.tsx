@@ -34,11 +34,11 @@ export default function PrivacyPage() {
         </section>
 
         {/* Dedicated Parental Consent Section */}
-        <section className="rounded-2xl border border-[#BBDFF0] bg-[#EBF5FA] p-6">
+        <section className="rounded-2xl border border-[#A8C6B0] bg-[#EAF0E9] p-6">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#08547A]" aria-hidden="true" />
+            <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#183D35]" aria-hidden="true" />
             <div>
-              <h2 className="font-heading text-lg font-bold text-[#08547A]">
+              <h2 className="font-heading text-lg font-bold text-[#183D35]">
                 2. Children&apos;s Data &amp; Parental Consent (Placeholder — Review Required)
               </h2>
               <p className="mt-2 text-sm text-slate-700">

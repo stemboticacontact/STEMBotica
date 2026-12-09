@@ -5,7 +5,7 @@ export function FinalCtaSection() {
   return (
     <section className="py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#08547A] px-6 py-10 text-white shadow-md sm:px-10 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div className="rounded-3xl bg-[#183D35] px-6 py-10 text-white shadow-md sm:px-10 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="max-w-2xl">
             <h2 className="font-heading text-2xl font-bold sm:text-3xl">
               Ready to Start Your Child&apos;s First Robotics or Coding Project?
@@ -24,7 +24,7 @@ export function FinalCtaSection() {
               href="/for-schools"
               variant="outline"
               size="lg"
-              className="border-white/40 bg-white/10 text-white hover:bg-white hover:text-[#08547A]"
+              className="border-white/40 bg-white/10 text-white hover:bg-white hover:text-[#183D35]"
             >
               Request School Batch
             </Button>

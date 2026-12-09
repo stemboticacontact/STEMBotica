@@ -103,7 +103,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 42,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#08547A] to-[#38B6E8]",
+    thumbnailBg: "from-[#183D35] to-[#A8C6B0]",
     thumbnailLabel: "Arduino + LDR Circuit",
     projectsBuilt: [
       "Blinking Traffic Signal Controller",
@@ -129,7 +129,7 @@ export const coursesData: CourseItem[] = [
     ],
     trainer: {
       name: "[Trainer Name Placeholder]",
-      role: "Robotics & Embedded Systems Mentor, STEMBotica (KIET Campus)",
+      role: "Robotics & Embedded Systems Mentor, STEMBotica",
       bio: "[Add real bio here] — Mentors school students across NCR & UP in Arduino prototyping and hands-on STEM labs.",
     },
     modules: [
@@ -208,7 +208,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 29,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#F2541B] to-[#F59E0B]",
+    thumbnailBg: "from-[#F47719] to-[#F59E0B]",
     thumbnailLabel: "PWM & Colour Mixing",
     projectsBuilt: [
       "Breathing Sunset Night Light",
@@ -292,7 +292,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 36,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#06405E] to-[#167F2E]",
+    thumbnailBg: "from-[#102D27] to-[#246447]",
     thumbnailLabel: "Wi-Fi Smart Home IoT",
     projectsBuilt: [
       "Wi-Fi LED Control Dashboard",
@@ -316,7 +316,7 @@ export const coursesData: CourseItem[] = [
     trainer: {
       name: "[Trainer Name Placeholder]",
       role: "IoT Curriculum Lead, STEMBotica",
-      bio: "[Add real bio here] — Builds student-safe IoT curricula with KIET mentorship support.",
+      bio: "[Add real bio here] — Builds student-safe IoT curricula.",
     },
     modules: [
       {
@@ -378,7 +378,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 54,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#08547A] to-[#0F172A]",
+    thumbnailBg: "from-[#183D35] to-[#0F172A]",
     thumbnailLabel: "2WD Obstacle Rover",
     projectsBuilt: [
       "Motor Direction & Speed Test Bench",
@@ -455,7 +455,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 38,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#167F2E] to-[#38B6E8]",
+    thumbnailBg: "from-[#246447] to-[#A8C6B0]",
     thumbnailLabel: "Python Mini-Projects",
     projectsBuilt: [
       "Interactive Quiz Game with Score Tracker",
@@ -534,7 +534,7 @@ export const coursesData: CourseItem[] = [
     reviewCountPlaceholder: 24,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
-    thumbnailBg: "from-[#08547A] to-[#6366F1]",
+    thumbnailBg: "from-[#183D35] to-[#6366F1]",
     thumbnailLabel: "Machine Learning Lab",
     projectsBuilt: [
       "Teachable Webcam Rock-Paper-Scissors Classifier",

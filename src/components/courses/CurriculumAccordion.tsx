@@ -35,7 +35,7 @@ export function CurriculumAccordion({ modules }: { modules: CourseModule[] }) {
                 </p>
               </div>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#08547A] transition-transform duration-150 ${
+                className={`h-5 w-5 shrink-0 text-[#183D35] transition-transform duration-150 ${
                   isOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
@@ -52,11 +52,11 @@ export function CurriculumAccordion({ modules }: { modules: CourseModule[] }) {
                       className="flex items-center justify-between gap-3 px-5 py-3 text-sm"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <Icon className="h-4 w-4 shrink-0 text-[#08547A]" aria-hidden="true" />
-                        <span className="truncate text-slate-800">{lesson.title}</span>
+                        <Icon className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
+                        <span className="break-words text-slate-800">{lesson.title}</span>
                         {lesson.isPreview && (
-                          <span className="shrink-0 rounded-full bg-[#E6F7FD] px-2 py-0.5 text-[11px] font-semibold text-[#08547A]">
-                            Free Preview
+                          <span className="shrink-0 rounded-full bg-[#EDF3EB] px-2 py-0.5 text-[11px] font-semibold text-[#183D35]">
+                            Planned preview
                           </span>
                         )}
                       </div>

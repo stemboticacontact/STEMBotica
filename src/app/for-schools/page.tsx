@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Building2, GraduationCap, Percent, Wrench } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SchoolBatchForm } from "@/components/schools/SchoolBatchForm";
 import { BatchCodeVerifier } from "@/components/schools/BatchCodeVerifier";
@@ -43,7 +44,7 @@ export default function ForSchoolsPage() {
       <Breadcrumb items={[{ label: "For Schools" }]} />
 
       <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#F2541B]">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
           School Partnerships • NCR, UP &amp; Uttarakhand
         </p>
         <h1 className="mt-1 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
@@ -51,11 +52,11 @@ export default function ForSchoolsPage() {
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
           STEMBotica works with schools across Ghaziabad, NCR, Uttar Pradesh, and Uttarakhand to run
-          structured student batches, lab workshops, and teacher upskilling — backed by our
-          affiliation with KIET Group of Institutions.
+          structured student batches, lab workshops, and teacher upskilling.
         </p>
       </div>
 
+      <div className="mt-5"><Button href="#school-enquiry">Explore School Demo Enquiry</Button></div>
       {/* 4 Offerings */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {schoolOfferings.map((item) => {
@@ -65,7 +66,7 @@ export default function ForSchoolsPage() {
               key={item.title}
               className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
             >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF5FA] text-[#08547A]">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-heading text-base font-bold text-slate-900">
@@ -97,7 +98,7 @@ export default function ForSchoolsPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div id="school-enquiry" className="scroll-mt-24 lg:col-span-7">
           <SchoolBatchForm />
         </div>
       </div>

@@ -20,9 +20,9 @@ const reasons = [
     icon: Languages,
   },
   {
-    title: "Expert STEM Mentors (KIET Ecosystem)",
+    title: "Guided STEM Learning",
     description:
-      "Courses designed by trainers connected with KIET Group of Institutions, Muradnagar, Ghaziabad.",
+      "Step-by-step project guidance helps learners build confidence independently.",
     icon: GraduationCap,
   },
   {
@@ -32,7 +32,7 @@ const reasons = [
     icon: ShieldCheck,
   },
   {
-    title: "Verified Completion Certificates",
+    title: "Completion Certificates",
     description:
       "Students receive a STEMBotica certificate upon finishing project checkpoints for school portfolios.",
     icon: Award,
@@ -44,7 +44,7 @@ export function WhyStembotica() {
     <section className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#F2541B]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
             Why Parents &amp; Students Choose Us
           </p>
           <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -58,9 +58,9 @@ export function WhyStembotica() {
             return (
               <div
                 key={reason.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#38B6E8]"
+                className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#A8C6B0]"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF5FA] text-[#08547A]">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-heading text-base font-bold text-slate-900 sm:text-lg">

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import type { CourseCategory, CourseItem, CourseLevel } from "@/data/courses";
 import { CourseCard } from "./CourseCard";
@@ -38,6 +38,12 @@ export function CoursesCatalogClient({
   const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setSearch(params.get("q") ?? initialQuery);
+    const value = params.get("class");
+    if (value && CLASS_RANGES.some(range => range === value)) setClassRange(value);
+  }, [initialQuery]);
 
   const resetFilters = () => {
     setSearch("");
@@ -124,7 +130,7 @@ export function CoursesCatalogClient({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by topic, project, or class (e.g. Arduino, IoT, Python)..."
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#08547A] focus:bg-white focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#183D35] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -135,7 +141,7 @@ export function CoursesCatalogClient({
               aria-expanded={mobileFiltersOpen}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50 md:hidden cursor-pointer"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#08547A]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#183D35]" />
               <span>Filters</span>
             </button>
 
@@ -146,7 +152,7 @@ export function CoursesCatalogClient({
               id="course-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 focus:border-[#08547A] focus:outline-none"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 focus:border-[#183D35] focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -168,8 +174,8 @@ export function CoursesCatalogClient({
                 aria-pressed={active}
                 className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
                   active
-                    ? "bg-[#08547A] text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-[#EBF5FA] hover:text-[#08547A]"
+                    ? "bg-[#183D35] text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-[#EAF0E9] hover:text-[#183D35]"
                 }`}
               >
                 {cat}
@@ -238,7 +244,7 @@ export function CoursesCatalogClient({
 
           <div>
             <label htmlFor="filter-price" className="block text-xs font-semibold text-slate-600">
-              Price Range (Placeholder)
+              Indicative Price Range
             </label>
             <select
               id="filter-price"
@@ -259,13 +265,13 @@ export function CoursesCatalogClient({
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
         <p>
           Showing <span className="font-semibold text-slate-900">{filtered.length}</span> of{" "}
-          {courses.length} sample courses
+          {courses.length} courses
         </p>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#08547A] hover:text-[#F2541B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#183D35] hover:text-[#C44D08] cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Clear all filters
@@ -285,7 +291,7 @@ export function CoursesCatalogClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#08547A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#06405E] cursor-pointer"
+            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#183D35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#102D27] cursor-pointer"
           >
             Reset Filters
           </button>

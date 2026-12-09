@@ -59,7 +59,7 @@ export function MobileDrawer({
                 <Link
                   href={item.href}
                   onClick={onClose}
-                  className="flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-base font-medium text-slate-800 transition-colors hover:bg-[#EBF5FA] hover:text-[#08547A]"
+                  className="flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-base font-medium text-slate-800 transition-colors hover:bg-[#EAF0E9] hover:text-[#183D35]"
                 >
                   {t.nav[item.key]}
                 </Link>
@@ -74,11 +74,11 @@ export function MobileDrawer({
               className="flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
               <span className="inline-flex items-center gap-2">
-                <ShoppingCart className="h-4 w-4 text-[#08547A]" />
+                <ShoppingCart className="h-4 w-4 text-[#183D35]" />
                 {t.nav.cart}
               </span>
               {cartCount > 0 && (
-                <span className="rounded-full bg-[#F2541B] px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="rounded-full bg-[#B84B0B] px-2 py-0.5 text-xs font-semibold text-white">
                   {cartCount}
                 </span>
               )}
@@ -89,14 +89,14 @@ export function MobileDrawer({
               onClick={onClose}
               className="flex min-h-11 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
-              <User className="h-4 w-4 text-[#08547A]" />
+              <User className="h-4 w-4 text-[#183D35]" />
               {t.nav.dashboard}
             </Link>
 
             <Link
               href="/login"
               onClick={onClose}
-              className="flex min-h-11 items-center justify-center rounded-xl bg-[#08547A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#06405E]"
+              className="flex min-h-11 items-center justify-center rounded-xl bg-[#183D35] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#102D27]"
             >
               {t.nav.login}
             </Link>
@@ -113,7 +113,7 @@ export function MobileDrawer({
             href={siteConfig.mainSiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#08547A] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#183D35] hover:underline"
           >
             {t.nav.backToMainSite}
             <ExternalLink className="h-3.5 w-3.5" />

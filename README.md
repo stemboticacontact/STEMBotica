@@ -35,7 +35,7 @@ All content lives in `src/data/`:
 - **`src/data/kits.ts`**: Edit standalone kits and Course + Kit bundles.
 - **`src/data/faqs.ts`**: Edit Home page FAQ accordion questions & answers.
 - **`src/data/testimonials.ts`**: Replace placeholder parent/student/teacher quotes.
-- **`src/data/schools.ts`**: Replace partner school placeholders and sample batch codes (`SCHOOL20`, `KIET10`).
+- **`src/data/schools.ts`**: Replace partner school placeholders and sample batch codes (`SCHOOL20`, `STEM10`).
 - **`src/data/site.ts`**: Update contact phone, email, Muradnagar/Ghaziabad address, social URLs, and `[WhatsApp number]`.
 - **`src/data/locales/en.ts` & `src/data/locales/hi.ts`**: Expand English and Hindi (Devanagari) UI strings.
 
@@ -63,3 +63,12 @@ This project is isolated from the main company website (`https://stembotica.co.i
 
 - **Vercel**: Connect this repository, keep framework preset as **Next.js**, then add `learn.stembotica.co.in` under *Project Settings → Domains* and point a `CNAME` record (`learn` → `cname.vercel-dns.com`).
 - **Netlify**: Connect this repository with Next.js runtime enabled (`npm run build`), then add `learn.stembotica.co.in` under *Domain Management* and point the `learn` `CNAME` record.
+
+## Version 0.2.0 — UI/UX refresh
+- Forest green, warm ivory and orange visual identity, with the original logo preserved.
+- AI-generated hero and project concept imagery (not actual student photography), compressed as WebP.
+- Class-based learning pathways, illustrated course cards and project gallery; sample social proof removed.
+- All previous institutional name references removed from current source and public UI; original versions remain in Git history.
+- Static export: `NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build`. GitHub Pages deploys the export on main.
+- The platform remains a preview: prices, learning content, login, payments and enquiry submission are not production services.
+- Visual smoke test: install Python Playwright and Chromium, serve the export at /STEMBotica/ and run `python scripts/smoke.py`.

@@ -3,10 +3,10 @@ import React from "react";
 type BadgeVariant = "primary" | "secondary" | "accent" | "green" | "neutral";
 
 const badgeVariants: Record<BadgeVariant, string> = {
-  primary: "bg-[#EBF5FA] text-[#08547A] border-[#BBDFF0]",
-  secondary: "bg-[#E6F7FD] text-[#05668D] border-[#B6E6FA]",
-  accent: "bg-[#FFF1EC] text-[#C23B0A] border-[#FAD0C0]",
-  green: "bg-[#EAF7ED] text-[#167F2E] border-[#BCE3C5]",
+  primary: "bg-[#EAF0E9] text-[#183D35] border-[#A8C6B0]",
+  secondary: "bg-[#EDF3EB] text-[#05668D] border-[#B6E6FA]",
+  accent: "bg-[#FFF1E4] text-[#C23B0A] border-[#FAD0C0]",
+  green: "bg-[#EAF3E9] text-[#246447] border-[#A8C6B0]",
   neutral: "bg-slate-100 text-slate-700 border-slate-200",
 };
 

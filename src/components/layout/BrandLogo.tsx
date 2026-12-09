@@ -20,11 +20,11 @@ export function BrandLogo({
   return (
     <Link
       href="/"
-      className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08547A]"
+      className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D35]"
       aria-label="STEMBotica Learn Home"
     >
       <Image
-        src="/images/stembotica-logo.png"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/stembotica-logo.png`}
         alt="STEMBotica Mascot Logo"
         width={38}
         height={48}
@@ -34,10 +34,10 @@ export function BrandLogo({
       <div className="flex flex-col leading-none">
         <span
           className={`font-heading text-lg font-bold tracking-tight sm:text-xl ${
-            inverted ? "text-white" : "text-[#08547A]"
+            inverted ? "text-white" : "text-[#183D35]"
           }`}
         >
-          STEM<span className="text-[#F2541B]">Botica</span>
+          STEM<span className="ml-0.5 text-[#F47719]">Botica</span>
         </span>
         {showSubdomainBadge && (
           <span
@@ -45,7 +45,7 @@ export function BrandLogo({
               inverted ? "text-slate-300" : "text-slate-500"
             }`}
           >
-            learn.stembotica.co.in
+            Create Learn Innovate
           </span>
         )}
       </div>

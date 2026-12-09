@@ -53,7 +53,7 @@ export function SearchModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
-          <Search className="h-5 w-5 shrink-0 text-[#08547A]" aria-hidden="true" />
+          <Search className="h-5 w-5 shrink-0 text-[#183D35]" aria-hidden="true" />
           <input
             type="search"
             autoFocus
@@ -87,7 +87,7 @@ export function SearchModal({
                   <Link
                     href={`/courses/${course.slug}`}
                     onClick={onClose}
-                    className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#EBF5FA]"
+                    className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#EAF0E9]"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-slate-900">
@@ -98,7 +98,7 @@ export function SearchModal({
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="text-xs font-semibold text-[#08547A]">
+                      <span className="text-xs font-semibold text-[#183D35]">
                         {formatINR(course.priceCourseOnly)}
                       </span>
                       <ArrowRight className="h-4 w-4 text-slate-400" />
@@ -114,7 +114,7 @@ export function SearchModal({
           <Link
             href={query.trim() ? `/courses?q=${encodeURIComponent(query.trim())}` : "/courses"}
             onClick={onClose}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#08547A] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#183D35] hover:underline"
           >
             Browse all courses in catalogue
             <ArrowRight className="h-3.5 w-3.5" />

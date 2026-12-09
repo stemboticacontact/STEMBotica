@@ -5,7 +5,7 @@ import { FeaturedCourses } from "@/components/home/FeaturedCourses";
 import { CourseKitExplainer } from "@/components/home/CourseKitExplainer";
 import { WhyStembotica } from "@/components/home/WhyStembotica";
 import { ParentOutcomes } from "@/components/home/ParentOutcomes";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { ProjectGallery } from "@/components/home/ProjectGallery";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -24,7 +24,7 @@ export default function HomePage() {
       <CourseKitExplainer />
       <WhyStembotica />
       <ParentOutcomes />
-      <TestimonialsSection />
+      <ProjectGallery />
       <HomeFaqSection />
       <FinalCtaSection />
     </>

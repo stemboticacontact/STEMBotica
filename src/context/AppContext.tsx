@@ -45,7 +45,7 @@ const LANG_STORAGE_KEY = "stembotica_learn_lang_v1";
  * // TODO: Replace with server-validated promo & school batch code lookup later.
  */
 const MOCK_COUPONS: Record<string, { percent: number; label: string }> = {
-  KIET10: { percent: 10, label: "KIET Campus Partner (10% off)" },
+  STEM10: { percent: 10, label: "STEMBotica Partner (10% off)" },
   SCHOOL20: { percent: 20, label: "Partner School Batch Code (20% off)" },
   STEM15: { percent: 15, label: "Welcome STEM Discount (15% off)" },
 };
@@ -157,7 +157,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!match) {
       return {
         valid: false,
-        message: `Code "${normalized}" is not valid. Try sample code SCHOOL20 or KIET10.`,
+        message: `Code "${normalized}" is not valid. Try sample code SCHOOL20 or STEM10.`,
         percent: 0,
       };
     }

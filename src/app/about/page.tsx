@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, Compass, MapPin, Target, Users } from "lucide-react";
+import { Building2, Compass, MapPin, Target } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
@@ -7,53 +7,31 @@ import { Button } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "About STEMBotica",
   description:
-    "Learn about STEMBotica — a STEM and robotics education initiative based in Muradnagar, Ghaziabad, affiliated with KIET Group of Institutions.",
+    "Learn about STEMBotica — a STEM and robotics education initiative based in Muradnagar, Ghaziabad.",
 };
 
-const teamPlaceholders = [
-  {
-    name: "[Founder / Lead Mentor Name]",
-    role: "Program Director & Robotics Lead",
-    bio: "[Add real content here] — Leads curriculum design and school lab partnerships.",
-  },
-  {
-    name: "[Embedded & IoT Trainer Name]",
-    role: "Arduino & IoT Curriculum Mentor",
-    bio: "[Add real content here] — Designs safe 5V kits and Tinkercad simulation labs.",
-  },
-  {
-    name: "[Coding & AI Trainer Name]",
-    role: "Python & AI Educator",
-    bio: "[Add real content here] — Mentors Class 4–12 students in Python and beginner ML.",
-  },
-];
 
 export default function AboutPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: "About" }]} />
 
-      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-[#EBF5FA] via-white to-[#FFF1EC]/40 p-6 sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#08547A]">
+      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-[#EAF0E9] via-white to-[#FFF1E4]/40 p-6 sm:p-10">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">
           About STEMBotica
         </p>
         <h1 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
           Making Hands-On STEM &amp; Robotics Accessible for Every School Student
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
-          Based in Muradnagar, Ghaziabad (Uttar Pradesh) and affiliated with{" "}
-          <strong>KIET Group of Institutions</strong>, STEMBotica bridges the gap between textbook
-          theory and real-world engineering for Class 4 to 12 students.{" "}
-          <span className="font-medium text-slate-500">
-            [Add real founding story and milestone details here.]
-          </span>
+          STEMBotica bridges textbook theory and real-world engineering through age-appropriate, hands-on STEM learning for Classes 4–12.
         </p>
       </div>
 
-      {/* Mission & KIET Affiliation */}
+      {/* Mission & learning approach */}
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <Target className="h-7 w-7 text-[#F2541B]" aria-hidden="true" />
+          <Target className="h-7 w-7 text-[#C44D08]" aria-hidden="true" />
           <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">Our Mission</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Help young learners across India build working electronics, robots, and software projects
@@ -62,20 +40,17 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <Building2 className="h-7 w-7 text-[#08547A]" aria-hidden="true" />
+          <Building2 className="h-7 w-7 text-[#183D35]" aria-hidden="true" />
           <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">
-            KIET Group Affiliation
+            Our Approach
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {siteConfig.affiliation}.{" "}
-            <span className="text-slate-500">
-              [Add approved affiliation statement / incubation details here.]
-            </span>
+            Observe, imagine, build, test and improve — a practical learning cycle that connects concepts to creations.
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <Compass className="h-7 w-7 text-[#167F2E]" aria-hidden="true" />
+          <Compass className="h-7 w-7 text-[#246447]" aria-hidden="true" />
           <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">
             Where We Operate
           </h2>
@@ -86,41 +61,10 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Team Placeholders */}
-      <div className="mt-12">
-        <div className="flex items-center gap-2">
-          <Users className="h-5 w-5 text-[#08547A]" aria-hidden="true" />
-          <h2 className="font-heading text-2xl font-bold text-slate-900">
-            Our Team (Placeholders)
-          </h2>
-        </div>
-        <p className="mt-1 text-sm text-slate-600">
-          Replace these placeholder cards with verified team photos and bios before launch.
-        </p>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {teamPlaceholders.map((member) => (
-            <div
-              key={member.role}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-xs font-semibold text-slate-400">
-                Photo
-              </div>
-              <h3 className="mt-4 font-heading text-base font-bold text-slate-900">
-                {member.name}
-              </h3>
-              <p className="text-xs font-semibold text-[#08547A]">{member.role}</p>
-              <p className="mt-2 text-sm text-slate-600">{member.bio}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Location Box */}
       <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
         <div className="flex items-start gap-3">
-          <MapPin className="mt-1 h-6 w-6 shrink-0 text-[#F2541B]" aria-hidden="true" />
+          <MapPin className="mt-1 h-6 w-6 shrink-0 text-[#C44D08]" aria-hidden="true" />
           <div>
             <h2 className="font-heading text-lg font-bold text-slate-900">
               Visit or Write to Us

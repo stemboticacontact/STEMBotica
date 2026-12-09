@@ -31,7 +31,7 @@ export const homeFaqsData: FaqEntry[] = [
     id: "faq-4",
     question: "Will my child receive a certificate after completing a course?",
     answer:
-      "Yes. Once your child completes the lessons and project checkpoints, they unlock a digital STEMBotica Certificate of Completion (affiliated with KIET Group of Institutions ecosystem) [Add final certificate verification policy here].",
+      "A digital STEMBotica Certificate of Completion is planned for learners who complete lessons and project checkpoints.",
   },
   {
     id: "faq-5",

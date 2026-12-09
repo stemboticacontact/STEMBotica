@@ -32,7 +32,7 @@ export function Accordion({
             >
               <span className="text-sm sm:text-base font-semibold">{item.title}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#08547A] transition-transform duration-150 ${
+                className={`h-5 w-5 shrink-0 text-[#183D35] transition-transform duration-150 ${
                   isOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"

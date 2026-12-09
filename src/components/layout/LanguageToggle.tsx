@@ -34,7 +34,7 @@ export function LanguageToggle({ compact = false }: { compact?: boolean }) {
         aria-pressed={language === "en"}
         className={`rounded-lg px-2 py-1 transition-colors cursor-pointer ${
           language === "en"
-            ? "bg-[#08547A] text-white shadow-xs"
+            ? "bg-[#183D35] text-white shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >
@@ -46,7 +46,7 @@ export function LanguageToggle({ compact = false }: { compact?: boolean }) {
         aria-pressed={language === "hi"}
         className={`rounded-lg px-2 py-1 transition-colors cursor-pointer ${
           language === "hi"
-            ? "bg-[#08547A] text-white shadow-xs"
+            ? "bg-[#183D35] text-white shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >

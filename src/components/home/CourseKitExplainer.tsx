@@ -7,7 +7,7 @@ const steps = [
     description:
       "Choose your child's class level and pick 'Course Only' or 'Course + Kit'. Start Module 1 on Tinkercad simulations right away.",
     icon: Laptop,
-    color: "bg-[#EBF5FA] text-[#08547A]",
+    color: "bg-[#EAF0E9] text-[#183D35]",
   },
   {
     step: "Step 2",
@@ -15,7 +15,7 @@ const steps = [
     description:
       "Our team packs pre-tested, solderless 5V components with printed pinout cards and delivers them to your doorstep.",
     icon: Package,
-    color: "bg-[#FFF1EC] text-[#F2541B]",
+    color: "bg-[#FFF1E4] text-[#C44D08]",
   },
   {
     step: "Step 3",
@@ -23,7 +23,7 @@ const steps = [
     description:
       "Follow bilingual (English/Hindi) video lessons step-by-step, test your working gadget or robot, and earn a completion certificate.",
     icon: Wrench,
-    color: "bg-[#EAF7ED] text-[#167F2E]",
+    color: "bg-[#EAF3E9] text-[#246447]",
   },
 ];
 
@@ -32,7 +32,7 @@ export function CourseKitExplainer() {
     <section className="border-y border-slate-200 bg-slate-50 py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#08547A]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">
             How Course + Kit Works
           </p>
           <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">

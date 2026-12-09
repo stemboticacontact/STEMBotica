@@ -21,12 +21,12 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-[#BCE3C5] bg-[#EAF7ED] p-6 text-slate-800"
+        className="rounded-2xl border border-[#A8C6B0] bg-[#EAF3E9] p-6 text-slate-800"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#167F2E]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#246447]" aria-hidden="true" />
           <div>
-            <h3 className="font-heading text-lg font-bold text-[#167F2E]">
+            <h3 className="font-heading text-lg font-bold text-[#246447]">
               Message Captured (UI Demo)
             </h3>
             <p className="mt-1 text-sm text-slate-700">
@@ -42,7 +42,7 @@ export function ContactForm() {
                 setEmail("");
                 setMessage("");
               }}
-              className="mt-4 rounded-xl bg-[#08547A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06405E] cursor-pointer"
+              className="mt-4 rounded-xl bg-[#183D35] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102D27] cursor-pointer"
             >
               Send Another Message
             </button>
@@ -74,7 +74,7 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Parent / Student / Teacher name"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#08547A] focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>
 
@@ -89,7 +89,7 @@ export function ContactForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 XXXXX XXXXX"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#08547A] focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>
 
@@ -103,7 +103,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#08547A] focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>
 
@@ -115,7 +115,7 @@ export function ContactForm() {
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm focus:border-[#08547A] focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm focus:border-[#183D35] focus:outline-none"
           >
             <option>Course / Kit Enquiry</option>
             <option>School Batch Partnership</option>
@@ -135,14 +135,14 @@ export function ContactForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Tell us the student's class (e.g. Class 7) and what you are looking for..."
-            className="mt-1 w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:border-[#08547A] focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="mt-6 min-h-12 w-full rounded-xl bg-[#F2541B] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#D9440E] cursor-pointer sm:w-auto"
+        className="mt-6 min-h-12 w-full rounded-xl bg-[#B84B0B] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C44D08] cursor-pointer sm:w-auto"
       >
         Send Message
       </button>

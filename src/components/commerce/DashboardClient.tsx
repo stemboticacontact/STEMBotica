@@ -27,7 +27,7 @@ const mockEnrolled = [
 export function DashboardClient() {
   return (
     <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#BBDFF0] bg-[#EBF5FA] p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#A8C6B0] bg-[#EAF0E9] p-6 sm:flex-row sm:items-center">
         <div>
           <Badge variant="primary">Mock Student Dashboard</Badge>
           <h1 className="mt-2 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -40,7 +40,7 @@ export function DashboardClient() {
         </div>
         <Link
           href="/courses"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#F2541B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#D9440E]"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#B84B0B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C44D08]"
         >
           Explore More Courses
         </Link>
@@ -55,7 +55,7 @@ export function DashboardClient() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant="secondary">{course.category}</Badge>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#167F2E]">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#246447]">
                   <PackageCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   {kitStatus}
                 </span>
@@ -74,7 +74,7 @@ export function DashboardClient() {
                 </div>
                 <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-[#167F2E]"
+                    className="h-full rounded-full bg-[#246447]"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -84,7 +84,7 @@ export function DashboardClient() {
             <div className="mt-6 flex flex-wrap gap-2.5 border-t border-slate-100 pt-4">
               <Link
                 href={`/courses/${course.slug}`}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#08547A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#06405E]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#183D35] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102D27]"
               >
                 <PlayCircle className="h-4 w-4" aria-hidden="true" />
                 Resume Course (Demo)
@@ -106,7 +106,7 @@ export function DashboardClient() {
       {/* Certificates Placeholder */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-center gap-2.5">
-          <Award className="h-5 w-5 text-[#F2541B]" aria-hidden="true" />
+          <Award className="h-5 w-5 text-[#C44D08]" aria-hidden="true" />
           <h2 className="font-heading text-lg font-bold text-slate-900">
             Certificates (Sample Placeholder)
           </h2>

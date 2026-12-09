@@ -8,7 +8,7 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F2541B]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
               Community Feedback (Placeholder Data)
             </p>
             <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -25,7 +25,7 @@ export function TestimonialsSection() {
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
             >
               <div>
-                <Quote className="h-7 w-7 text-[#38B6E8]" aria-hidden="true" />
+                <Quote className="h-7 w-7 text-[#A8C6B0]" aria-hidden="true" />
                 <blockquote className="mt-3 text-sm leading-relaxed text-slate-700">
                   {item.quote}
                 </blockquote>
@@ -35,7 +35,7 @@ export function TestimonialsSection() {
                 <p className="text-xs text-slate-500">
                   {item.role} • {item.city}
                 </p>
-                <span className="mt-2 inline-block rounded-full bg-[#EBF5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#08547A]">
+                <span className="mt-2 inline-block rounded-full bg-[#EAF0E9] px-2.5 py-0.5 text-[11px] font-medium text-[#183D35]">
                   {item.courseTag}
                 </span>
               </figcaption>

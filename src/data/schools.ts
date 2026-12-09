@@ -18,5 +18,5 @@ export const partnerSchoolsData: PartnerSchoolPlaceholder[] = [
 
 export const sampleBatchCodes = [
   { code: "SCHOOL20", discount: "20% off", note: "Sample partner school batch code" },
-  { code: "KIET10", discount: "10% off", note: "Sample KIET community code" },
+  { code: "STEM10", discount: "10% off", note: "Sample STEMBotica community code" },
 ];

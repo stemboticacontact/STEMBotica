@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand-primary: #08547A;
-  --color-brand-primary-dark: #06405E;
-  --color-brand-primary-light: #EBF5FA;
+  --color-brand-primary: #183D35;
+  --color-brand-primary-dark: #102D27;
+  --color-brand-primary-light: #EAF0E9;
 
-  --color-brand-secondary: #38B6E8;
-  --color-brand-secondary-light: #E6F7FD;
+  --color-brand-secondary: #A8C6B0;
+  --color-brand-secondary-light: #EDF3EB;
 
-  --color-brand-accent: #F2541B;
-  --color-brand-accent-dark: #D9440E;
-  --color-brand-accent-light: #FFF1EC;
+  --color-brand-accent: #F47719;
+  --color-brand-accent-dark: #C44D08;
+  --color-brand-accent-light: #FFF1E4;
 
-  --color-brand-green: #167F2E;
-  --color-brand-green-light: #EAF7ED;
+  --color-brand-green: #246447;
+  --color-brand-green-light: #EAF3E9;
 
   --font-heading: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #ffffff;
+    color: #30343B;
+    background-color: #F7F5EF;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -33,7 +33,7 @@
 
   /* Accessible keyboard focus indicator */
   :focus-visible {
-    outline: 2px solid #08547a;
+    outline: 2px solid #183D35;
     outline-offset: 2px;
   }
 }
@@ -49,3 +49,5 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer base { body { background: #F7F5EF; } }

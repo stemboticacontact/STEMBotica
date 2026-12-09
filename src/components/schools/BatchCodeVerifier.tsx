@@ -21,9 +21,9 @@ export function BatchCodeVerifier() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#BBDFF0] bg-[#EBF5FA] p-6 sm:p-8">
+    <div className="rounded-2xl border border-[#A8C6B0] bg-[#EAF0E9] p-6 sm:p-8">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08547A] text-white">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#183D35] text-white">
           <KeyRound className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -46,12 +46,12 @@ export function BatchCodeVerifier() {
           type="text"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="Enter batch code (try SCHOOL20 or KIET10)"
-          className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-sm uppercase placeholder:normal-case focus:border-[#08547A] focus:outline-none"
+          placeholder="Enter batch code (try SCHOOL20 or STEM10)"
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-sm uppercase placeholder:normal-case focus:border-[#183D35] focus:outline-none"
         />
         <button
           type="submit"
-          className="min-h-11 rounded-xl bg-[#08547A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#06405E] cursor-pointer"
+          className="min-h-11 rounded-xl bg-[#183D35] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#102D27] cursor-pointer"
         >
           Verify Code
         </button>
@@ -61,7 +61,7 @@ export function BatchCodeVerifier() {
         <div
           role="status"
           className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
-            result.valid ? "bg-[#EAF7ED] text-[#167F2E]" : "bg-red-50 text-red-700"
+            result.valid ? "bg-[#EAF3E9] text-[#246447]" : "bg-red-50 text-red-700"
           }`}
         >
           <span>{result.message}</span>
@@ -83,7 +83,7 @@ export function BatchCodeVerifier() {
             key={item.code}
             type="button"
             onClick={() => setCode(item.code)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono font-semibold text-[#08547A] hover:bg-slate-50 cursor-pointer"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono font-semibold text-[#183D35] hover:bg-slate-50 cursor-pointer"
           >
             {item.code} ({item.discount})
           </button>

@@ -3,13 +3,13 @@ export const siteConfig = {
   subdomainUrl: "https://learn.stembotica.co.in",
   mainSiteUrl: "https://stembotica.co.in",
   tagline: "Learn Robotics, IoT, Arduino, Coding & AI by Building Real Projects",
-  affiliation: "Affiliated with KIET Group of Institutions, Ghaziabad",
+  affiliation: "Create. Learn. Innovate.",
   location: {
     city: "Muradnagar, Ghaziabad",
     state: "Uttar Pradesh",
     country: "India",
     addressPlaceholder:
-      "STEMBotica Learning Lab, KIET Group of Institutions Campus, Delhi-NCR, Meerut Road (NH-58), Muradnagar, Ghaziabad, UP 201206 [Verify exact room/lab address]",
+      "Muradnagar, Ghaziabad, Uttar Pradesh, India",
   },
   contact: {
     phonePlaceholder: "+91 [Add phone number]",

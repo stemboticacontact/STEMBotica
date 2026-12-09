@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
 import type { KitBundleItem } from "@/data/kits";
@@ -24,13 +25,14 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
 
   return (
     <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+      <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.linkedCourseSlug}-v2.webp`} alt={`Illustrative project made with ${kit.name}`} width={600} height={600} className="mb-5 aspect-[16/9] w-full rounded-xl object-cover"/>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Badge variant={kit.badgeColor}>{kit.classRange}</Badge>
         <Badge variant="neutral">{kit.level}</Badge>
       </div>
 
       <div className="mt-4 flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EBF5FA] text-[#08547A]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
           <Package className="h-6 w-6" aria-hidden="true" />
         </div>
         <div>
@@ -48,7 +50,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
         <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
           {kit.contents.map((item) => (
             <li key={item} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#167F2E]" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -57,11 +59,11 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
 
       <div className="mt-4 space-y-1.5 text-xs text-slate-600">
         <p className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#167F2E]" aria-hidden="true" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
           <span>{kit.safetyNote}</span>
         </p>
         <p className="flex items-center gap-2">
-          <Truck className="h-4 w-4 shrink-0 text-[#08547A]" aria-hidden="true" />
+          <Truck className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
           <span>{kit.deliveryEstimate}</span>
         </p>
       </div>
@@ -70,7 +72,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
         <p className="text-xs text-slate-500">Linked Online Course:</p>
         <Link
           href={`/courses/${kit.linkedCourseSlug}`}
-          className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#08547A] hover:text-[#F2541B]"
+          className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#183D35] hover:text-[#C44D08]"
         >
           <span>{kit.linkedCourseTitle}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,16 +84,16 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           <p className="text-xs text-slate-500">
             Kit only: <span className="font-semibold text-slate-700">{formatINR(kit.kitOnlyPrice)}</span> (Placeholder)
           </p>
-          <p className="font-heading text-2xl font-bold text-[#08547A]">
+          <p className="font-heading text-2xl font-bold text-[#183D35]">
             {formatINR(kit.bundlePrice)}{" "}
-            <span className="text-xs font-medium text-[#167F2E]">Course + Kit Bundle</span>
+            <span className="text-xs font-medium text-[#246447]">Course + Kit Bundle</span>
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleAddBundle}
-          className="min-h-11 rounded-xl bg-[#F2541B] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#D9440E] cursor-pointer"
+          className="min-h-11 rounded-xl bg-[#B84B0B] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C44D08] cursor-pointer"
         >
           Add Bundle to Cart
         </button>
