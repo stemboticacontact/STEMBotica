@@ -34,7 +34,7 @@ const reasons = [
   {
     title: "Completion Certificates",
     description:
-      "Students receive a STEMBotica certificate upon finishing project checkpoints for school portfolios.",
+      "Try the assessment preview. Complete the module checks and score at least 70% on the final to unlock a preview certificate.",
     icon: Award,
   },
 ];

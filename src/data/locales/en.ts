@@ -9,7 +9,7 @@ export const en: LocaleDictionary = {
     schools: "For Schools",
     about: "About",
     contact: "Contact",
-    login: "Login",
+    login: "Sign in",
     dashboard: "My Courses",
     searchPlaceholder: "Search courses (Arduino, Robotics, Python, IoT...)",
     backToMainSite: "Back to main site",

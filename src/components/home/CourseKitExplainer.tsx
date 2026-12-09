@@ -5,7 +5,7 @@ const steps = [
     step: "Step 1",
     title: "Order Course or Course + Kit",
     description:
-      "Choose your child's class level and pick 'Course Only' or 'Course + Kit'. Start Module 1 on Tinkercad simulations right away.",
+      "Choose your child's class level and pick 'Course Only' or 'Course + Kit'. Watch the free course introduction before choosing.",
     icon: Laptop,
     color: "bg-[#EAF0E9] text-[#183D35]",
   },
@@ -13,7 +13,7 @@ const steps = [
     step: "Step 2",
     title: "Kit Arrives Safely at Home",
     description:
-      "Our team packs pre-tested, solderless 5V components with printed pinout cards and delivers them to your doorstep.",
+      "The Course + Kit option includes hardware for the project. Kit delivery opens with live checkout.",
     icon: Package,
     color: "bg-[#FFF1E4] text-[#C44D08]",
   },
@@ -21,7 +21,7 @@ const steps = [
     step: "Step 3",
     title: "Learn & Build Guided Projects",
     description:
-      "Follow bilingual (English/Hindi) video lessons step-by-step, test your working gadget or robot, and earn a completion certificate.",
+      "Explore the syllabus and try the module checks and final assessment in the course preview.",
     icon: Wrench,
     color: "bg-[#EAF3E9] text-[#246447]",
   },

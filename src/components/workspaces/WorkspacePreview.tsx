@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { PurchasedAccess } from "./PurchasedAccess";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { clearDemoRole } from "@/lib/demo-session";
 import { ArrowLeft, ArrowRight, CheckCircle2, LayoutDashboard } from "lucide-react";
 import { workspaces, type WorkspaceId, type WorkspaceSection } from "@/data/workspaces";
 
 export function WorkspacePreview({ role }: { role: WorkspaceId }) {
+  const router = useRouter();
   const workspace = workspaces[role];
   const [activeSection, setActiveSection] = useState<number | null>(null);
   const [changes, setChanges] = useState<Record<string, string>>({});
@@ -21,9 +23,9 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-      <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary underline-offset-4 hover:underline">
-        <ArrowLeft className="size-4" aria-hidden="true" /> All workspaces
-      </Link>
+      <button type="button" onClick={() => { clearDemoRole(); router.replace("/login"); }} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary underline">
+        <ArrowLeft className="size-4" aria-hidden="true" /> Sign out
+      </button>
       <header className="mt-5 rounded-3xl bg-brand-primary px-6 py-8 text-white sm:px-9">
         <p className="text-xs font-semibold text-[#cee3d3]">Demo workspace · Sample records</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{workspace.title}</h1>

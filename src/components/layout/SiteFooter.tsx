@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ExternalLink, MapPin } from "lucide-react";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { siteConfig } from "@/data/site";
 import { useApp } from "@/context/AppContext";
 import { BrandLogo } from "./BrandLogo";
@@ -28,7 +29,7 @@ export function SiteFooter() {
               <span>{t.footer.backToMainSite}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-3 text-sm">{siteConfig.socialLinks.map(profile => <a key={profile.label} href={profile.href} className="underline">{profile.label}</a>)}</nav>
+            <SocialLinks />
           </div>
 
           {/* Explore Links */}
@@ -59,7 +60,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/dashboard" className="hover:text-[#A8C6B0] transition-colors">
-                  My Courses (Demo)
+                  My Workspace
                 </Link>
               </li>
             </ul>

@@ -1,146 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Info, LockKeyhole } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { demoPassword, setDemoRole } from "@/lib/demo-session";
+import { workspaceHref, workspaceIds, workspaces } from "@/data/workspaces";
+
+const inputStyle = "mt-1 block min-h-12 w-full rounded-xl border border-slate-300 px-3 text-base";
 
 export function AuthClient() {
-  const [mode, setMode] = useState<"login" | "signup">("login");
-  const [submittedNotice, setSubmittedNotice] = useState(false);
+  const router = useRouter();
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [visible, setVisible] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: connect to the course platform / auth later
-    setSubmittedNotice(true);
-  };
+  function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const username = identifier.trim().toLowerCase();
+    const role = workspaceIds.find(id => username === id || username === id + "@example.test");
+    if (!role || password !== demoPassword) {
+      setError("That username or password does not match a demo account.");
+      return;
+    }
+    try {
+      setDemoRole(role);
+      router.replace(workspaceHref(role));
+    } catch {
+      setError("This browser is blocking the demo session. Allow session storage and try again.");
+    }
+  }
 
   return (
-    <div className="w-full bg-white p-6 sm:p-9">
-      <div className="flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
-          <LockKeyhole className="h-5 w-5" aria-hidden="true" />
-        </div>
+    <div className="min-w-0 bg-white p-6 sm:p-9">
+      <h1 className="text-2xl font-bold text-brand-primary sm:text-3xl">Sign in to STEMBotica</h1>
+      <p className="mt-2 text-sm text-slate-600">Demo access · Use the sample credentials below.</p>
+      <form onSubmit={signIn} className="mt-6 space-y-4">
+        <label className="block text-sm font-semibold">Email or username
+          <input required autoComplete="off" autoCapitalize="none" spellCheck={false} value={identifier} onChange={event => setIdentifier(event.target.value)} className={inputStyle} />
+        </label>
         <div>
-          <h1 className="font-heading text-xl font-bold text-slate-900">
-            {mode === "login" ? "Sign in to STEMBotica" : "Create Student Account"}
-          </h1>
-          <p className="text-xs text-slate-500">UI preview only — no real authentication</p>
+          <label htmlFor="demo-password" className="text-sm font-semibold">Password</label>
+          <div className="relative">
+            <input id="demo-password" required autoComplete="off" type={visible ? "text" : "password"} value={password} onChange={event => setPassword(event.target.value)} className={inputStyle + " pr-20"} />
+            <button type="button" onClick={() => setVisible(!visible)} className="absolute inset-y-1 right-1 min-w-14 rounded-lg px-2 text-sm font-semibold text-brand-primary underline">{visible ? "Hide" : "Show"}<span className="sr-only"> password</span></button>
+          </div>
         </div>
-      </div>
-
-      {/* Mode Switch */}
-      <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-sm font-semibold">
-        <button
-          type="button"
-          onClick={() => {
-            setMode("login");
-            setSubmittedNotice(false);
-          }}
-          className={`min-h-10 rounded-lg transition-colors cursor-pointer ${
-            mode === "login" ? "bg-white text-[#183D35] shadow-xs" : "text-slate-600"
-          }`}
-        >
-          Login
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setMode("signup");
-            setSubmittedNotice(false);
-          }}
-          className={`min-h-10 rounded-lg transition-colors cursor-pointer ${
-            mode === "signup" ? "bg-white text-[#183D35] shadow-xs" : "text-slate-600"
-          }`}
-        >
-          Sign Up
-        </button>
-      </div>
-
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        {mode === "signup" && (
-          <>
-            <div>
-              <label htmlFor="auth-student" className="block text-xs font-semibold text-slate-700">
-                Student Name
-              </label>
-              <input
-                id="auth-student"
-                type="text"
-                required
-                placeholder="Student full name"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="auth-parent" className="block text-xs font-semibold text-slate-700">
-                Parent Email (Parental Consent)
-              </label>
-              <input
-                id="auth-parent"
-                type="email"
-                required
-                placeholder="parent@example.com"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-          </>
-        )}
-
-        <div>
-          <label htmlFor="auth-email" className="block text-xs font-semibold text-slate-700">
-            Email or Phone
-          </label>
-          <input
-            id="auth-email"
-            type="text"
-            required
-            placeholder="student@example.com"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="auth-password" className="block text-xs font-semibold text-slate-700">
-            Password
-          </label>
-          <input
-            id="auth-password"
-            type="password"
-            required
-            placeholder="••••••••"
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="min-h-12 w-full rounded-xl bg-[#183D35] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#102D27] cursor-pointer"
-        >
-          {mode === "login" ? "Login to Learning Portal" : "Create Account"}
-        </button>
+        {error && <p role="alert" className="text-sm font-semibold text-red-800">{error}</p>}
+        <button className="min-h-12 w-full rounded-xl bg-brand-primary px-5 text-sm font-bold text-white hover:bg-brand-primary-dark">Sign in</button>
       </form>
-
-      {submittedNotice && (
-        <div
-          role="status"
-          className="mt-4 flex items-start gap-2 rounded-xl border border-[#A8C6B0] bg-[#EAF0E9] p-3 text-xs text-[#183D35]"
-        >
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>
-            This sign-in screen is a preview. You can explore any workspace without an account.
-          </span>
-        </div>
-      )}
-
-      <div className="mt-6 border-t border-slate-100 pt-5 text-center">
-        <Link
-          href="/dashboard"
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#F47719] bg-[#FFF1E4] px-4 py-2.5 text-sm font-semibold text-[#C23B0A] hover:bg-[#B84B0B] hover:text-white transition-colors"
-        >
-          <span>Browse workspace previews</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
+      <details className="mt-6 rounded-xl bg-brand-primary-light p-4 text-sm">
+        <summary className="cursor-pointer font-semibold text-brand-primary">Try a demo account</summary>
+        <p className="mt-3 text-slate-700">Choose an account to fill in the sample credentials, then select Sign in.</p>
+        <ul className="mt-3 grid grid-cols-2 gap-2">
+          {workspaceIds.map(role => <li key={role}>
+            <button type="button" onClick={() => { setIdentifier(role); setPassword(demoPassword); setVisible(false); setError(""); }} className="min-h-11 w-full rounded-lg border border-brand-primary/20 bg-white px-2 text-sm font-semibold text-brand-primary hover:border-brand-primary">{workspaces[role].title}</button>
+          </li>)}
+        </ul>
+      </details>
     </div>
   );
 }

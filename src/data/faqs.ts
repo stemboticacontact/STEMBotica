@@ -13,7 +13,7 @@ export const homeFaqsData: FaqEntry[] = [
     id: "faq-1",
     question: "How does 'Course + Kit' work? Can my child start before the kit arrives?",
     answer:
-      "Yes! Immediately after enrolling, your child gets access to Module 1 and our Tinkercad browser simulation lessons. While the physical hardware kit is delivered to your home, they can already practice building circuits safely on screen.",
+      "Course + Kit combines online learning with the parts for your project. You can watch the free introductions and try preview assessments now. Enrollment and shipping open with live checkout.",
   },
   {
     id: "faq-2",
@@ -31,13 +31,13 @@ export const homeFaqsData: FaqEntry[] = [
     id: "faq-4",
     question: "Will my child receive a certificate after completing a course?",
     answer:
-      "A digital STEMBotica Certificate of Completion is planned for learners who complete lessons and project checkpoints.",
+      "Complete all module checks and score at least 70% on the final assessment to see a preview certificate. You can retry the final.",
   },
   {
     id: "faq-5",
     question: "How do partner school batch codes work?",
     answer:
-      "If your child's school partners with STEMBotica for workshops or ATL labs, the school shares a batch code. Applying that code at checkout or on the course page unlocks the partner-school discount.",
+      "If your child's school partners with STEMBotica for workshops or ATL labs, the school shares a batch code. The checkout currently accepts sample codes for preview. Contact us for school package details.",
   },
   {
     id: "faq-6",

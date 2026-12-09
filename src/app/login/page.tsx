@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { AuthClient } from "@/components/commerce/AuthClient";
 import Image from "next/image";
-import Link from "next/link";
+
 
 export const metadata: Metadata = {
-  title: "Login & Sign Up",
+  title: "Sign In",
+  robots: { index: false },
   description: "Preview STEMBotica sign-in and explore six role-based workspaces.",
 };
 
@@ -18,7 +19,7 @@ export default function LoginPage() {
           <div className="relative">
             <h2 className="text-2xl font-bold">Your learning workspace</h2>
             <p className="mt-2 text-sm leading-relaxed">Explore lessons, projects, and school dashboards with a demo account.</p>
-            <Link href="/dashboard" className="mt-4 inline-block rounded-lg bg-white px-4 py-3 text-sm font-semibold text-brand-primary">Choose a demo workspace →</Link>
+
           </div>
         </aside>
         <AuthClient />

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { MapPin, Clock, MessageCircle } from "lucide-react";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { siteConfig } from "@/data/site";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { TeachingEnquiry } from "@/components/contact/TeachingEnquiry";
-import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact STEMBotica",
@@ -23,7 +23,7 @@ export default function ContactPage() {
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
           Talk to our team for course recommendations, kit help, or partner school batches.
-          Send your enquiry on WhatsApp. The online form is available as a preview.
+          Send your enquiry directly to the team on WhatsApp.
         </p>
       </div>
 
@@ -73,8 +73,7 @@ export default function ContactPage() {
 
         <div className="lg:col-span-7">
           <TeachingEnquiry />
-          <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-3 text-sm">{siteConfig.socialLinks.map(profile => <a key={profile.label} href={profile.href} className="underline">{profile.label}</a>)}</nav>
-          <ContactForm />
+          <SocialLinks />
         </div>
       </div>
     </section>

@@ -38,136 +38,20 @@ export function CheckoutClient() {
   }
 
   if (receipt) return <section className="space-y-4 rounded-2xl border bg-white p-8">
-    <h1 className="text-2xl font-bold">Preview order complete</h1>
+    <h2 className="text-2xl font-bold">Preview order complete</h2>
     <p>Reference {receipt.slice(0,8)}. No payment was taken.</p>
-    <Link className="mr-4 underline" href="/dashboard/student">View learner courses</Link>
-    <Link className="underline" href="/dashboard/school-admin">Manage school seats</Link>
+    <p>Use the Student or School Admin demo account to review your order.</p>
+    <Link className="underline" href="/login">Sign in to a demo workspace</Link>
   </section>;
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12">
-      {/* Parent / Student Details Form */}
-      <div className="space-y-6 lg:col-span-7">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-          <h2 className="font-heading text-xl font-bold text-slate-900">
-            {cart.some(item => item.seats) ? "School billing contact" : "Purchaser details"}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            UI layout only — no personal data is transmitted or stored on any server.
-          </p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="studentName" className="block text-xs font-semibold text-slate-700">
-                {cart.some(item => item.seats) ? "School name" : "Learner or purchaser name"}
-              </label>
-              <input
-                id="studentName"
-                type="text"
-                placeholder="For certificate"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="studentClass" className="block text-xs font-semibold text-slate-700">
-                Student Class *
-              </label>
-              <select
-                id="studentClass"
-                defaultValue="Class 7"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm focus:border-[#183D35] focus:outline-none"
-              >
-                {Array.from({ length: 9 }, (_, i) => `Class ${i + 4}`).map((cls) => (
-                  <option key={cls} value={cls}>
-                    {cls}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="parentName" className="block text-xs font-semibold text-slate-700">
-                Contact name
-              </label>
-              <input
-                id="parentName"
-                type="text"
-                placeholder="Parent full name"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="parentPhone" className="block text-xs font-semibold text-slate-700">
-                Contact phone / WhatsApp
-              </label>
-              <input
-                id="parentPhone"
-                type="tel"
-                placeholder="+91 XXXXX XXXXX"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label htmlFor="parentEmail" className="block text-xs font-semibold text-slate-700">
-                Email for Course Access &amp; Receipt *
-              </label>
-              <input
-                id="parentEmail"
-                type="email"
-                placeholder="parent@example.com"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="mt-8 border-t border-slate-100 pt-6">
-            <h3 className="font-heading text-base font-bold text-slate-900">
-              Kit Delivery Address {hasPhysicalKit ? "(Required for Physical Kit)" : "(Optional)"}
-            </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2">
-                <label htmlFor="addressLine" className="block text-xs font-semibold text-slate-700">
-                  House / Flat / Street Address
-                </label>
-                <input
-                  id="addressLine"
-                  type="text"
-                  placeholder="House no., locality, landmark"
-                  className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="city" className="block text-xs font-semibold text-slate-700">
-                  City &amp; State
-                </label>
-                <input
-                  id="city"
-                  type="text"
-                  placeholder="e.g. Ghaziabad, UP"
-                  className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="pincode" className="block text-xs font-semibold text-slate-700">
-                  PIN Code
-                </label>
-                <input
-                  id="pincode"
-                  type="text"
-                  maxLength={6}
-                  placeholder="201206"
-                  className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3.5 text-sm focus:border-[#183D35] focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <section className="self-start space-y-3 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 sm:p-8">
+        <h2 className="text-xl font-bold text-brand-primary">What this preview includes</h2>
+        <p className="text-sm leading-relaxed text-slate-600">Review your total and place a sample order. The preview saves your order in this browser and does not ask for personal details.</p>
+        {hasPhysicalKit && <p className="text-sm text-slate-600">Your order includes a physical kit. Delivery is available when live checkout launches.</p>}
+        {cart.some(item => item.seats) && <p className="text-sm text-slate-600">After checkout, sign in with the School Admin demo account to try assigning seats.</p>}
+      </section>
 
       {/* Order Summary & Razorpay Placeholder */}
       <aside className="lg:col-span-5">

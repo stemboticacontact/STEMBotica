@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { WorkspacePreview } from "@/components/workspaces/WorkspacePreview";
+import { WorkspaceGate } from "@/components/workspaces/WorkspaceGate";
 import { workspaceIds, workspaces, type WorkspaceId } from "@/data/workspaces";
 
 type PageProps = { params: Promise<{ role: string }> };
@@ -25,5 +25,5 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function RoleWorkspacePage({ params }: PageProps) {
   const id: WorkspaceId = await getRole(params);
-  return <WorkspacePreview role={id} />;
+  return <WorkspaceGate role={id} />;
 }

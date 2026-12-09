@@ -3,7 +3,6 @@ import { Building2, GraduationCap, Percent, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SchoolPackage } from "@/components/schools/SchoolPackage";
-import { SchoolBatchForm } from "@/components/schools/SchoolBatchForm";
 import { BatchCodeVerifier } from "@/components/schools/BatchCodeVerifier";
 import { siteConfig } from "@/data/site";
 
@@ -104,7 +103,13 @@ export default function ForSchoolsPage() {
         </div>
 
         <div id="school-enquiry" className="scroll-mt-24 lg:col-span-7">
-          <SchoolBatchForm />
+          <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold">Plan a school batch with us</h2>
+            <p className="text-sm text-slate-600">Tell us the class levels, approximate seat count, and whether you need kits or live teaching.</p>
+            <Button href={siteConfig.contact.whatsappUrl + "?text=" + encodeURIComponent("Hello STEMBotica, I would like to plan a school batch. Class levels: ")}>
+              Start a school enquiry
+            </Button>
+          </section>
         </div>
       </div>
     </section>

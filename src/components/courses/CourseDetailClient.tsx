@@ -252,7 +252,7 @@ export function CourseDetailClient({
                 </li>
                 <li className="flex items-center gap-2">
                   <Award className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
-                  <span>Digital completion certificate included</span>
+                  <span>Preview certificate at 70% on the final assessment</span>
                 </li>
               </ul>
             </div>
