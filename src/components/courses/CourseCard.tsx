@@ -22,7 +22,6 @@ export function CourseCard({ course }: { course: CourseItem }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <Badge variant="primary">{course.level}</Badge>
-          <span className="text-xs font-medium text-slate-600">{course.classRange} · {course.ageRange}</span>
         </div>
 
         <h3 className="mt-3 font-heading text-base font-bold leading-snug text-slate-900 group-hover:text-[#183D35] sm:text-lg">

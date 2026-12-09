@@ -19,7 +19,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Homepage overflow {width}"
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=f"/tmp/stembotica-home-{width}.png")
-        page.get_by_role("link",name="Junior Innovators",exact=False).click()
+        page.get_by_role("link",name="Start Coding",exact=False).click()
         page.wait_for_url("**/courses/**")
         page.wait_for_timeout(300)
         assert page.get_by_text("Showing 1 of 6 courses").count()==1, page.locator("main").inner_text()[:1000]

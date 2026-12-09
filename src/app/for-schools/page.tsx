@@ -105,8 +105,8 @@ export default function ForSchoolsPage() {
         <div id="school-enquiry" className="scroll-mt-24 lg:col-span-7">
           <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold">Plan a school batch with us</h2>
-            <p className="text-sm text-slate-600">Tell us the class levels, approximate seat count, and whether you need kits or live teaching.</p>
-            <Button href={siteConfig.contact.whatsappUrl + "?text=" + encodeURIComponent("Hello STEMBotica, I would like to plan a school batch. Class levels: ")}>
+            <p className="text-sm text-slate-600">Tell us the topics you’re interested in, approximate seat count, and whether you need kits or live teaching.</p>
+            <Button href={siteConfig.contact.whatsappUrl + "?text=" + encodeURIComponent("Hello STEMBotica, I would like to plan a school batch. Topics: ")}>
               Start a school enquiry
             </Button>
           </section>

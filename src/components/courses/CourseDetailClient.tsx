@@ -86,7 +86,6 @@ export function CourseDetailClient({
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">{course.category}</Badge>
               <Badge variant="secondary">{course.level}</Badge>
-              <Badge variant="neutral">{course.classRange}</Badge>
               {course.hasKit && (
                 <Badge variant="green">
                   <PackageCheck className="h-3.5 w-3.5" aria-hidden="true" />

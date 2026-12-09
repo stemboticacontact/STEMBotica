@@ -33,7 +33,6 @@ export function HeroSection() {
       <div className="relative mx-auto flex min-h-[34rem] max-w-7xl items-end px-5 pb-9 pt-48 sm:min-h-[38rem] sm:px-8 sm:pt-56 lg:min-h-[39rem] lg:items-center lg:py-16">
         <div className="max-w-[34rem]">
           <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#ebf5ed] sm:text-sm">
-            <span className="rounded-full border border-white/30 bg-[#102b23]/70 px-3 py-1.5">Classes 4–12</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#102b23]/70 px-3 py-1.5">
               <PackageCheck className="size-4" aria-hidden="true" /> Optional hands-on kits
             </span>

@@ -17,7 +17,7 @@ export const homeFaqsData: FaqEntry[] = [
   },
   {
     id: "faq-2",
-    question: "Are the robotics and electronics kits safe for Class 4–12 students at home?",
+    question: "Are the robotics and electronics kits safe at home?",
     answer:
       "Yes. All STEMBotica starter and IoT kits run on low-voltage 5V USB or AA battery power with zero soldering required. Every lesson includes clear safety tips and parent-friendly setup steps.",
   },

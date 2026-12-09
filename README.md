@@ -1,6 +1,6 @@
 # STEMBotica Learn (`learn.stembotica.co.in`)
 
-Frontend-only Next.js (App Router + TypeScript + Tailwind CSS) web application for **STEMBotica** — online, project-based courses in Robotics, IoT, Arduino, Python Coding, and AI for Class 4–12 students, with optional physical hardware kits delivered home.
+Frontend-only Next.js (App Router + TypeScript + Tailwind CSS) web application for **STEMBotica** — online, project-based courses in Robotics, IoT, Arduino, Python Coding, and AI, with optional physical hardware kits delivered home.
 
 > **Important:** This is a **frontend UI prototype only**. All prices, ratings, student counts, testimonials, school names, and contact numbers are clearly marked **PLACEHOLDER DATA**. No real authentication, payments, or backend database logic is included.
 

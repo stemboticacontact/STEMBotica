@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | STEMBotica Learn",
   },
   description:
-    "Project-based online courses in Robotics, IoT, Arduino, Coding, and AI for Class 4 to 12 students across India — with optional hands-on hardware kits delivered home.",
+    "Project-based online courses in Robotics, IoT, Arduino, Coding, and AI for learners across India — with optional hands-on hardware kits delivered home.",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "STEMBotica Learn",
     title: "STEMBotica Learn | Project-Based STEM & Robotics Courses",
     description:
-      "Learn Robotics, IoT, Arduino, Coding & AI by building real projects at home. Optional Course + Kit bundles for Class 4–12 students.",
+      "Learn Robotics, IoT, Arduino, Coding & AI by building real projects at home. Optional Course + Kit bundles.",
   },
 };
 

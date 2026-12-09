@@ -15,7 +15,7 @@ export function FeaturedCourses() {
               Project-Based Curriculum
             </p>
             <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
-              Featured Courses for Class 4–12
+              Featured Courses
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
               Pick a course only or bundle it with a doorstep hardware kit. Course fees are indicative during this preview.

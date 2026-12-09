@@ -24,7 +24,7 @@ export default function AboutPage() {
           Making Hands-On STEM &amp; Robotics Accessible for Every School Student
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
-          STEMBotica bridges textbook theory and real-world engineering through age-appropriate, hands-on STEM learning for Classes 4–12.
+          STEMBotica bridges textbook theory and real-world engineering through hands-on STEM projects.
         </p>
       </div>
 

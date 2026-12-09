@@ -134,7 +134,7 @@ export function ContactForm() {
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell us the student's class (e.g. Class 7) and what you are looking for..."
+            placeholder="Tell us what you would like to learn..."
             className="mt-1 w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>

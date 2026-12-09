@@ -42,8 +42,7 @@ export default function PrivacyPage() {
                 2. Children&apos;s Data &amp; Parental Consent (Placeholder — Review Required)
               </h2>
               <p className="mt-2 text-sm text-slate-700">
-                STEMBotica serves school students aged 9–17 (Class 4 to 12). Under applicable Indian
-                data protection laws (including the Digital Personal Data Protection Act),
+                Under applicable Indian data protection laws (including the Digital Personal Data Protection Act),
                 verifiable parental or guardian consent is required before creating an account or
                 processing personal data of minors.
               </p>

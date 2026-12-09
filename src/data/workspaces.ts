@@ -29,7 +29,7 @@ export const workspaces = {
     description: "Follow your child’s learning and manage courses, kit orders, and preferences.",
     access: "Parent email and password",
     sections: [
-      { title: "Learners", description: "Review the learner profiles linked to your account.", rows: [["Aarav", "Class 7 · Intro to Robotics", "Active"], ["Meera", "Class 5 · Arduino Basics", "Active"]] },
+      { title: "Learners", description: "Review the learner profiles linked to your account.", rows: [["Aarav", "Intro to Robotics", "Active"], ["Meera", "Arduino Basics", "Active"]] },
       { title: "Progress", description: "See lessons and project milestones for your linked learners.", rows: [["Aarav · Intro to Robotics", "2 of 5 lessons complete · Rover in progress", "In progress"], ["Meera · Arduino Basics", "First circuit reviewed by trainer", "On track"]] },
       { title: "Orders", description: "Review course purchases and kit delivery updates.", rows: [["Robotics course + kit", "Sample order SB-1042 · Aarav", "Delivered"], ["Arduino course only", "Sample order SB-1051 · Meera", "Enrolled"]] },
       { title: "Preferences", description: "Choose how you receive progress updates.", rows: [["Aarav’s weekly progress summary", "Send lesson and project updates by email", "Off"], ["Meera’s weekly progress summary", "Send lesson and project updates by email", "Off"]], action: ["Enable updates", "On"] },
@@ -51,9 +51,9 @@ export const workspaces = {
     description: "Manage your school’s learners, teachers, and STEM programmes.",
     access: "Invited school account",
     sections: [
-      { title: "Students", description: "Check enrollment across your school programmes.", rows: [["Class 7 · Robotics", "24 enrolled · Batch R01", "Active"], ["Class 6 · Arduino", "18 enrolled · Batch A02", "Active"]] },
+      { title: "Students", description: "Check enrollment across your school programmes.", rows: [["Robotics", "24 enrolled · Batch R01", "Active"], ["Arduino", "18 enrolled · Batch A02", "Active"]] },
       { title: "Teachers", description: "Review teacher access for your school.", rows: [["Ananya Sharma", "Robotics programme coordinator", "Active"], ["Rohan Singh", "Arduino programme coordinator", "Invited"]], action: ["Revoke access", "Revoked"] },
-      { title: "Programmes", description: "See programmes and upcoming school sessions.", rows: [["Robotics club", "Weekly · Classes 7–8", "Running"], ["Arduino workshop", "Next term · Class 6", "Planned"]] },
+      { title: "Programmes", description: "See programmes and upcoming school sessions.", rows: [["Robotics club", "Weekly", "Running"], ["Arduino workshop", "Next term", "Planned"]] },
       { title: "Reports", description: "View participation and progress across your school.", rows: [["Robotics club", "18 of 24 learners completed the sensor lesson", "Available"], ["Arduino workshop", "Report becomes available after the first session", "Pending"]] },
     ],
   },

@@ -175,7 +175,7 @@ export function SchoolBatchForm() {
             rows={3}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            placeholder="Tell us classes (e.g. Class 6–9), lab setup needs, or kit requirements..."
+            placeholder="Tell us your preferred STEM topics, lab setup needs, or kit requirements..."
             className="mt-1 w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:border-[#183D35] focus:outline-none"
           />
         </div>

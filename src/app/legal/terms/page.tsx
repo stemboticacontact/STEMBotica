@@ -23,8 +23,7 @@ export default function TermsPage() {
           <h2 className="font-heading text-lg font-bold text-slate-900">1. Platform Scope</h2>
           <p className="mt-2">
             These Terms govern your use of <strong>learn.stembotica.co.in</strong>, operated by
-            STEMBotica (Muradnagar, Ghaziabad, India). Courses are intended for school learners
-            (Class 4–12) under parent or school supervision.
+            STEMBotica (Muradnagar, Ghaziabad, India). School learners may use courses under parent or school supervision.
           </p>
         </section>
 

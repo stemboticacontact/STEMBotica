@@ -27,7 +27,6 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
     <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
       <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.linkedCourseSlug}-v2.webp`} alt={`Illustrative project made with ${kit.name}`} width={600} height={600} className="mb-5 aspect-[16/9] w-full rounded-xl object-cover"/>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Badge variant={kit.badgeColor}>{kit.classRange}</Badge>
         <Badge variant="neutral">{kit.level}</Badge>
       </div>
 

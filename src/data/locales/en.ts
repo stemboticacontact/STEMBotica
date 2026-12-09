@@ -30,7 +30,7 @@ export const en: LocaleDictionary = {
   },
   footer: {
     description:
-      "Project-based online courses in Robotics, IoT, Arduino, Coding, and AI for Class 4–12 students — with hands-on hardware kits delivered home.",
+      "Project-based online courses in Robotics, IoT, Arduino, Coding, and AI — with hands-on hardware kits delivered home.",
     quickLinksTitle: "Explore",
     programsTitle: "Programs",
     legalTitle: "Policies & Legal",

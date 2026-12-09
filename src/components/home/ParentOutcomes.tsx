@@ -51,7 +51,7 @@ export function ParentOutcomes() {
                 <Lightbulb className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-3 font-heading text-base font-bold text-slate-900">
-                Class 4–6 Makers
+                Creative Electronics
               </h3>
               <p className="mt-1.5 text-sm text-slate-600">
                 RGB Mood Lamps, beginner Python games, and safe breadboard colour circuits.
@@ -63,7 +63,7 @@ export function ParentOutcomes() {
                 <Lightbulb className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-3 font-heading text-base font-bold text-slate-900">
-                Class 6–9 Builders
+                Robotics & Sensors
               </h3>
               <p className="mt-1.5 text-sm text-slate-600">
                 Arduino Smart Street Lights (LDR), ultrasonic alarms, and 2WD obstacle rovers.
@@ -72,7 +72,7 @@ export function ParentOutcomes() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:col-span-2">
               <h3 className="font-heading text-base font-bold text-slate-900">
-                Class 8–12 Innovators
+                Connected Projects & AI
               </h3>
               <p className="mt-1.5 text-sm text-slate-600">
                 Wi-Fi IoT weather &amp; plant telemetry dashboards, Python problem-solving, and introductory Machine Learning classifiers.

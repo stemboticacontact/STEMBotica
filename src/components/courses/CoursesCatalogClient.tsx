@@ -17,7 +17,6 @@ const CATEGORIES: ("All" | CourseCategory)[] = [
 
 const LEVELS: ("All" | CourseLevel)[] = ["All", "Beginner", "Intermediate", "Advanced"];
 
-const CLASS_RANGES = ["All", "Class 4-6", "Class 6-9", "Class 8-12", "Class 4-12"] as const;
 
 type KitFilter = "all" | "with-kit" | "without-kit";
 type PriceFilter = "all" | "under-1000" | "1000-1500" | "kit-under-3000";
@@ -33,7 +32,6 @@ export function CoursesCatalogClient({
   const [search, setSearch] = useState(initialQuery);
   const [category, setCategory] = useState<"All" | CourseCategory>("All");
   const [level, setLevel] = useState<"All" | CourseLevel>("All");
-  const [classRange, setClassRange] = useState<string>("All");
   const [kitFilter, setKitFilter] = useState<KitFilter>("all");
   const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -41,15 +39,13 @@ export function CoursesCatalogClient({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setSearch(params.get("q") ?? initialQuery);
-    const value = params.get("class");
-    if (value && CLASS_RANGES.some(range => range === value)) setClassRange(value);
+    setCategory(CATEGORIES.find(item => item === params.get("category")) ?? "All");
   }, [initialQuery]);
 
   const resetFilters = () => {
     setSearch("");
     setCategory("All");
     setLevel("All");
-    setClassRange("All");
     setKitFilter("all");
     setPriceFilter("all");
     setSortBy("featured");
@@ -63,14 +59,12 @@ export function CoursesCatalogClient({
         const matchesQuery =
           c.title.toLowerCase().includes(q) ||
           c.shortDescription.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q) ||
-          c.classRange.toLowerCase().includes(q);
+          c.category.toLowerCase().includes(q);
         if (!matchesQuery) return false;
       }
 
       if (category !== "All" && c.category !== category) return false;
       if (level !== "All" && c.level !== level) return false;
-      if (classRange !== "All" && c.classRange !== classRange) return false;
 
       if (kitFilter === "with-kit" && !c.hasKit) return false;
       if (kitFilter === "without-kit" && c.hasKit) return false;
@@ -101,13 +95,12 @@ export function CoursesCatalogClient({
       sorted.sort((a, b) => b.projectCount - a.projectCount);
     }
     return sorted;
-  }, [courses, search, category, level, classRange, kitFilter, priceFilter, sortBy]);
+  }, [courses, search, category, level, kitFilter, priceFilter, sortBy]);
 
   const hasActiveFilters =
     search.trim() !== "" ||
     category !== "All" ||
     level !== "All" ||
-    classRange !== "All" ||
     kitFilter !== "all" ||
     priceFilter !== "all";
 
@@ -129,7 +122,7 @@ export function CoursesCatalogClient({
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by topic, project, or class (e.g. Arduino, IoT, Python)..."
+              placeholder="Search by topic, or project (e.g. Arduino, IoT, Python)..."
               className="min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#183D35] focus:bg-white focus:outline-none"
             />
           </div>
@@ -186,7 +179,7 @@ export function CoursesCatalogClient({
 
         {/* Secondary Filters (always visible on md+, collapsible on mobile) */}
         <div
-          className={`mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4 ${
+          className={`mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-3 ${
             mobileFiltersOpen ? "grid" : "hidden md:grid"
           }`}
         >
@@ -203,24 +196,6 @@ export function CoursesCatalogClient({
               {LEVELS.map((lvl) => (
                 <option key={lvl} value={lvl}>
                   {lvl === "All" ? "All Levels" : lvl}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-class" className="block text-xs font-semibold text-slate-600">
-              Class Range
-            </label>
-            <select
-              id="filter-class"
-              value={classRange}
-              onChange={(e) => setClassRange(e.target.value)}
-              className="mt-1 min-h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800"
-            >
-              {CLASS_RANGES.map((cls) => (
-                <option key={cls} value={cls}>
-                  {cls === "All" ? "All Classes (4–12)" : cls}
                 </option>
               ))}
             </select>

@@ -36,8 +36,6 @@ export interface CourseItem {
   fullSummary: string;
   category: CourseCategory;
   level: CourseLevel;
-  classRange: "Class 4-6" | "Class 6-9" | "Class 8-12" | "Class 4-12";
-  ageRange: string;
   duration: string;
   projectCount: number;
   languageSupport: string;
@@ -82,8 +80,6 @@ export const coursesData: CourseItem[] = [
       "Designed for first-time builders, this guided project course takes students from understanding breadboards and LEDs to programming an Arduino Uno with Light Dependent Resistors (LDR). Students can practice every circuit in Tinkercad before their physical kit arrives at home.",
     category: "Arduino",
     level: "Beginner",
-    classRange: "Class 6-9",
-    ageRange: "11–15 yrs",
     duration: "4 Weeks (12 Lessons)",
     projectCount: 4,
     languageSupport: "English + Hindi Explanations",
@@ -123,7 +119,7 @@ export const coursesData: CourseItem[] = [
       "Optional physical kit (students can start immediately on Tinkercad)",
     ],
     whoIsThisFor: [
-      "Students in Class 6 to 9 curious about how automatic lights and gadgets work",
+      "Learners curious about how automatic lights and gadgets work",
       "Beginners preparing for school science exhibitions or ATL tinkering labs",
       "Parents looking for structured screen time that ends in a working physical model",
     ],
@@ -188,8 +184,6 @@ export const coursesData: CourseItem[] = [
       "Students explore how digital microcontrollers create smooth dimming and millions of colours using PWM. By combining RGB LEDs, potentiometers, and simple code loops, learners build a real desk lamp they can customize and gift or display.",
     category: "STEM Basics",
     level: "Beginner",
-    classRange: "Class 4-6",
-    ageRange: "9–12 yrs",
     duration: "3 Weeks (9 Lessons)",
     projectCount: 3,
     languageSupport: "English + Hindi Explanations",
@@ -222,10 +216,10 @@ export const coursesData: CourseItem[] = [
     ],
     requirements: [
       "Laptop or PC with internet connection",
-      "No prior coding needed — beginner friendly for Class 4–6",
+      "No prior coding needed",
     ],
     whoIsThisFor: [
-      "Young makers (age 9–12) who enjoy art + technology projects",
+      "Makers who enjoy art + technology projects",
       "Students taking their first step from block thinking into real hardware",
     ],
     trainer: {
@@ -257,8 +251,8 @@ export const coursesData: CourseItem[] = [
     ],
     faqs: [
       {
-        question: "Is this too advanced for a Class 4 student?",
-        answer: "We pace every step visually with clear wiring overlays and Hindi/English explanations so 9-year-olds can follow along comfortably.",
+        question: "Do I need coding experience to start?",
+        answer: "No coding experience is needed. The lessons use step-by-step wiring visuals and English and Hindi explanations.",
       },
     ],
   },
@@ -273,8 +267,6 @@ export const coursesData: CourseItem[] = [
       "Go beyond offline circuits! Students learn how smart homes work by connecting a Wi-Fi microcontroller to cloud dashboards, reading live temperature and humidity data, and triggering alerts safely.",
     category: "IoT",
     level: "Intermediate",
-    classRange: "Class 8-12",
-    ageRange: "13–17 yrs",
     duration: "6 Weeks (16 Lessons)",
     projectCount: 4,
     languageSupport: "English + Hindi Explanations",
@@ -310,8 +302,8 @@ export const coursesData: CourseItem[] = [
       "Basic familiarity with Arduino or any introductory coding helps (recap included)",
     ],
     whoIsThisFor: [
-      "Class 8–12 students building science fair or CBSE/ATL innovation projects",
-      "Teens interested in smart homes, agriculture tech, and connected devices",
+      "Learners building science fair or CBSE/ATL innovation projects",
+      "Learners interested in smart homes, agriculture tech, and connected devices",
     ],
     trainer: {
       name: "[Trainer Name Placeholder]",
@@ -358,8 +350,6 @@ export const coursesData: CourseItem[] = [
       "Every student dreams of building a moving robot! In this hands-on course, learners understand DC gear motors, L298N motor drivers, ultrasonic distance sensing, and autonomous navigation logic to build their own Obstacle-Avoiding Robot.",
     category: "Robotics",
     level: "Intermediate",
-    classRange: "Class 6-9",
-    ageRange: "11–15 yrs",
     duration: "6 Weeks (15 Lessons)",
     projectCount: 3,
     languageSupport: "English + Hindi Explanations",
@@ -395,7 +385,7 @@ export const coursesData: CourseItem[] = [
       "4x AA alkaline or rechargeable batteries (sourced locally)",
     ],
     whoIsThisFor: [
-      "Students in Class 6–9 excited about mechanical assembly + coding",
+      "Learners excited about mechanical assembly + coding",
       "School robotics club members preparing for robo-race or exhibition events",
     ],
     trainer: {
@@ -443,8 +433,6 @@ export const coursesData: CourseItem[] = [
       "No hardware needed! Students build strong computational thinking with Python — variables, loops, conditionals, functions, and Turtle graphics — through playful mini-projects that prepare them for school computer science and future AI courses.",
     category: "Coding",
     level: "Beginner",
-    classRange: "Class 4-12",
-    ageRange: "10–16 yrs",
     duration: "5 Weeks (15 Lessons)",
     projectCount: 5,
     languageSupport: "English + Hindi Explanations",
@@ -474,7 +462,7 @@ export const coursesData: CourseItem[] = [
       "No physical kit required for this course",
     ],
     whoIsThisFor: [
-      "Students in Class 4–10 starting text-based coding",
+      "Learners starting text-based coding",
       "Learners looking to strengthen CBSE/ICSE Python fundamentals",
     ],
     trainer: {
@@ -522,8 +510,6 @@ export const coursesData: CourseItem[] = [
       "Demystifies Artificial Intelligence for school students. Rather than passively using AI apps, students train visual & sound classifiers, test bias and edge cases, and build a mini smart-sorting project.",
     category: "AI",
     level: "Advanced",
-    classRange: "Class 8-12",
-    ageRange: "13–17 yrs",
     duration: "5 Weeks (14 Lessons)",
     projectCount: 3,
     languageSupport: "English + Hindi Explanations",
@@ -551,13 +537,13 @@ export const coursesData: CourseItem[] = [
       "Helpful if student knows basic Scratch or Python logic",
     ],
     whoIsThisFor: [
-      "Class 8–12 students curious about how ChatGPT, vision AI, and self-driving cars learn",
+      "Learners curious about how ChatGPT, vision AI, and self-driving cars learn",
       "CBSE AI subject learners looking for practical hands-on projects",
     ],
     trainer: {
       name: "[Trainer Name Placeholder]",
       role: "AI & Data Educator, STEMBotica",
-      bio: "[Add real bio here] — Designs age-appropriate ML and ethical AI workshops for teens.",
+      bio: "[Add real bio here] — Designs introductory ML and ethical AI workshops.",
     },
     modules: [
       {

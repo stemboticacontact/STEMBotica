@@ -33,8 +33,7 @@ export function SearchModal({
       (course) =>
         course.title.toLowerCase().includes(q) ||
         course.category.toLowerCase().includes(q) ||
-        course.shortDescription.toLowerCase().includes(q) ||
-        course.classRange.toLowerCase().includes(q)
+        course.shortDescription.toLowerCase().includes(q)
     );
   }, [query]);
 
@@ -94,7 +93,7 @@ export function SearchModal({
                         {course.title}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {course.category} • {course.classRange} • {course.level}
+                        {course.category} • {course.level}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">

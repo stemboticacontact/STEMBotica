@@ -5,7 +5,7 @@ const steps = [
     step: "Step 1",
     title: "Order Course or Course + Kit",
     description:
-      "Choose your child's class level and pick 'Course Only' or 'Course + Kit'. Watch the free course introduction before choosing.",
+      "Choose a project that interests your child and pick 'Course Only' or 'Course + Kit'. Watch the free course introduction before choosing.",
     icon: Laptop,
     color: "bg-[#EAF0E9] text-[#183D35]",
   },

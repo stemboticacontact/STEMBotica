@@ -8,7 +8,6 @@ export interface KitBundleItem {
   name: string;
   tagline: string;
   level: "Beginner" | "Intermediate";
-  classRange: string;
   /** PLACEHOLDER DATA: Replace with real kit-only price */
   kitOnlyPrice: number;
   /** PLACEHOLDER DATA: Replace with real bundle price */
@@ -18,7 +17,6 @@ export interface KitBundleItem {
   safetyNote: string;
   deliveryEstimate: string;
   contents: string[];
-  badgeColor: "primary" | "accent" | "green";
 }
 
 export const kitsData: KitBundleItem[] = [
@@ -28,7 +26,6 @@ export const kitsData: KitBundleItem[] = [
     name: "STEMBotica Arduino Starter Kit",
     tagline: "Everything needed to build the Smart Street Light (LDR) and 3 bonus circuits.",
     level: "Beginner",
-    classRange: "Class 6–9",
     kitOnlyPrice: 1699,
     bundlePrice: 2499,
     linkedCourseSlug: "arduino-basics-smart-street-light",
@@ -42,15 +39,13 @@ export const kitsData: KitBundleItem[] = [
       "Red, Yellow, Green, White LEDs + 220Ω / 10kΩ Resistors",
       "Jumper Wire Pack + Printed Pinout Card",
     ],
-    badgeColor: "primary",
   },
   {
     id: "kit-rgb-mood-lamp",
     slug: "creative-rgb-mood-lamp-kit",
     name: "STEMBotica Creative Light & PWM Kit",
-    tagline: "Hands-on RGB colour mixing kit tailored for younger Class 4–6 makers.",
+    tagline: "Hands-on RGB colour mixing kit for hands-on electronics projects.",
     level: "Beginner",
-    classRange: "Class 4–6",
     kitOnlyPrice: 1399,
     bundlePrice: 1999,
     linkedCourseSlug: "rgb-led-and-pwm-mood-lamp",
@@ -64,7 +59,6 @@ export const kitsData: KitBundleItem[] = [
       "Mini Breadboard, Resistors & Jumper Wires",
       "Printed Colour Mixing Reference Guide",
     ],
-    badgeColor: "accent",
   },
   {
     id: "kit-iot-builder",
@@ -72,7 +66,6 @@ export const kitsData: KitBundleItem[] = [
     name: "STEMBotica Wi-Fi IoT Builder Kit",
     tagline: "Build connected temperature monitors, moisture alerts, and smart home demos.",
     level: "Intermediate",
-    classRange: "Class 8–12",
     kitOnlyPrice: 2099,
     bundlePrice: 3299,
     linkedCourseSlug: "iot-for-beginners",
@@ -85,7 +78,6 @@ export const kitsData: KitBundleItem[] = [
       "Soil Moisture Sensor + 5V Demo Relay Module",
       "Breadboard, Buzzer, LEDs & Jumper Wires",
     ],
-    badgeColor: "green",
   },
   {
     id: "kit-2wd-rover",
@@ -93,7 +85,6 @@ export const kitsData: KitBundleItem[] = [
     name: "STEMBotica 2WD Obstacle Rover Kit",
     tagline: "Complete wheeled robotics kit with chassis, dual gear motors, and ultrasonic eyes.",
     level: "Intermediate",
-    classRange: "Class 6–9",
     kitOnlyPrice: 2499,
     bundlePrice: 3799,
     linkedCourseSlug: "intro-to-robotics",
@@ -107,6 +98,5 @@ export const kitsData: KitBundleItem[] = [
       "HC-SR04 Ultrasonic Sensor + Mounting Bracket",
       "AA Battery Holder & Jumper Cables",
     ],
-    badgeColor: "primary",
   },
 ];
