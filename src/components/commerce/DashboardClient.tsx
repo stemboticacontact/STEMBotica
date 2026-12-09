@@ -30,9 +30,9 @@ export function DashboardClient() {
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#A8C6B0] bg-[#EAF0E9] p-6 sm:flex-row sm:items-center">
         <div>
           <Badge variant="primary">Mock Student Dashboard</Badge>
-          <h1 className="mt-2 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h2 className="mt-2 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
             Welcome back, [Student Name]
-          </h1>
+          </h2>
           <p className="mt-1 text-sm text-slate-700">
             Sample placeholder view showing how enrolled courses, kit status, and certificates will
             appear once connected to the LMS.

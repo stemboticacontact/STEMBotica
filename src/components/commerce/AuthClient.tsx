@@ -127,9 +127,7 @@ export function AuthClient() {
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
-            Auth is disabled in this frontend build (
-            <code>{"// TODO: connect to the course platform / auth later"}</code>). Use the button
-            below to preview the student dashboard.
+            This sign-in screen is a preview. You can explore any workspace without an account.
           </span>
         </div>
       )}
@@ -139,7 +137,7 @@ export function AuthClient() {
           href="/dashboard"
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#F47719] bg-[#FFF1E4] px-4 py-2.5 text-sm font-semibold text-[#C23B0A] hover:bg-[#B84B0B] hover:text-white transition-colors"
         >
-          <span>Preview &ldquo;My Courses&rdquo; Dashboard (Mock)</span>
+          <span>Browse workspace previews</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
