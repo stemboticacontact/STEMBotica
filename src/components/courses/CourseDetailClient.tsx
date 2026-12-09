@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Assessment } from "./Assessment";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -19,7 +19,7 @@ import { useApp } from "@/context/AppContext";
 import { Badge } from "@/components/ui/Badge";
 import { Accordion } from "@/components/ui/Accordion";
 import { CurriculumAccordion } from "./CurriculumAccordion";
-import { CertificatePreview } from "./CertificatePreview";
+
 import { CourseCard } from "./CourseCard";
 
 export function CourseDetailClient({
@@ -118,8 +118,8 @@ export function CourseDetailClient({
             </div>
 
             <figure className="mt-7 overflow-hidden rounded-2xl border border-[#A8C6B0] bg-[#183D35]">
-              <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`} alt={`Illustrative project: ${course.thumbnailLabel}`} width={800} height={500} priority className="aspect-video w-full object-cover"/>
-              <figcaption className="flex flex-wrap justify-between gap-2 px-4 py-3 text-sm text-white"><strong>{course.thumbnailLabel}</strong><span className="text-xs">AI-generated concept image · Video preview coming later</span></figcaption>
+              <video controls playsInline preload="none" aria-label={course.title + " free introduction"} className="aspect-video w-full" poster={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`} src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/videos/${course.slug}.mp4`}/>
+              <figcaption className="p-4 text-sm text-white">Free course introduction · Project and module overview</figcaption>
             </figure>
           </div>
 
@@ -300,7 +300,7 @@ export function CourseDetailClient({
               <h2 className="mb-4 font-heading text-xl font-bold text-slate-900">
                 Sample Curriculum &amp; Lessons
               </h2>
-              <CurriculumAccordion modules={course.modules} />
+              <CurriculumAccordion course={course} />
             </div>
 
             {/* Kit Contents (if applicable) */}
@@ -359,7 +359,7 @@ export function CourseDetailClient({
               <h2 className="mb-4 font-heading text-xl font-bold text-slate-900">
                 Certificate of Completion
               </h2>
-              <CertificatePreview courseTitle={course.title} />
+              <Assessment slug={course.slug} title={course.title} />
             </div>
 
             {/* Course FAQs */}

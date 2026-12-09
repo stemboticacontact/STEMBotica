@@ -19,9 +19,10 @@ export const siteConfig = {
     supportHours: "Mon–Sat, 9:30 AM – 6:30 PM IST",
   },
   socialLinks: [
-    { label: "YouTube", href: "#youtube-placeholder" },
-    { label: "Instagram", href: "#instagram-placeholder" },
-    { label: "LinkedIn", href: "#linkedin-placeholder" },
+    { label: "X", href: "https://x.com/stembotica" },
+    { label: "YouTube", href: "https://www.youtube.com/@stembotica" },
+    { label: "Instagram", href: "https://www.instagram.com/stembotica/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/stembotica/" },
   ],
   navLinks: [
     { key: "courses", href: "/courses" },

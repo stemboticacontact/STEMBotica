@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PurchasedAccess } from "./PurchasedAccess";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, LayoutDashboard } from "lucide-react";
 import { workspaces, type WorkspaceId, type WorkspaceSection } from "@/data/workspaces";
@@ -28,6 +29,7 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{workspace.title}</h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#eaf0e9] sm:text-base">{workspace.description}</p>
       </header>
+      {(role === "school-admin" || role === "student") && <PurchasedAccess school={role === "school-admin"}/>}
       <div className="mt-6 grid items-start gap-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label={`${workspace.title} sections`} className="flex flex-wrap gap-2 rounded-2xl border border-brand-primary/15 bg-white p-3 lg:flex-col">
           {[{ title: "Overview" }, ...workspace.sections].map(({ title }, position) => {

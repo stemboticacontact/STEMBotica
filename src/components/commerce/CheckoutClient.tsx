@@ -2,20 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Info, Lock, Tag } from "lucide-react";
+import { Lock, Tag } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { saveOrder } from "@/lib/preview-orders";
 import { formatINR } from "@/lib/format";
 
 export function CheckoutClient() {
-  const { cart, cartSubtotal, appliedCoupon, discountPercent, applyCouponCode } = useApp();
+  const { cart, clearCart, cartSubtotal, appliedCoupon, discountPercent, applyCouponCode } = useApp();
   const [couponInput, setCouponInput] = useState(appliedCoupon ?? "");
   const [couponFeedback, setCouponFeedback] = useState<{
     valid: boolean;
     message: string;
   } | null>(null);
-  const [razorpayNotice, setRazorpayNotice] = useState(false);
+  const [receipt,setReceipt] = useState("");
+  const [error,setError] = useState("");
 
-  const hasPhysicalKit = cart.some((item) => item.purchaseMode === "course-kit");
+  const hasPhysicalKit = cart.some((item) => item.purchaseMode === "course-kit" || item.purchaseMode === "kit-only");
   const discountAmount = Math.round((cartSubtotal * discountPercent) / 100);
   const total = Math.max(0, cartSubtotal - discountAmount);
 
@@ -25,10 +27,22 @@ export function CheckoutClient() {
     setCouponFeedback({ valid: res.valid, message: res.message });
   };
 
-  const handleRazorpayClick = () => {
-    // TODO: integrate Razorpay payment here
-    setRazorpayNotice(true);
-  };
+  function completePreviewOrder() {
+    if (!cart.length) return;
+    const id = crypto.randomUUID();
+    try {
+      saveOrder({id, total, items:cart, assignments:{}});
+      setReceipt(id);
+      clearCart();
+    } catch { setError("Unable to save this preview order in your browser."); }
+  }
+
+  if (receipt) return <section className="space-y-4 rounded-2xl border bg-white p-8">
+    <h1 className="text-2xl font-bold">Preview order complete</h1>
+    <p>Reference {receipt.slice(0,8)}. No payment was taken.</p>
+    <Link className="mr-4 underline" href="/dashboard/student">View learner courses</Link>
+    <Link className="underline" href="/dashboard/school-admin">Manage school seats</Link>
+  </section>;
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12">
@@ -36,7 +50,7 @@ export function CheckoutClient() {
       <div className="space-y-6 lg:col-span-7">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
           <h2 className="font-heading text-xl font-bold text-slate-900">
-            Student &amp; Parent Details
+            {cart.some(item => item.seats) ? "School billing contact" : "Purchaser details"}
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             UI layout only — no personal data is transmitted or stored on any server.
@@ -45,7 +59,7 @@ export function CheckoutClient() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="studentName" className="block text-xs font-semibold text-slate-700">
-                Student Full Name *
+                {cart.some(item => item.seats) ? "School name" : "Learner or purchaser name"}
               </label>
               <input
                 id="studentName"
@@ -74,7 +88,7 @@ export function CheckoutClient() {
 
             <div>
               <label htmlFor="parentName" className="block text-xs font-semibold text-slate-700">
-                Parent / Guardian Name *
+                Contact name
               </label>
               <input
                 id="parentName"
@@ -86,7 +100,7 @@ export function CheckoutClient() {
 
             <div>
               <label htmlFor="parentPhone" className="block text-xs font-semibold text-slate-700">
-                Parent Phone / WhatsApp *
+                Contact phone / WhatsApp
               </label>
               <input
                 id="parentPhone"
@@ -182,7 +196,7 @@ export function CheckoutClient() {
                   <div>
                     <p className="font-semibold text-slate-900">{item.title}</p>
                     <p className="text-xs text-slate-500">
-                      {item.purchaseMode === "course-kit" ? "Course + Kit" : "Course Only"} ×{" "}
+                      {({ "course-kit": "Course + Kit", "course-only": "Course only", "kit-only": "Hardware kit", "school-package": "School package" })[item.purchaseMode]} ×{" "}
                       {item.quantity}
                     </p>
                   </div>
@@ -251,25 +265,15 @@ export function CheckoutClient() {
           {/* Razorpay UI Button Placeholder */}
           <button
             type="button"
-            onClick={handleRazorpayClick}
+            disabled={!cart.length} onClick={completePreviewOrder}
             className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#183D35] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#102D27] cursor-pointer"
           >
             <Lock className="h-4 w-4" aria-hidden="true" />
-            <span>Pay with Razorpay</span>
+            <span>Complete preview order</span>
           </button>
 
-          {razorpayNotice && (
-            <div
-              role="status"
-              className="mt-3 flex items-start gap-2 rounded-xl border border-[#A8C6B0] bg-[#EAF0E9] p-3 text-xs text-[#183D35]"
-            >
-              <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Payment gateway is intentionally disabled in this frontend-only build
-                (<code>{"// TODO: integrate Razorpay payment here"}</code>).
-              </span>
-            </div>
-          )}
+          <p className="mt-3 text-xs">Preview checkout uses sample prices. No payment or shipment is initiated.</p>
+          {error && <p role="alert">{error}</p>}
         </div>
       </aside>
     </div>

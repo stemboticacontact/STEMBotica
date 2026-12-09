@@ -90,6 +90,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           </p>
         </div>
 
+        <button className="rounded-lg border px-3 py-2 text-sm font-semibold" onClick={() => addToCart({id: kit.id, itemType: "kit", slug: kit.linkedCourseSlug, title: kit.name, purchaseMode: "kit-only", unitPrice: kit.kitOnlyPrice})}>Add kit only</button>
         <button
           type="button"
           onClick={handleAddBundle}

@@ -10,7 +10,8 @@ export interface CartItem {
   itemType: "course" | "kit";
   slug: string;
   title: string;
-  purchaseMode: "course-only" | "course-kit" | "kit-only";
+  purchaseMode: "course-only" | "course-kit" | "kit-only" | "school-package";
+  seats?: number;
   unitPrice: number;
   quantity: number;
   kitName?: string;

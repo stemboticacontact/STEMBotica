@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, Clock, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { TeachingEnquiry } from "@/components/contact/TeachingEnquiry";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
@@ -71,6 +72,8 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
+          <TeachingEnquiry />
+          <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-3 text-sm">{siteConfig.socialLinks.map(profile => <a key={profile.label} href={profile.href} className="underline">{profile.label}</a>)}</nav>
           <ContactForm />
         </div>
       </div>

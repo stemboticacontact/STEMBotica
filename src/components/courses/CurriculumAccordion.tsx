@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { ChevronDown, Code2, FileQuestion, MonitorPlay, Wrench } from "lucide-react";
-import type { CourseModule } from "@/data/courses";
+import { Assessment } from "./Assessment";
+import type { CourseItem } from "@/data/courses";
 
 const typeIcon = {
   video: MonitorPlay,
@@ -11,12 +12,12 @@ const typeIcon = {
   quiz: FileQuestion,
 };
 
-export function CurriculumAccordion({ modules }: { modules: CourseModule[] }) {
-  const [openModuleId, setOpenModuleId] = useState<string | null>(modules[0]?.id ?? null);
+export function CurriculumAccordion({ course }: { course: CourseItem }) {
+  const [openModuleId, setOpenModuleId] = useState<string | null>(course.modules[0]?.id ?? null);
 
   return (
     <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      {modules.map((mod) => {
+      {course.modules.map((mod, index) => {
         const isOpen = openModuleId === mod.id;
         return (
           <div key={mod.id}>
@@ -64,6 +65,7 @@ export function CurriculumAccordion({ modules }: { modules: CourseModule[] }) {
                     </li>
                   );
                 })}
+                <li><Assessment slug={course.slug} title={course.title} moduleIndex={index}/></li>
               </ul>
             )}
           </div>

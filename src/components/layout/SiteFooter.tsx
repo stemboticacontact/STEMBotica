@@ -28,6 +28,7 @@ export function SiteFooter() {
               <span>{t.footer.backToMainSite}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+            <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-3 text-sm">{siteConfig.socialLinks.map(profile => <a key={profile.label} href={profile.href} className="underline">{profile.label}</a>)}</nav>
           </div>
 
           {/* Explore Links */}

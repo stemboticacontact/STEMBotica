@@ -87,7 +87,7 @@ export function CartClient() {
           >
             <div className="min-w-0">
               <span className="inline-block rounded-full bg-[#EAF0E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#183D35]">
-                {item.purchaseMode === "course-kit" ? "Course + Hardware Kit" : "Course Only"}
+                {({ "course-kit": "Course + Kit", "course-only": "Course only", "kit-only": "Hardware kit", "school-package": "School package" })[item.purchaseMode]}
               </span>
               <h2 className="mt-2 font-heading text-base font-bold text-slate-900 sm:text-lg">
                 <Link href={`/courses/${item.slug}`} className="hover:text-[#183D35]">

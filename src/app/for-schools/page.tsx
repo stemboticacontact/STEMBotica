@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Building2, GraduationCap, Percent, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SchoolPackage } from "@/components/schools/SchoolPackage";
 import { SchoolBatchForm } from "@/components/schools/SchoolBatchForm";
 import { BatchCodeVerifier } from "@/components/schools/BatchCodeVerifier";
 import { siteConfig } from "@/data/site";
@@ -60,6 +61,7 @@ export default function ForSchoolsPage() {
       <div className="mt-5">
         <Button href={siteConfig.contact.whatsappUrl}>Enquire on WhatsApp</Button>
       </div>
+      <SchoolPackage />
       {/* 4 Offerings */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {schoolOfferings.map((item) => {
