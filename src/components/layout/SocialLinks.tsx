@@ -12,11 +12,10 @@ export function SocialLinks() {
   return (
     <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-2">
       {siteConfig.socialLinks.map(({ label, href }) => (
-        <a key={label} href={href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-current/30 px-3 text-xs font-semibold hover:underline">
-          <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <a key={label} href={href} aria-label={label} title={label} className="grid size-11 place-items-center rounded-xl border border-current/20 bg-current/5 transition-colors hover:bg-current/15">
+          <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="currentColor">
             <path d={marks[label.toLowerCase() as keyof typeof marks]} />
           </svg>
-          {label}
         </a>
       ))}
     </nav>
