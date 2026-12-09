@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lms": "node server/lms.mjs",
+    "lms:account": "node server/lms.mjs account",
+    "lms:enroll": "node server/lms.mjs enroll",
     "lint": "eslint ."
   },
   "dependencies": {

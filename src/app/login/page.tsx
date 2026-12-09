@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AuthClient } from "@/components/commerce/AuthClient";
 import Image from "next/image";
 
-
 export const metadata: Metadata = {
   title: "Sign In",
   robots: { index: false },
@@ -19,7 +18,11 @@ export default function LoginPage() {
           <div className="relative">
             <h2 className="text-2xl font-bold">Your learning workspace</h2>
             <p className="mt-2 text-sm leading-relaxed">Explore lessons, projects, and school dashboards with a demo account.</p>
-
+            {process.env.NEXT_PUBLIC_LMS_ENABLED === "1" && (
+              <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/lms/`} className="mt-4 inline-block rounded-lg bg-white px-4 py-2 font-semibold text-brand-primary">
+                Sign in to the Robotics pilot
+              </a>
+            )}
           </div>
         </aside>
         <AuthClient />

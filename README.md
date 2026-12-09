@@ -71,3 +71,23 @@ This project is isolated from the main company website (`https://stembotica.co.i
 - Static export: `NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build`. GitHub Pages deploys the export on main.
 - The platform remains a preview: prices, learning content, login, payments and enquiry submission are not production services.
 - Visual smoke test: install Python Playwright and Chromium, serve the export at /STEMBotica/ and run `python scripts/smoke.py`.
+
+## Intro to Robotics LMS pilot
+
+The pilot has one lesson and a five-question quiz. Learner progress lives in SQLite and is available after sign-in from another browser. Each trainer sees the learners assigned to their account.
+
+Use Node 22.13 or newer. In PowerShell, from the project root:
+
+```powershell
+$env:NEXT_PUBLIC_LMS_ENABLED = '1'
+npm ci
+npm run build
+npm run lms:account -- pilot-trainer trainer
+npm run lms:account -- pilot-learner learner
+npm run lms:enroll -- pilot-learner pilot-trainer
+npm run lms
+```
+
+The account commands print generated passwords once. Deliver each password privately to its account holder. Open `http://localhost:3000/lms/`. The site sign-in page also links to the pilot when built with `NEXT_PUBLIC_LMS_ENABLED=1`.
+
+For a shared deployment, serve the build and API together through an HTTPS reverse proxy on the LMS origin. Set `LMS_ORIGIN` to that public origin and point `LMS_DATABASE` at an access-restricted persistent disk with backups. Set `LMS_HOST` only if the proxy requires a different bind address. If building under a subpath, pass the same `NEXT_PUBLIC_BASE_PATH` to the build and server. The default database is `.lms/pilot.sqlite`. GitHub Pages serves the static storefront and previews.
