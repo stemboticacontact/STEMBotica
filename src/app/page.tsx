@@ -12,7 +12,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 export const metadata: Metadata = {
   title: "STEMBotica Learn | Online Robotics, IoT, Arduino, Coding & AI Courses",
   description:
-    "Learn Robotics, IoT, Arduino, Python Coding, and AI by building real projects at home. Optional hardware kits delivered across India.",
+    "Learn Robotics, IoT, Arduino, Python Coding, and AI by building real projects at home. Hardware kits delivered across India.",
 };
 
 export default function HomePage() {

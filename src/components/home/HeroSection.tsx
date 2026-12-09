@@ -34,7 +34,7 @@ export function HeroSection() {
         <div className="max-w-[34rem]">
           <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#ebf5ed] sm:text-sm">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#102b23]/70 px-3 py-1.5">
-              <PackageCheck className="size-4" aria-hidden="true" /> Optional hands-on kits
+              <PackageCheck className="size-4" aria-hidden="true" /> Hands-on kits
             </span>
           </div>
 
@@ -44,7 +44,7 @@ export function HeroSection() {
             )}
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#edf5ef] sm:mt-5 sm:text-base lg:text-lg">
-            Discover robotics, coding, IoT and AI through hands-on projects, guided lessons and optional hardware kits — at your own pace.
+            Discover robotics, coding, IoT and AI through hands-on projects, guided lessons and hardware kits — at your own pace.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/courses" size="lg" className="focus-visible:outline-white">
