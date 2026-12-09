@@ -18,7 +18,7 @@ export function FeaturedCourses() {
               Featured Courses for Class 4–12
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Pick a course only or bundle it with a doorstep hardware kit. Course fees are indicative during this preview. Project images are AI-generated illustrations.
+              Pick a course only or bundle it with a doorstep hardware kit. Course fees are indicative during this preview.
             </p>
           </div>
           <Link

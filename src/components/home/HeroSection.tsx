@@ -21,7 +21,7 @@ export function HeroSection() {
     </div>
     <figure className="relative overflow-hidden rounded-[2rem] bg-[#183D35] shadow-xl">
      <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/hero-workshop-v2.webp`} alt="Illustrative scene of learners building a small robot in a STEM workshop" width={1200} height={900} priority className="aspect-[4/3] w-full object-cover"/>
-     <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm text-white"><strong>From ideas to inventions.</strong><span className="text-xs text-[#DDEBE0]">AI-generated concept image</span></figcaption>
+     <figcaption className="px-5 py-4 text-sm font-semibold text-white">From ideas to inventions.</figcaption>
     </figure>
    </div>
   </section>
