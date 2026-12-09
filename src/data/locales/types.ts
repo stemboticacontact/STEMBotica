@@ -3,6 +3,7 @@ export type LanguageCode = "en" | "hi";
 export interface LocaleDictionary {
   languageName: string;
   nav: {
+    home: string;
     courses: string;
     kits: string;
     schools: string;

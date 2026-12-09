@@ -8,6 +8,7 @@ import type { LocaleDictionary } from "./types";
 export const hi: LocaleDictionary = {
   languageName: "हिन्दी",
   nav: {
+    home: "होम",
     courses: "कोर्स",
     kits: "किट्स",
     schools: "स्कूलों के लिए",

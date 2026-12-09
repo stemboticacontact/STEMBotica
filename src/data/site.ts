@@ -25,6 +25,7 @@ export const siteConfig = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/stembotica/" },
   ],
   navLinks: [
+    { key: "home", href: "/" },
     { key: "courses", href: "/courses" },
     { key: "kits", href: "/kits" },
     { key: "schools", href: "/for-schools" },

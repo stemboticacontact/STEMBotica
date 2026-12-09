@@ -43,6 +43,7 @@ export function Assessment({ slug, title, moduleIndex }: { slug: string; title: 
       {questions.map((q,i) => <fieldset key={q.prompt} className="mb-4 border-t py-3"><legend className="font-semibold">{i+1}. {q.prompt}</legend>{q.options.map(option => <label key={option} className="block py-1"><input required type="radio" className="mr-2" name={`q-${i}`} checked={answers[i] === option} onChange={() => setAnswers({...answers, [i]:option})}/>{option}</label>)}</fieldset>)}
       <button className="rounded-lg bg-brand-primary px-4 py-2 text-white">Check score</button>
     </form> : <div role="status"><strong>Score: {score} / {questions.length}</strong>
+    <details className="my-3"><summary className="cursor-pointer font-semibold">Review your answers</summary><ol className="mt-3 space-y-3">{questions.map((q,i) => <li key={q.prompt}><strong>{i+1}. {answers[i] === q.answer ? "Correct" : "Review"}</strong><p>Your answer: {answers[i]}</p><p>{q.explanation}</p></li>)}</ol></details>
     <button className="ml-3 underline" onClick={() => {setScore(null);setAnswers({});}}>Try again</button></div>}</>}
   </div>;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthClient } from "@/components/commerce/AuthClient";
-import { WorkspaceDirectory } from "@/components/workspaces/WorkspaceDirectory";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Login & Sign Up",
@@ -9,9 +10,19 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <section className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:px-8">
-      <AuthClient />
-      <WorkspaceDirectory />
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:py-14">
+      <div className="grid overflow-hidden rounded-3xl border border-brand-primary/15 bg-white shadow-sm md:grid-cols-2">
+        <aside className="relative flex min-h-52 flex-col justify-end overflow-hidden bg-brand-primary px-7 py-8 text-white md:p-10">
+          <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/hero-workshop-v2.webp`} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102d27] via-[#102d27]/75 to-transparent"/>
+          <div className="relative">
+            <h2 className="text-2xl font-bold">Your learning workspace</h2>
+            <p className="mt-2 text-sm leading-relaxed">Explore lessons, projects, and school dashboards with a demo account.</p>
+            <Link href="/dashboard" className="mt-4 inline-block rounded-lg bg-white px-4 py-3 text-sm font-semibold text-brand-primary">Choose a demo workspace →</Link>
+          </div>
+        </aside>
+        <AuthClient />
+      </div>
     </section>
   );
 }

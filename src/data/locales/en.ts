@@ -3,6 +3,7 @@ import type { LocaleDictionary } from "./types";
 export const en: LocaleDictionary = {
   languageName: "English",
   nav: {
+    home: "Home",
     courses: "Courses",
     kits: "Kits",
     schools: "For Schools",

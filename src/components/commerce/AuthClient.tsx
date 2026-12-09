@@ -15,14 +15,14 @@ export function AuthClient() {
   };
 
   return (
-    <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="w-full bg-white p-6 sm:p-9">
       <div className="flex items-center gap-2.5">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
           <LockKeyhole className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
           <h1 className="font-heading text-xl font-bold text-slate-900">
-            {mode === "login" ? "Student & Parent Login" : "Create Student Account"}
+            {mode === "login" ? "Sign in to STEMBotica" : "Create Student Account"}
           </h1>
           <p className="text-xs text-slate-500">UI preview only — no real authentication</p>
         </div>

@@ -39,6 +39,6 @@ export function questionsFor(slug: string, moduleIndex?: number) {
     const column = reverse ? 1 : 0;
     const options = [0, 1, 3, 5].map(offset => pool[(index + offset) % pool.length][column]);
     const shift = (index * 3 + i + Math.floor(i / 3)) % 4;
-    return { prompt: reverse ? `What does “${term}” mean in this project?` : `Which term fits this description? ${meaning}.`, answer: options[0], options: [...options.slice(shift), ...options.slice(0, shift)] };
+    return { prompt: reverse ? `What does “${term}” mean in this project?` : `Which term fits this description? ${meaning}.`, explanation: term + ": " + meaning + ".", answer: options[0], options: [...options.slice(shift), ...options.slice(0, shift)] };
   });
 }
