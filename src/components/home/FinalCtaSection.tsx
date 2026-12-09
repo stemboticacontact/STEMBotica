@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 
 export function FinalCtaSection() {
   return (
-    <section className="home-panel-dark py-5 sm:py-8">
+    <section className="py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#183D35] px-6 py-10 text-white shadow-md sm:px-10 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="max-w-2xl">
