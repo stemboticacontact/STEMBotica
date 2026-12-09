@@ -29,7 +29,7 @@ const steps = [
 
 export function CourseKitExplainer() {
   return (
-    <section className="border-y border-slate-200 bg-slate-50 py-12 md:py-20">
+    <section className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight, CheckCircle2, PackageCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useApp } from "@/context/AppContext";
@@ -16,18 +15,10 @@ export function HeroSection() {
   const { t, language } = useApp();
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#102b23] text-white">
-      <Image
-        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/hero-workshop-v2.webp`}
-        alt=""
-        fill
-        sizes="100vw"
-        priority
-        className="object-cover object-[58%_25%] lg:object-[center_34%]"
-      />
+    <section className="relative overflow-hidden text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,33,27,0.04)_0%,rgba(12,33,27,0.24)_20%,rgba(12,33,27,0.9)_40%,#102b23_83%)] lg:bg-[linear-gradient(90deg,#102b23_4%,rgba(16,43,35,0.97)_24%,rgba(16,43,35,0.86)_41%,rgba(16,43,35,0.36)_65%,rgba(16,43,35,0.08)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgba(12,33,27,0.24)_20%,rgba(12,33,27,0.92)_40%,rgba(16,43,35,0.95)_85%)] lg:bg-[linear-gradient(90deg,rgba(16,43,35,0.98)_4%,rgba(16,43,35,0.95)_24%,rgba(16,43,35,0.85)_41%,rgba(16,43,35,0.30)_65%,transparent_100%)]"
       />
 
       <div className="relative mx-auto flex min-h-[34rem] max-w-7xl items-end px-5 pb-9 pt-48 sm:min-h-[38rem] sm:px-8 sm:pt-56 lg:min-h-[39rem] lg:items-center lg:py-16">

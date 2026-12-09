@@ -9,7 +9,7 @@ export function HomeFaqSection() {
   }));
 
   return (
-    <section className="border-t border-slate-200 bg-slate-50 py-12 md:py-20">
+    <section className="py-12 md:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">

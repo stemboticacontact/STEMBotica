@@ -11,7 +11,7 @@ const outcomes = [
 
 export function ParentOutcomes() {
   return (
-    <section className="border-y border-slate-200 bg-[#EAF0E9]/60 py-12 md:py-20">
+    <section className="py-12 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">
