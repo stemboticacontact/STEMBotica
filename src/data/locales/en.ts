@@ -38,7 +38,7 @@ export const en: LocaleDictionary = {
     affiliationNote: "Create. Learn. Innovate.",
   },
   whatsapp: {
-    tooltip: "Chat with STEMBotica",
+    tooltip: "Chat on WhatsApp",
     ariaLabel: "Chat with STEMBotica on WhatsApp",
   },
 };

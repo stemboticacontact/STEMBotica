@@ -36,7 +36,7 @@ All content lives in `src/data/`:
 - **`src/data/faqs.ts`**: Edit Home page FAQ accordion questions & answers.
 - **`src/data/testimonials.ts`**: Replace placeholder parent/student/teacher quotes.
 - **`src/data/schools.ts`**: Replace partner school placeholders and sample batch codes (`SCHOOL20`, `STEM10`).
-- **`src/data/site.ts`**: Update contact phone, email, Muradnagar/Ghaziabad address, social URLs, and `[WhatsApp number]`.
+- **`src/data/site.ts`**: Update contact phone, email, Muradnagar/Ghaziabad address, social URLs, and the WhatsApp enquiry link and display number.
 - **`src/data/locales/en.ts` & `src/data/locales/hi.ts`**: Expand English and Hindi (Devanagari) UI strings.
 
 ### Replacing the Logo
@@ -53,7 +53,6 @@ Search for `TODO:` across `src/` to wire live services later:
 3. **Coupon / Batch Code Validation**: `src/context/AppContext.tsx` (`MOCK_COUPONS`)
 4. **School Batch & Contact Forms**: `src/components/schools/SchoolBatchForm.tsx` and `src/components/contact/ContactForm.tsx`
 5. **Google Analytics (GA4) & Meta Pixel**: `src/components/analytics/AnalyticsPlaceholders.tsx`
-6. **WhatsApp Number**: `src/data/site.ts` (`whatsappNumberPlaceholder`)
 
 ---
 

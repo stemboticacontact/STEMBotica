@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SchoolBatchForm } from "@/components/schools/SchoolBatchForm";
 import { BatchCodeVerifier } from "@/components/schools/BatchCodeVerifier";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "For Schools & Robotics Labs",
@@ -56,7 +57,9 @@ export default function ForSchoolsPage() {
         </p>
       </div>
 
-      <div className="mt-5"><Button href="#school-enquiry">Explore School Demo Enquiry</Button></div>
+      <div className="mt-5">
+        <Button href={siteConfig.contact.whatsappUrl}>Enquire on WhatsApp</Button>
+      </div>
       {/* 4 Offerings */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {schoolOfferings.map((item) => {
@@ -90,7 +93,7 @@ export default function ForSchoolsPage() {
               How School Batches Work
             </h2>
             <ol className="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
-              <li>Submit the batch enquiry form with your approximate student count.</li>
+              <li>Send us a WhatsApp enquiry with your approximate student count.</li>
               <li>Our coordinator shares tailored Course + Kit pricing and a school batch code.</li>
               <li>Kits ship either in bulk to school or directly to students&apos; homes.</li>
               <li>Students access online lessons, Tinkercad labs, and earn certificates.</li>

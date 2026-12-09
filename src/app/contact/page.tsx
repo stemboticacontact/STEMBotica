@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -22,13 +22,28 @@ export default function ContactPage() {
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
           Talk to our team for course recommendations, kit help, or partner school batches.
-          This is a preview of the enquiry experience; online submission is not yet live.
+          Send your enquiry on WhatsApp. The online form is available as a preview.
         </p>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+            <div className="flex items-start gap-3">
+              <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#246447]" aria-hidden="true" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  WhatsApp enquiries
+                </p>
+                <a
+                  href={siteConfig.contact.whatsappUrl}
+                  className="mt-0.5 inline-block text-sm font-semibold text-[#183D35] underline"
+                >
+                  {siteConfig.contact.whatsappDisplayNumber}
+                </a>
+              </div>
+            </div>
+
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#C44D08]" aria-hidden="true" />
               <div>
@@ -53,8 +68,7 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-
-          </div>
+        </div>
 
         <div className="lg:col-span-7">
           <ContactForm />
