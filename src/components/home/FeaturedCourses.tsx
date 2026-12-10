@@ -1,3 +1,4 @@
+import { homeSection } from "./sectionStyles";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { coursesData } from "@/data/courses";
@@ -7,17 +8,17 @@ export function FeaturedCourses() {
   const featured = coursesData.filter((c) => c.featured);
 
   return (
-    <section className="py-12 md:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className={homeSection.spacing}>
+      <div className={homeSection.container}>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
+            <p className={`${homeSection.eyebrow} text-[#C44D08]`}>
               Project-Based Curriculum
             </p>
-            <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>
               Featured Courses
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+            <p className={`${homeSection.intro} max-w-2xl text-slate-600`}>
               Pick a course only or bundle it with a doorstep hardware kit. Course fees are indicative during this preview.
             </p>
           </div>
@@ -30,7 +31,7 @@ export function FeaturedCourses() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`${homeSection.grid} sm:grid-cols-2 lg:grid-cols-3`}>
           {featured.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}

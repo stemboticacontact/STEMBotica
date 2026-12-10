@@ -1,3 +1,4 @@
+import { homeSection } from "./sectionStyles";
 import { ChevronRight, Laptop, Package, Wrench } from "lucide-react";
 import styles from "./CourseKitExplainer.module.css";
 
@@ -30,21 +31,21 @@ const steps = [
 
 export function CourseKitExplainer() {
   return (
-    <section className="border-y border-[#dce8e0] bg-[#f1f7f3] py-10 md:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className={`${homeSection.spacing} border-y border-[#dce8e0] bg-[#f1f7f3]`}>
+      <div className={homeSection.container}>
         <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#215d49]">
+          <p className={`${homeSection.eyebrow} text-[#215d49]`}>
             How Course + Kit Works
           </p>
-          <h2 className="mt-1 text-balance font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h2 className={`mt-1 text-balance ${homeSection.heading} text-slate-900`}>
             From Screen to Working Hardware in 3 Steps
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className={`${homeSection.intro} text-slate-600`}>
             No hunting for parts in electronics markets or guessing wiring diagrams.
           </p>
         </div>
 
-        <ol className={`${styles.timeline} mt-7 grid gap-5 md:mt-8 md:grid-cols-3 lg:gap-6`}>
+        <ol className={`${styles.timeline} ${homeSection.grid} md:grid-cols-3`}>
           {steps.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -58,10 +59,10 @@ export function CourseKitExplainer() {
                 <span className={`${styles.node} ${item.color} grid size-12 place-items-center rounded-full border-2 md:size-16`} aria-hidden="true">
                   <Icon className="size-6 md:size-8" strokeWidth={1.6} />
                 </span>
-                <div className="flex-1 rounded-2xl border border-[#d2e0d7] bg-white p-5 pt-6 shadow-xs md:mt-4 md:pt-5">
+                <div className={`${homeSection.card} ${homeSection.cardPadding} flex-1 pt-6 md:mt-4 md:pt-5`}>
                   <p className={`text-xs font-bold ${index === 1 ? "text-[#9A4719]" : "text-[#215d49]"}`}>{item.step}</p>
-                  <h3 className="mt-1.5 font-heading text-base font-bold leading-snug text-slate-900 lg:text-lg">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                  <h3 className={`mt-1.5 ${homeSection.cardHeading} text-slate-900`}>{item.title}</h3>
+                  <p className={homeSection.cardBody}>{item.description}</p>
                 </div>
               </li>
             );
