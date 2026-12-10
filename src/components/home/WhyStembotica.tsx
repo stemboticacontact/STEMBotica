@@ -1,3 +1,4 @@
+import { homeSection } from "./sectionStyles";
 import { Award, Cpu, GraduationCap, Languages, MonitorPlay, ShieldCheck } from "lucide-react";
 
 const reasons = [
@@ -41,32 +42,32 @@ const reasons = [
 
 export function WhyStembotica() {
   return (
-    <section className="py-12 md:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className={homeSection.spacing}>
+      <div className={homeSection.container}>
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
+          <p className={`${homeSection.eyebrow} text-[#C44D08]`}>
             Why Parents &amp; Students Choose Us
           </p>
-          <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>
             Built for Indian School Students &amp; Home Internet Speeds
           </h2>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`${homeSection.grid} sm:grid-cols-2 lg:grid-cols-3`}>
           {reasons.map((reason) => {
             const Icon = reason.icon;
             return (
               <div
                 key={reason.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#A8C6B0]"
+                className={`${homeSection.card} ${homeSection.cardPadding} transition-colors hover:border-[#A8C6B0]`}
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-heading text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className={`mt-3 ${homeSection.cardHeading} text-slate-900`}>
                   {reason.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className={homeSection.cardBody}>
                   {reason.description}
                 </p>
               </div>
