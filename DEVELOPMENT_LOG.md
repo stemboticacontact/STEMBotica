@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-11 · Contact page usability (SB-009) · Codex Cloud
+
+- Made the main WhatsApp action easier to find, added topic-specific message drafts, and clarified the teaching enquiry form and contact details. See the Contact page PR for checks and rollout status.
+
 ## 2026-12-11 · Compact shared footer (SB-008) · Codex Cloud
 
 - Reduced the footer padding and gaps between rows and sections. Retained the footer text, links, and social button sizes.

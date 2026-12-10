@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-11
 
+- Improved the Contact page with a prominent WhatsApp button, quick links for course, kit, and school enquiries, and clearer teaching enquiry fields.
 - Reduced the height of the shared footer with tighter spacing on desktop and mobile.
 
 ## 2026-12-10
