@@ -3,10 +3,10 @@
 ## GitHub Pages storefront
 
 - Canonical repository is [stemboticacontact/STEMBotica](https://github.com/stemboticacontact/STEMBotica). The storefront is live at [STEMBotica Learn](https://stemboticacontact.github.io/STEMBotica/).
-- The [Pages workflow](.github/workflows/pages.yml) builds on pushes to `main` and can also run manually. It uses Node 22, installs from the lockfile using `npm ci`, then runs `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. It publishes the `out/` directory. Current deploys use tracked files. The old v0.2.0 archive and tag are historical references.
+- The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
-## Checks before review
+## Checks before automatic merge
 
 Use Node 22 for parity with Pages, or the newer Node version specified by the relevant service configuration. From a clean task branch, install locked dependencies with `npm ci`.
 
@@ -18,11 +18,16 @@ Use Node 22 for parity with Pages, or the newer Node version specified by the re
 
 Set `NEXT_PUBLIC_BASE_PATH=/STEMBotica` for the Pages-mode build. In PowerShell use `$env:NEXT_PUBLIC_BASE_PATH='/STEMBotica'`; in Bash use `NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build`. Use `npm run dev` for quick UI iteration. See [the smoke script](scripts/smoke.py) for existing checks against a served export at the Pages base path.
 
-## Verify after approval and merge
+## Merge and verify automatically
 
-1. Verify that the merged commit is on `origin/main` and wait for its [Pages Actions run](https://github.com/stemboticacontact/STEMBotica/actions/workflows/pages.yml) to finish.
-2. Check the live homepage plus affected routes, assets and interactions. Match the deployed version to the merge SHA in Actions. Confirm mobile and desktop rendering for visual changes.
-3. Record the run and live checks in the development log. If deployment fails, inspect logs before retrying. If a rollback is needed, submit a targeted revert PR against the last approved change, review the diff, and verify the replacement deployment. Preserve the tag and history.
+1. Confirm essential tests, the PR checks, and mergeability. Merge the tested PR through GitHub once the checks pass. GitHub's optional **Allow auto-merge** setting is separate from a Codex chat calling the supported PR merge operation after checks pass.
+2. Verify that the merge commit is on `origin/main` and wait for its [Pages Actions run](https://github.com/stemboticacontact/STEMBotica/actions/workflows/pages.yml) to finish.
+3. Check the live homepage plus affected routes, assets and interactions. Match the deployed version to the merge SHA in Actions. Confirm mobile and desktop rendering for visual changes.
+4. Record the run and live checks in the development log or linked PR. If deployment fails, inspect logs before retrying. If a rollback is needed, use a targeted revert PR, test it, and verify the replacement deployment. Preserve the tag and history.
+
+## Local and Cloud access
+
+Both chats use the same GitHub repository and PR process. Each environment needs a GitHub connection that can push branches, create and merge PRs, and read Actions status. The cloud environment should be attached to `stemboticacontact/STEMBotica` and start tasks from the current `main`. If it receives a permission error, reconnect or authorize that repository in Codex Cloud and use a GitHub identity with write access. Do not share personal tokens in chat or change unrelated repository protections.
 
 ## Intro to Robotics hosted pilot
 

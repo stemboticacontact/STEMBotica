@@ -4,10 +4,10 @@ This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes 
 
 ## 2026-12-11 · Shared workflow setup (SB-001) · Local Codex
 
-- **Scope:** Created the common project rules and handoff documents on `docs/shared-codex-workflow`, based on published `main`. Existing public README guidance was consolidated. Local LMS databases and test credential files are ignored on the public branch too.
+- **Scope:** Created the common project rules and handoff documents in [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1). Updated them to authorize each chat to automatically test, merge, and deploy in-scope website requests. Added PR build and lint verification to the Pages workflow. Existing public README guidance was consolidated. Local LMS databases and test credential files are ignored on the public branch too.
 - **Repository inspection:** Published `main` was `9c9311b`, with a [successful Pages run](https://github.com/stemboticacontact/STEMBotica/actions/runs/48573972181). The local `main` was `16d6474`, eight commits ahead of published `main`, with a clean working tree. Its tip matched remote `lms-pilot-hosting`, preserving the pilot and local integration history. `v0.2.0` remains available as a rollback reference.
-- **Verification:** Checked documentation links, the branch and diff, and merge compatibility with published `main`. No application code or deployment configuration is in scope for this PR.
-- **Remaining:** Owner review and approval, merge, then verify the Pages run for the merged commit. No main-branch merge at submission.
+- **Verification:** Checked documentation links, repository and branch settings, branch scope, and merge compatibility with published `main`. The PR and its checks are the implementation record. Verify the Pages run for the merge SHA and the live storefront after merge.
+- **Cloud readiness:** The saved STEMBotica Cloud environment is runnable and configured for this repository on `main`. Its first task should verify write access with its own credential. The separate LMS hosting approval and stable endpoint remain tracked in SB-002.
 
 ## 2026-12-10 · Homepage and interior consistency · Local Codex
 
@@ -30,4 +30,4 @@ This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes 
 
 ## Entry format
 
-Add newest entries first. Include **date and task ID**, **origin** (Local Codex or Codex Cloud), **branch/PR and changes**, **checks and results**, and **remaining issues or next owner action**. Link to the deployment run after an approved merge and record which live behavior was verified.
+Add newest entries first. Include **date and task ID**, **origin** (Local Codex or Codex Cloud), **commit/PR and changes**, **checks and results**, **deployment status**, and **remaining issues or next action**. Record which live behavior was verified and link to the deployment run. If status is recorded in the PR after merge, link to that PR.

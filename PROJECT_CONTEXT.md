@@ -2,6 +2,7 @@
 
 ## Confirmed direction
 
+- GitHub is the shared source of truth for both Codex chats. The production site deploys from `main`. A requested website change can proceed automatically through test, PR, merge, and deployment under [AGENTS.md](AGENTS.md).
 - **STEMBotica Learn** is the course storefront and learning portal. It complements the [STEMBotica company site](https://www.stembotica.co.in/). The current course portal is published at [GitHub Pages](https://stemboticacontact.github.io/STEMBotica/). See [Deployment](DEPLOYMENT.md) for hosting and branch responsibilities.
 - The official tagline is **From Roots to Rockets**. Preserve the existing mascot and wordmark, forest green, warm ivory, and orange palette, and established Poppins typography with Devanagari support.
 - The homepage uses the existing workshop image as the background of its opening section only. Home and the logo lead to the same homepage. Preserve the rest of the approved imagery and copy in visual-only tasks. Visible “AI-generated” image tags and the “From ideas to inventions” caption were removed. Keep meaningful image alt text and avoid presenting concept images as actual learner work.
