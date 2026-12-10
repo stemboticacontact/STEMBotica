@@ -1,0 +1,33 @@
+# Development log
+
+This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
+
+## 2026-12-11 · Shared workflow setup (SB-001) · Local Codex
+
+- **Scope:** Created the common project rules and handoff documents on `docs/shared-codex-workflow`, based on published `main`. Existing public README guidance was consolidated. Local LMS databases and test credential files are ignored on the public branch too.
+- **Repository inspection:** Published `main` was `9c9311b`, with a [successful Pages run](https://github.com/stemboticacontact/STEMBotica/actions/runs/48573972181). The local `main` was `16d6474`, eight commits ahead of published `main`, with a clean working tree. Its tip matched remote `lms-pilot-hosting`, preserving the pilot and local integration history. `v0.2.0` remains available as a rollback reference.
+- **Verification:** Checked documentation links, the branch and diff, and merge compatibility with published `main`. No application code or deployment configuration is in scope for this PR.
+- **Remaining:** Owner review and approval, merge, then verify the Pages run for the merged commit. No main-branch merge at submission.
+
+## 2026-12-10 · Homepage and interior consistency · Local Codex
+
+- **Changes:** Circuit timeline for Course + Kit (`726f664`), tightened sizing (`64319f1`), aligned the eight homepage sections (`79e60ce`), and standardized interior pages (`9c9311b`).
+- **Verification:** Compared exported wording, links, and media. Browser-checked 19 routes at five widths, and demo role sign-in and checkout on phone and desktop. Pages deployment and hosted interior routes were verified. The opening image and approved content were preserved.
+- **Remaining:** No open implementation issue for this styling change.
+
+## 2026-12-09 to 2026-12-10 · Robotics LMS pilot and hosting preparation · Local Codex
+
+- **Changes:** Created the persistent learner/trainer pilot (`7b12b74`). Verified it over a temporary HTTPS preview with isolated sample accounts. Prepared a Render Blueprint, health endpoint, generated test accounts, and opt-in main sign-in link (`16d6474` on `lms-pilot-hosting`).
+- **Verification:** Tested real role authentication, enrollment, a server-scored quiz, persistence across restart and fresh sign-in, restricted trainer access, hosting configuration, and credential rotation. No production learner information or credentials were published.
+- **Remaining:** Permanent hosting approval and endpoint verification, then a separate PR for the public sign-in link. See SB-002 and SB-003.
+
+## 2026-12-09 · Storefront and brand updates · Local Codex
+
+- **Changes:** Moved GitHub Pages to tracked source (`87e14bd`), wired the enquiry number, added the six demo workspaces, course and kit previews, school packages, free introductions, assessments and certificates (`524f62a`, `6f76671`, `5052fd0`). Implemented a common demo sign-in and WhatsApp enquiry routing (`671dbf6`).
+- **Changes:** Set the official tagline, made social links and the floating WhatsApp button icon-only, removed visible image tags, kept the photo on the opening section after reverting the fixed full-page background, removed grade/age navigation, and simplified the hero kit wording (`950276b`, `60a6aba`, `a2b4a59`, `f6f0535`, `2b3441b`, `f77a7a7`, `e6b7e7c`).
+- **Verification:** Tested the six sample roles and representative commerce flows, school seat assignment, quiz retries, and hosted pages. The 35-question assessment rejected 24 correct and granted a preview certificate at 25 correct.
+- **Remaining:** Production checkout, school seat entitlements, and real accounts are separate from the released previews.
+
+## Entry format
+
+Add newest entries first. Include **date and task ID**, **origin** (Local Codex or Codex Cloud), **branch/PR and changes**, **checks and results**, and **remaining issues or next owner action**. Link to the deployment run after an approved merge and record which live behavior was verified.
