@@ -1,0 +1,19 @@
+# Shared task list
+
+Use this list to coordinate across chats. Claim planned work in its task branch or PR before implementation. Record the originating chat, branch or PR, current status, and what is needed next.
+
+| ID | Status | Task and next decision | Branch / origin |
+|---|---|---|---|
+| SB-001 | Verification in PR | Shared GitHub workflow and documentation, including automatic merge and Pages verification. See the PR for merge and deployment status. Both chats start new tasks from the latest `origin/main`. | [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1) · Local Codex |
+| SB-002 | Blocked on owner | Deploy the Intro to Robotics LMS permanently. Approve the prepared paid host or provide an approved alternative. Verify HTTPS, persistent storage, and both test roles. | [`lms-pilot-hosting`](https://github.com/stemboticacontact/STEMBotica/tree/lms-pilot-hosting) · Local Codex |
+| SB-003 | Waiting on SB-002 | Add the verified Robotics pilot entry to the existing public sign-in page. Preserve the current design and demo sign-in. Use a separate tested PR and verify the live link. | To be assigned |
+| SB-004 | Planned | Prepare one live checkout path for an approved course, a bundle, a kit, and school seats. Confirm the merchant setup, prices, and fulfillment rules before taking payment. Verify payment on the server and link verified orders to access. | To be assigned |
+| SB-005 | Planned | Add real, cross-device school invitations and seat allocation, then learner progress and institute-scoped reporting. Confirm account ownership, consent, and access requirements. | To be assigned |
+| SB-006 | Planned | Review pilot course material and quiz questions with a trainer. Expand tracked lessons and implement certificates tied to server-side attempts and a verification link. | To be assigned |
+| SB-007 | Pending decision | Replace unapproved commercial placeholders and review privacy, terms, and refund copy before a production launch. Confirm the learning subdomain only if the owner wants to change public hosting or DNS. | To be assigned |
+
+## Completed
+
+- GitHub Pages builds the tracked source. The public storefront design and recent refinements are live.
+- Course, catalogue, kit, school, contact, checkout, account previews, introductions, and assessments are available with preview behavior documented in [Project context](PROJECT_CONTEXT.md).
+- The Intro to Robotics pilot was tested locally and through a temporary HTTPS preview. Permanent deployment remains SB-002.

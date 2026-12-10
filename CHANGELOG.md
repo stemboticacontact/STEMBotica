@@ -1,0 +1,22 @@
+# Changelog
+
+This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
+
+## 2026-12-10
+
+- Updated the Course + Kit steps with a compact circuit timeline that stacks on small screens.
+- Standardized heading sizes, card styling, and spacing across the homepage and interior pages. Preserved copy, links, and images, including the opening workshop photo.
+
+## 2026-12-09
+
+- Published the revised storefront with individual course, standalone kit, and Course + Kit options, school package previews, and browser-local sample checkout and seat assignment.
+- Added free introductions for six courses, module checks, a 35-question retryable final, and a preview certificate at a score of at least 70%. Added an interactive rover demonstration to Intro to Robotics.
+- Added one sign-in page for six demo roles and dedicated preview dashboards. Added a Home link that leads to the same page as the logo.
+- Updated the brand tagline to **From Roots to Rockets**. Added the official social profiles and icon-only links, and connected WhatsApp enquiries for courses, teaching options, and schools.
+- Made course and kit discovery independent of school grade, using topics, difficulty, and kit options.
+- Removed “AI-generated” image labels and the old hero caption. Moved the workshop photo behind the opening section of the homepage.
+- Updated Pages to build directly from tracked source and retained [the v0.2.0 rollback tag](https://github.com/stemboticacontact/STEMBotica/tree/v0.2.0).
+
+## 2026-12-08 · v0.2.0
+
+- Refreshed the website with the forest-green, ivory, and orange palette, the original logo, illustrated course cards, and a project gallery. Removed former institutional branding and sample social proof from the public presentation.
