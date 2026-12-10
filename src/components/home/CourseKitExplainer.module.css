@@ -11,12 +11,8 @@
 .node {
   position: relative;
   z-index: 1;
-  margin: 0 0 -0.75rem 1.25rem;
-  box-shadow: inset 0 0 0 0.35rem var(--surface);
-}
-
-.step > div:last-child {
-  padding-top: 1.75rem;
+  margin: 0 0 -0.5rem 1.25rem;
+  box-shadow: inset 0 0 0 0.25rem var(--surface);
 }
 
 .trace,
@@ -29,25 +25,21 @@
     margin: 0 auto;
   }
 
-  .step > div:last-child {
-    padding-top: 1.25rem;
-  }
-
   .trace {
     position: absolute;
-    inset: 1.375rem calc(-1 * var(--gap-half)) auto;
+    inset: 0.875rem calc(-1 * var(--gap-half)) auto;
     display: block;
-    height: 1.25rem;
+    height: 1.125rem;
     background: var(--track);
     clip-path: polygon(0 0, 28% 0, 28% calc(100% - 3px), 72% calc(100% - 3px), 72% 0, 100% 0, 100% 3px, calc(72% + 3px) 3px, calc(72% + 3px) 100%, calc(28% - 3px) 100%, calc(28% - 3px) 3px, 0 3px);
   }
 
   .step::before {
     position: absolute;
-    top: 4.75rem;
+    top: 3.875rem;
     left: 50%;
     width: 2px;
-    height: 1.5rem;
+    height: 1.125rem;
     background: var(--track);
     content: "";
   }
@@ -58,9 +50,9 @@
   .step:first-child::after,
   .step:last-child::after {
     position: absolute;
-    top: 1.05rem;
-    width: 0.85rem;
-    height: 0.85rem;
+    top: 0.655rem;
+    width: 0.625rem;
+    height: 0.625rem;
     border: 2px solid var(--track);
     border-radius: 50%;
     background: var(--surface);
@@ -78,12 +70,12 @@
 
   .arrow {
     position: absolute;
-    top: 1.47rem;
+    top: 0.96875rem;
     right: calc(-1 * var(--gap-half));
     z-index: 1;
     display: grid;
-    width: 1.65rem;
-    height: 1.65rem;
+    width: 1.375rem;
+    height: 1.375rem;
     place-items: center;
     transform: translate(50%, -50%);
     border: 2px solid var(--track);
@@ -94,7 +86,5 @@
 }
 
 @media (min-width: 1024px) {
-  .timeline { --gap-half: 1rem; }
-  .step::before { top: 5.5rem; }
-  .step > div:last-child { padding-top: 1.75rem; }
+  .timeline { --gap-half: 0.75rem; }
 }
