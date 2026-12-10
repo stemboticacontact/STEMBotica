@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-11
+
+- Reduced the height of the shared footer with tighter spacing on desktop and mobile.
+
 ## 2026-12-10
 
 - Updated the Course + Kit steps with a compact circuit timeline that stacks on small screens.
