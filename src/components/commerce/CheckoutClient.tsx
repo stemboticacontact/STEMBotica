@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Lock, Tag } from "lucide-react";
@@ -37,8 +38,8 @@ export function CheckoutClient() {
     } catch { setError("Unable to save this preview order in your browser."); }
   }
 
-  if (receipt) return <section className="space-y-4 rounded-2xl border bg-white p-8">
-    <h2 className="text-2xl font-bold">Preview order complete</h2>
+  if (receipt) return <section className={`${siteStyles.card} ${siteStyles.cardPadding} space-y-4`}>
+    <h2 className={siteStyles.cardHeading}>Preview order complete</h2>
     <p>Reference {receipt.slice(0,8)}. No payment was taken.</p>
     <p>Use the Student or School Admin demo account to review your order.</p>
     <Link className="underline" href="/login">Sign in to a demo workspace</Link>
@@ -46,8 +47,8 @@ export function CheckoutClient() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12">
-      <section className="self-start space-y-3 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 sm:p-8">
-        <h2 className="text-xl font-bold text-brand-primary">What this preview includes</h2>
+      <section className={`${siteStyles.card} ${siteStyles.cardPadding} self-start space-y-3 lg:col-span-7`}>
+        <h2 className={`${siteStyles.cardHeading} text-brand-primary`}>What this preview includes</h2>
         <p className="text-sm leading-relaxed text-slate-600">Review your total and place a sample order. The preview saves your order in this browser and does not ask for personal details.</p>
         {hasPhysicalKit && <p className="text-sm text-slate-600">Your order includes a physical kit. Delivery is available when live checkout launches.</p>}
         {cart.some(item => item.seats) && <p className="text-sm text-slate-600">After checkout, sign in with the School Admin demo account to try assigning seats.</p>}
@@ -55,8 +56,8 @@ export function CheckoutClient() {
 
       {/* Order Summary & Razorpay Placeholder */}
       <aside className="lg:col-span-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <h2 className="font-heading text-lg font-bold text-slate-900">Order Summary</h2>
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Order Summary</h2>
 
           {cart.length === 0 ? (
             <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">

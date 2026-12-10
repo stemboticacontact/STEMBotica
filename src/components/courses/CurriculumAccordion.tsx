@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import { ChevronDown, Code2, FileQuestion, MonitorPlay, Wrench } from "lucide-react";
 import { Assessment } from "./Assessment";
@@ -16,7 +17,7 @@ export function CurriculumAccordion({ course }: { course: CourseItem }) {
   const [openModuleId, setOpenModuleId] = useState<string | null>(course.modules[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <div className={`${siteStyles.card} divide-y divide-slate-200 overflow-hidden`}>
       {course.modules.map((mod, index) => {
         const isOpen = openModuleId === mod.id;
         return (

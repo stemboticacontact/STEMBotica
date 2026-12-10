@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import { Assessment } from "./Assessment";
 import { RoverDemo } from "./RoverDemo";
 import React, { useState } from "react";
@@ -81,7 +82,7 @@ export function CourseDetailClient({
     <div className="pb-24 lg:pb-12">
       {/* Top Hero Header */}
       <section className="border-b border-slate-200 bg-gradient-to-b from-[#EAF0E9] to-white py-8 sm:py-12">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className={`${siteStyles.container} grid gap-8 lg:grid-cols-12`}>
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">{course.category}</Badge>
@@ -94,7 +95,7 @@ export function CourseDetailClient({
               )}
             </div>
 
-            <h1 className="mt-4 font-heading text-2xl font-bold leading-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            <h1 className={`${siteStyles.pageTitle} mt-4 text-slate-900`}>
               {displayTitle}
             </h1>
 
@@ -126,7 +127,7 @@ export function CourseDetailClient({
 
           {/* Sticky Desktop Purchase Card */}
           <aside className="min-w-0 lg:col-span-4">
-            <div className="lg:sticky lg:top-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-md sm:p-6">
+            <div className={`${siteStyles.card} ${siteStyles.cardPadding} lg:sticky lg:top-24`}>
               <div className="flex items-baseline justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -260,12 +261,12 @@ export function CourseDetailClient({
       </section>
 
       {/* Main Course Body */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-12">
+          <div className="space-y-7 md:space-y-8 lg:col-span-12">
             {/* What you will build */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="font-heading text-xl font-bold text-slate-900">
+            <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
                 What You Will Build
               </h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -282,8 +283,8 @@ export function CourseDetailClient({
             </div>
 
             {/* What you will learn */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="font-heading text-xl font-bold text-slate-900">
+            <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
                 What You Will Learn
               </h2>
               <ul className="mt-4 space-y-2.5">
@@ -298,7 +299,7 @@ export function CourseDetailClient({
 
             {/* Syllabus */}
             <div>
-              <h2 className="mb-4 font-heading text-xl font-bold text-slate-900">
+              <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>
                 Sample Curriculum &amp; Lessons
               </h2>
               <CurriculumAccordion course={course} />
@@ -308,7 +309,7 @@ export function CourseDetailClient({
             {course.hasKit && course.kitContents && (
               <div className="rounded-2xl border border-[#A8C6B0] bg-[#EAF3E9]/60 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-heading text-xl font-bold text-slate-900">
+                  <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
                     Hardware Kit Contents ({course.kitName})
                   </h2>
                   <Badge variant="green">Safe 5V • No Soldering</Badge>
@@ -326,8 +327,8 @@ export function CourseDetailClient({
 
             {/* Requirements & Who this is for */}
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                <h2 className="font-heading text-lg font-bold text-slate-900">
+              <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
                   Requirements
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600">
@@ -340,8 +341,8 @@ export function CourseDetailClient({
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                <h2 className="font-heading text-lg font-bold text-slate-900">
+              <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
                   Who This Course Is For
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600">
@@ -357,7 +358,7 @@ export function CourseDetailClient({
 
             {/* Certificate Preview */}
             <div>
-              <h2 className="mb-4 font-heading text-xl font-bold text-slate-900">
+              <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>
                 Certificate of Completion
               </h2>
               <Assessment slug={course.slug} title={course.title} />
@@ -366,7 +367,7 @@ export function CourseDetailClient({
             {/* Course FAQs */}
             {course.faqs.length > 0 && (
               <div>
-                <h2 className="mb-4 font-heading text-xl font-bold text-slate-900">
+                <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>
                   Course FAQs
                 </h2>
                 <Accordion
@@ -384,10 +385,10 @@ export function CourseDetailClient({
         {/* Related Courses */}
         {relatedCourses.length > 0 && (
           <div className="mt-14 border-t border-slate-200 pt-10">
-            <h2 className="font-heading text-2xl font-bold text-slate-900">
+            <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
               Related Courses
             </h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`${siteStyles.grid} sm:grid-cols-2 lg:grid-cols-3`}>
               {relatedCourses.map((rel) => (
                 <CourseCard key={rel.id} course={rel} />
               ))}

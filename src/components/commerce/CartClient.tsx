@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
@@ -53,7 +54,7 @@ export function CartClient() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF0E9] text-[#183D35]">
           <ShoppingBag className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 font-heading text-xl font-bold text-slate-900">
+        <h2 className={`${siteStyles.cardHeading} mt-4 text-slate-900`}>
           Your cart is empty
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
@@ -83,13 +84,13 @@ export function CartClient() {
         {cart.map((item) => (
           <div
             key={`${item.id}-${item.purchaseMode}`}
-            className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
+            className={`${siteStyles.card} ${siteStyles.cardPadding} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}
           >
             <div className="min-w-0">
               <span className="inline-block rounded-full bg-[#EAF0E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#183D35]">
                 {({ "course-kit": "Course + Kit", "course-only": "Course only", "kit-only": "Hardware kit", "school-package": "School package" })[item.purchaseMode]}
               </span>
-              <h2 className="mt-2 font-heading text-base font-bold text-slate-900 sm:text-lg">
+              <h2 className={`${siteStyles.cardHeading} mt-2 text-slate-900`}>
                 <Link href={`/courses/${item.slug}`} className="hover:text-[#183D35]">
                   {item.title}
                 </Link>
@@ -144,8 +145,8 @@ export function CartClient() {
 
       {/* Order Summary */}
       <aside className="min-w-0 lg:col-span-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <h2 className="font-heading text-lg font-bold text-slate-900">Order Summary</h2>
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Order Summary</h2>
 
           <form onSubmit={handleCoupon} className="mt-4">
             <label htmlFor="cart-coupon" className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">

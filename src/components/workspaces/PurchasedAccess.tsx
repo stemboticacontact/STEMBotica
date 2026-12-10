@@ -1,4 +1,5 @@
 "use client";
+import { siteStyles } from "@/lib/siteStyles";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readOrders, saveOrder, type PreviewOrder } from "@/lib/preview-orders";
@@ -9,7 +10,7 @@ export function PurchasedAccess({ school }: { school: boolean }) {
   useEffect(() => { try { setOrders(readOrders()); } catch { setNotice("Preview order storage is unavailable."); } }, []);
   const entries = orders.flatMap(order => order.items.filter(item => school ? item.seats : item.purchaseMode !== "kit-only" && (!item.seats || order.assignments[item.id]?.length)).map(item => ({order,item})));
   if (!entries.length && !notice) return null;
-  return <section className="mt-5 space-y-3 rounded-2xl border bg-white p-5"><h2 className="text-xl font-bold">{school ? "School seat allocations" : "Courses from preview orders"}</h2>
+  return <section className={`${siteStyles.card} ${siteStyles.cardPadding} mt-5 space-y-3`}><h2 className={siteStyles.cardHeading}>{school ? "School seat allocations" : "Courses from preview orders"}</h2>
     <p className="text-sm">These preview records are saved in this browser.</p>
     {entries.map(({order,item}) => {
       const capacity = (item.seats || 0) * item.quantity;

@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, KeyRound } from "lucide-react";
@@ -27,7 +28,7 @@ export function BatchCodeVerifier() {
           <KeyRound className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h2 className="font-heading text-xl font-bold text-slate-900">
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
             Have a School Batch Code?
           </h2>
           <p className="mt-1 text-sm text-slate-700">

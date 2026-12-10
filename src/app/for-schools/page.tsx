@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { Building2, GraduationCap, Percent, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -41,14 +42,14 @@ const schoolOfferings = [
 
 export default function ForSchoolsPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "For Schools" }]} />
 
       <div className="max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-wider text-[#C44D08]">
           School Partnerships • NCR, UP &amp; Uttarakhand
         </p>
-        <h1 className="mt-1 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h1 className={`${siteStyles.pageTitle} mt-1 text-slate-900`}>
           Bring Practical Robotics, IoT &amp; AI to Your School
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -62,18 +63,18 @@ export default function ForSchoolsPage() {
       </div>
       <SchoolPackage />
       {/* 4 Offerings */}
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`${siteStyles.grid} sm:grid-cols-2 lg:grid-cols-4`}>
         {schoolOfferings.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className={`${siteStyles.card} ${siteStyles.cardPadding}`}
             >
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-4 font-heading text-base font-bold text-slate-900">
+              <h2 className={`${siteStyles.cardHeading} mt-4 text-slate-900`}>
                 {item.title}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
@@ -85,12 +86,12 @@ export default function ForSchoolsPage() {
       </div>
 
       {/* Batch Code + Form */}
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
+      <div className={`${siteStyles.grid} lg:grid-cols-12`}>
         <div className="space-y-6 lg:col-span-5">
           <BatchCodeVerifier />
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="font-heading text-lg font-bold text-slate-900">
+            <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
               How School Batches Work
             </h2>
             <ol className="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
@@ -103,8 +104,8 @@ export default function ForSchoolsPage() {
         </div>
 
         <div id="school-enquiry" className="scroll-mt-24 lg:col-span-7">
-          <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-lg font-bold">Plan a school batch with us</h2>
+          <section className={`${siteStyles.card} ${siteStyles.cardPadding} space-y-3`}>
+            <h2 className={siteStyles.cardHeading}>Plan a school batch with us</h2>
             <p className="text-sm text-slate-600">Tell us the topics you’re interested in, approximate seat count, and whether you need kits or live teaching.</p>
             <Button href={siteConfig.contact.whatsappUrl + "?text=" + encodeURIComponent("Hello STEMBotica, I would like to plan a school batch. Topics: ")}>
               Start a school enquiry

@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import React, { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import type { CourseCategory, CourseItem, CourseLevel } from "@/data/courses";
@@ -107,7 +108,7 @@ export function CoursesCatalogClient({
   return (
     <div className="space-y-6">
       {/* Search + Category Pills + Sort Bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+      <div className={`${siteStyles.card} p-4 sm:p-5`}>
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1">
             <Search

@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { coursesData, getCourseBySlug } from "@/data/courses";
@@ -48,7 +49,7 @@ export default async function CourseDetailPage({
   return (
     <>
       <CourseJsonLd course={course} />
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+      <div className={`${siteStyles.container} pt-6`}>
         <Breadcrumb
           items={[
             { label: "Courses", href: "/courses" },

@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { MapPin, Clock, MessageCircle } from "lucide-react";
 import { SocialLinks } from "@/components/layout/SocialLinks";
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "Contact" }]} />
 
       <div className="max-w-2xl">
-        <h1 className="font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h1 className={`${siteStyles.pageTitle} text-slate-900`}>
           Contact STEMBotica
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -27,9 +28,9 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-12">
+      <div className={`${siteStyles.grid} lg:grid-cols-12`}>
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+          <div className={`${siteStyles.card} ${siteStyles.cardPadding} space-y-5`}>
             <div className="flex items-start gap-3">
               <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#246447]" aria-hidden="true" />
               <div>

@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { Building2, Compass, MapPin, Target } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -13,14 +14,14 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "About" }]} />
 
-      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-[#EAF0E9] via-white to-[#FFF1E4]/40 p-6 sm:p-10">
+      <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-[#EAF0E9] via-white to-[#FFF1E4]/40 p-5 sm:p-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#183D35]">
           About STEMBotica
         </p>
-        <h1 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h1 className={`${siteStyles.pageTitle} mt-2 text-slate-900`}>
           Making Hands-On STEM &amp; Robotics Accessible for Every School Student
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -29,19 +30,19 @@ export default function AboutPage() {
       </div>
 
       {/* Mission & learning approach */}
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+      <div className={`${siteStyles.grid} md:grid-cols-3`}>
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
           <Target className="h-7 w-7 text-[#C44D08]" aria-hidden="true" />
-          <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">Our Mission</h2>
+          <h2 className={`${siteStyles.cardHeading} mt-3 text-slate-900`}>Our Mission</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Help young learners across India build working electronics, robots, and software projects
             at home — with safe kits, clear bilingual guidance, and affordable pricing.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
           <Building2 className="h-7 w-7 text-[#183D35]" aria-hidden="true" />
-          <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">
+          <h2 className={`${siteStyles.cardHeading} mt-3 text-slate-900`}>
             Our Approach
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -49,9 +50,9 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
           <Compass className="h-7 w-7 text-[#246447]" aria-hidden="true" />
-          <h2 className="mt-3 font-heading text-lg font-bold text-slate-900">
+          <h2 className={`${siteStyles.cardHeading} mt-3 text-slate-900`}>
             Where We Operate
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -66,7 +67,7 @@ export default function AboutPage() {
         <div className="flex items-start gap-3">
           <MapPin className="mt-1 h-6 w-6 shrink-0 text-[#C44D08]" aria-hidden="true" />
           <div>
-            <h2 className="font-heading text-lg font-bold text-slate-900">
+            <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
               Visit or Write to Us
             </h2>
             <p className="mt-1 text-sm text-slate-700">

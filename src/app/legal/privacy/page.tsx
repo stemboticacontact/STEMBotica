@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { ShieldAlert } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -10,20 +11,20 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <article className={`${siteStyles.spacing} mx-auto max-w-4xl px-4 sm:px-6 lg:px-8`}>
       <Breadcrumb items={[{ label: "Legal" }, { label: "Privacy Policy" }]} />
       <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
         TEMPLATE NOTICE: Placeholder privacy &amp; parental consent text — to be reviewed by you
         and legal counsel before collecting real student/parent data.
       </div>
-      <h1 className="mt-5 font-heading text-3xl font-bold text-slate-900">
+      <h1 className={`${siteStyles.pageTitle} mt-5 text-slate-900`}>
         Privacy Policy
       </h1>
       <p className="mt-2 text-sm text-slate-500">Last updated: [Add Date]</p>
 
       <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base">
         <section>
-          <h2 className="font-heading text-lg font-bold text-slate-900">
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
             1. Information We Collect
           </h2>
           <p className="mt-2">
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
           <div className="flex items-start gap-3">
             <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#183D35]" aria-hidden="true" />
             <div>
-              <h2 className="font-heading text-lg font-bold text-[#183D35]">
+              <h2 className={`${siteStyles.cardHeading} text-[#183D35]`}>
                 2. Children&apos;s Data &amp; Parental Consent (Placeholder — Review Required)
               </h2>
               <p className="mt-2 text-sm text-slate-700">
@@ -65,7 +66,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-heading text-lg font-bold text-slate-900">
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
             3. Data Sharing &amp; Storage
           </h2>
           <p className="mt-2">
