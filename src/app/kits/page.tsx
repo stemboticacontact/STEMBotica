@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { kitsData } from "@/data/kits";
 import { KitBundleCard } from "@/components/kits/KitBundleCard";
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function KitsPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "Kits & Bundles" }]} />
 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <h1 className="font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+          <h1 className={`${siteStyles.pageTitle} text-slate-900`}>
             Hands-On Hardware Kits &amp; Course Bundles
           </h1>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -30,7 +31,7 @@ export default function KitsPage() {
         </Button>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className={`${siteStyles.grid} md:grid-cols-2`}>
         {kitsData.map((kit) => (
           <KitBundleCard key={kit.id} kit={kit} />
         ))}

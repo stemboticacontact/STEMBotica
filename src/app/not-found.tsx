@@ -1,16 +1,17 @@
+import { siteStyles } from "@/lib/siteStyles";
 import Link from "next/link";
 import { Compass, Home, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6 lg:px-8`}>
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF0E9] text-[#183D35]">
         <Compass className="h-8 w-8" aria-hidden="true" />
       </div>
       <p className="mt-5 text-xs font-bold uppercase tracking-widest text-[#C44D08]">
         Error 404
       </p>
-      <h1 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+      <h1 className={`${siteStyles.pageTitle} mt-2 text-slate-900`}>
         Oops! That Circuit Path Wasn&apos;t Found
       </h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">

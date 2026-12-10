@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { demoPassword, setDemoRole } from "@/lib/demo-session";
@@ -31,8 +32,8 @@ export function AuthClient() {
   }
 
   return (
-    <div className="min-w-0 bg-white p-6 sm:p-9">
-      <h1 className="text-2xl font-bold text-brand-primary sm:text-3xl">Sign in to STEMBotica</h1>
+    <div className="min-w-0 bg-white p-5 sm:p-8">
+      <h1 className={`${siteStyles.pageTitle} text-brand-primary`}>Sign in to STEMBotica</h1>
       <p className="mt-2 text-sm text-slate-600">Demo access · Use the sample credentials below.</p>
       <form onSubmit={signIn} className="mt-6 space-y-4">
         <label className="block text-sm font-semibold">Email or username

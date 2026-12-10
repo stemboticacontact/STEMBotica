@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
@@ -24,7 +25,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
   };
 
   return (
-    <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+    <article className={`${siteStyles.card} ${siteStyles.cardPadding} flex flex-col transition-shadow hover:shadow-md`}>
       <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.linkedCourseSlug}-v2.webp`} alt={`Illustrative project made with ${kit.name}`} width={600} height={600} className="mb-5 aspect-[16/9] w-full rounded-xl object-cover"/>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Badge variant="neutral">{kit.level}</Badge>
@@ -35,7 +36,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           <Package className="h-6 w-6" aria-hidden="true" />
         </div>
         <div>
-          <h2 className="font-heading text-lg font-bold text-slate-900 sm:text-xl">
+          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
             {kit.name}
           </h2>
           <p className="mt-1 text-sm text-slate-600">{kit.tagline}</p>

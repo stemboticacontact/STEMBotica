@@ -1,3 +1,4 @@
+import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { coursesData } from "@/data/courses";
 import { CoursesCatalogClient } from "@/components/courses/CoursesCatalogClient";
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function CoursesPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "Courses" }]} />
       <div className="mb-8 max-w-2xl">
-        <h1 className="font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h1 className={`${siteStyles.pageTitle} text-slate-900`}>
           STEM, Robotics &amp; Coding Courses
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">

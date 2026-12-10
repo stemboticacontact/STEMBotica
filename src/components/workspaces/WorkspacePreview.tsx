@@ -1,5 +1,6 @@
 "use client";
 
+import { siteStyles } from "@/lib/siteStyles";
 import { useState } from "react";
 import { PurchasedAccess } from "./PurchasedAccess";
 import { useRouter } from "next/navigation";
@@ -22,18 +23,18 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <button type="button" onClick={() => { clearDemoRole(); router.replace("/login"); }} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary underline">
         <ArrowLeft className="size-4" aria-hidden="true" /> Sign out
       </button>
-      <header className="mt-5 rounded-3xl bg-brand-primary px-6 py-8 text-white sm:px-9">
+      <header className="mt-5 rounded-2xl bg-brand-primary p-5 text-white sm:p-8">
         <p className="text-xs font-semibold text-[#cee3d3]">Demo workspace · Sample records</p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{workspace.title}</h1>
+        <h1 className={`${siteStyles.pageTitle} mt-2`}>{workspace.title}</h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#eaf0e9] sm:text-base">{workspace.description}</p>
       </header>
       {(role === "school-admin" || role === "student") && <PurchasedAccess school={role === "school-admin"}/>}
       <div className="mt-6 grid items-start gap-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <nav aria-label={`${workspace.title} sections`} className="flex flex-wrap gap-2 rounded-2xl border border-brand-primary/15 bg-white p-3 lg:flex-col">
+        <nav aria-label={`${workspace.title} sections`} className={`${siteStyles.card} flex flex-wrap gap-2 p-3 lg:flex-col`}>
           {[{ title: "Overview" }, ...workspace.sections].map(({ title }, position) => {
             const index = position === 0 ? null : position - 1;
             return (
@@ -45,8 +46,8 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
             );
           })}
         </nav>
-        <div className="min-w-0 rounded-2xl border border-brand-primary/15 bg-white p-5 sm:p-7">
-          <h2 className="text-2xl font-bold text-brand-primary">{section?.title ?? "Overview"}</h2>
+        <div className={`${siteStyles.card} ${siteStyles.cardPadding} min-w-0`}>
+          <h2 className={`${siteStyles.cardHeading} text-brand-primary`}>{section?.title ?? "Overview"}</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             {section?.description ?? "Select a section to see its sample records and available actions."}
           </p>
