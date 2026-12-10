@@ -11,6 +11,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 | SB-005 | Planned | Add real, cross-device school invitations and seat allocation, then learner progress and institute-scoped reporting. Confirm account ownership, consent, and access requirements. | To be assigned |
 | SB-006 | Planned | Review pilot course material and quiz questions with a trainer. Expand tracked lessons and implement certificates tied to server-side attempts and a verification link. | To be assigned |
 | SB-007 | Pending decision | Replace unapproved commercial placeholders and review privacy, terms, and refund copy before a production launch. Confirm the learning subdomain only if the owner wants to change public hosting or DNS. | To be assigned |
+| SB-008 | Verification in PR | Compact the shared footer. See the PR for responsive checks and deployment verification. | `fix/compact-footer` · Codex Cloud |
 
 ## Completed
 

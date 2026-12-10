@@ -12,10 +12,10 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-slate-200 bg-[#183D35] text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
-          <div className="space-y-4">
+          <div className="flex flex-col items-start gap-3">
             <BrandLogo inverted />
             <p className="text-sm leading-relaxed text-slate-200">
               {t.footer.description}
@@ -29,7 +29,7 @@ export function SiteFooter() {
               <span>{t.footer.backToMainSite}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <SocialLinks />
+            <SocialLinks className="mt-0" />
           </div>
 
           {/* Explore Links */}
@@ -37,7 +37,7 @@ export function SiteFooter() {
             <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
               {t.footer.quickLinksTitle}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/courses" className="hover:text-[#A8C6B0] transition-colors">
                   All Courses
@@ -71,7 +71,7 @@ export function SiteFooter() {
             <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
               Contact & Location
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-200">
+            <ul className="mt-3 space-y-2 text-sm text-slate-200">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A8C6B0]" aria-hidden="true" />
                 <span>{siteConfig.location.addressPlaceholder}</span>
@@ -87,7 +87,7 @@ export function SiteFooter() {
             <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
               {t.footer.legalTitle}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/legal/terms" className="hover:text-[#A8C6B0] transition-colors">
                   Terms & Conditions
@@ -109,13 +109,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             </ul>
-            <div className="mt-4 rounded-xl border border-[#A8C6B0]/30 bg-[#102D27]/60 p-3 text-xs text-slate-200">
+            <div className="mt-3 rounded-xl border border-[#A8C6B0]/30 bg-[#102D27]/60 p-3 text-xs text-slate-200">
               {siteConfig.brandTagline}
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#A8C6B0]/30 pt-6 text-xs text-slate-200 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-[#A8C6B0]/30 pt-4 text-xs text-slate-200 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {t.footer.rights}
           </p>

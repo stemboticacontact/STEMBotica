@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-11 · Compact shared footer (SB-008) · Codex Cloud
+
+- Reduced the footer padding and gaps between rows and sections. Retained the footer text, links, and social button sizes.
+- See the compact footer PR for verification and deployment results.
+
 ## 2026-12-11 · Shared workflow setup (SB-001) · Local Codex
 
 - **Scope:** Created the common project rules and handoff documents in [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1). Updated them to authorize each chat to automatically test, merge, and deploy in-scope website requests. Added PR build and lint verification to the Pages workflow. Existing public README guidance was consolidated. Local LMS databases and test credential files are ignored on the public branch too.
