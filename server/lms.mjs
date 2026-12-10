@@ -39,14 +39,18 @@ const [command, first, second] = process.argv.slice(2);
 const normalized = value => value.trim().toLowerCase();
 const getAccount = username => db.prepare("SELECT * FROM accounts WHERE username = ?").get(normalized(username));
 
+function createAccount(username, role, password) {
+  const salt = randomBytes(16).toString("hex");
+  db.prepare("INSERT INTO accounts(username, role, salt, password_hash) VALUES (?, ?, ?, ?)")
+    .run(username, role, salt, scryptSync(password, salt, 64).toString("hex"));
+}
+
 if (command === "account") {
   if (!first || !/^[a-zA-Z0-9][a-zA-Z0-9._@-]{2,79}$/.test(first) || !["learner", "trainer"].includes(second)) {
     throw new Error("Usage: npm run lms:account -- USERNAME learner|trainer");
   }
   const password = randomBytes(24).toString("base64url");
-  const salt = randomBytes(16).toString("hex");
-  db.prepare("INSERT INTO accounts(username, role, salt, password_hash) VALUES (?, ?, ?, ?)")
-    .run(normalized(first), second, salt, scryptSync(password, salt, 64).toString("hex"));
+  createAccount(normalized(first), second, password);
   console.log(password);
   process.exit(0);
 }
@@ -63,13 +67,48 @@ if (command === "enroll") {
 }
 if (command) throw new Error("Unknown LMS command.");
 
+function initializePilotAccounts() {
+  const learnerPassword = process.env.LMS_TEST_STUDENT_PASSWORD;
+  const trainerPassword = process.env.LMS_TEST_TRAINER_PASSWORD;
+  if (!learnerPassword && !trainerPassword) return;
+  if (![learnerPassword, trainerPassword].every(password => password && password.length >= 24 && password.length <= 256)
+      || learnerPassword === trainerPassword) {
+    throw new Error("Configure two different test passwords with at least 24 characters.");
+  }
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const [username, role, password] of [
+      ["robotics-student", "learner", learnerPassword],
+      ["robotics-trainer", "trainer", trainerPassword],
+    ]) {
+      const account = getAccount(username);
+      if (!account) createAccount(username, role, password);
+      else if (account.role !== role) throw new Error("A pilot username is already assigned to another role.");
+      else {
+        const supplied = scryptSync(password, account.salt, 64);
+        if (!timingSafeEqual(supplied, Buffer.from(account.password_hash, "hex"))) {
+          db.prepare("UPDATE accounts SET password_hash = ? WHERE id = ?").run(supplied.toString("hex"), account.id);
+          db.prepare("DELETE FROM sessions WHERE account_id = ?").run(account.id);
+        }
+      }
+    }
+    db.prepare("INSERT INTO enrollments (learner_id, trainer_id) VALUES (?, ?) ON CONFLICT(learner_id) DO NOTHING")
+      .run(getAccount("robotics-student").id, getAccount("robotics-trainer").id);
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 if (basePath && !/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(basePath)) throw new Error("Invalid site base path.");
-const origin = new URL(process.env.LMS_ORIGIN || "http://localhost:3000");
+const origin = new URL(process.env.LMS_ORIGIN || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000");
 if (origin.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(origin.hostname)) {
   throw new Error("Use an HTTPS origin for a shared LMS deployment.");
 }
 const root = realpathSync(resolve("out"));
+initializePilotAccounts();
 const port = Number(process.env.PORT || 3000);
 const sessionSeconds = 8 * 60 * 60;
 const cookieName = origin.protocol === "https:" ? "__Host-stembotica_lms" : "stembotica_lms";
@@ -202,6 +241,10 @@ createServer(async (req, res) => {
   try {
     if (!req.url?.startsWith("/") || req.url.startsWith("//")) return send(res, 400, { error: "Invalid request URL." });
     const url = new URL(req.url, origin);
+    if (req.method === "GET" && url.pathname === "/healthz") {
+      db.prepare("SELECT 1").get();
+      return send(res, 200, { status: "ok" });
+    }
     if (basePath && url.pathname === "/") { res.writeHead(302, { Location: basePath + "/" }); return res.end(); }
     if (!url.pathname.startsWith(basePath + "/")) return send(res, 404, { error: "Page not found." });
     const path = decodeURIComponent(url.pathname.slice(basePath.length));

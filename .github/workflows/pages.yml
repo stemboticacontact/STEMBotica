@@ -24,6 +24,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /STEMBotica
+          NEXT_PUBLIC_LMS_URL: ${{ vars.NEXT_PUBLIC_LMS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

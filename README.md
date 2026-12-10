@@ -91,3 +91,11 @@ npm run lms
 The account commands print generated passwords once. Deliver each password privately to its account holder. Open `http://localhost:3000/lms/`. The site sign-in page also links to the pilot when built with `NEXT_PUBLIC_LMS_ENABLED=1`.
 
 For a shared deployment, serve the build and API together through an HTTPS reverse proxy on the LMS origin. Set `LMS_ORIGIN` to that public origin and point `LMS_DATABASE` at an access-restricted persistent disk with backups. Set `LMS_HOST` only if the proxy requires a different bind address. If building under a subpath, pass the same `NEXT_PUBLIC_BASE_PATH` to the build and server. The default database is `.lms/pilot.sqlite`. GitHub Pages serves the static storefront and previews.
+
+### Hosted pilot on Render
+
+The [Render Blueprint](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fstemboticacontact%2FSTEMBotica%2Ftree%2Flms-pilot-hosting) provisions a Node web service and persistent disk for SQLite. The repository owner reviews the service and recurring cost in Render before creating it. The host supplies the public origin and the service checks database availability at `/healthz`.
+
+Render generates two private test passwords in the service's Environment settings. Use `LMS_TEST_STUDENT_PASSWORD` for `robotics-student` and `LMS_TEST_TRAINER_PASSWORD` for `robotics-trainer`. The service enrolls the sample student on first boot. Later restarts preserve progress. Updating a password in Render and restarting revokes that account's existing sessions.
+
+Once the hosted `/lms/` page responds, set the GitHub Actions repository variable `NEXT_PUBLIC_LMS_URL` to its full HTTPS URL and rerun the Pages workflow. This enables the existing sign-in page's Robotics pilot button without moving the storefront or changing the other sign-in options.

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: stembotica-robotics-lms
+    runtime: node
+    branch: lms-pilot-hosting
+    region: singapore
+    plan: starter
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run lms
+    healthCheckPath: /healthz
+    disk:
+      name: stem-robotics-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.x
+      - key: LMS_HOST
+        value: 0.0.0.0
+      - key: LMS_DATABASE
+        value: /var/data/robotics.sqlite
+      - key: NEXT_PUBLIC_LMS_ENABLED
+        value: "1"
+      - key: LMS_TEST_STUDENT_PASSWORD
+        generateValue: true
+      - key: LMS_TEST_TRAINER_PASSWORD
+        generateValue: true
