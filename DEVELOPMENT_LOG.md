@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-11 · Card hover refinement (SB-010) · Codex Cloud
+
+- Shared the 4 px lift and 275 ms ease-out transition across course, learning-benefit, and Course + Kit step cards. Touch keeps the resting treatment. Reduced motion uses border emphasis alone. See the card hover PR for checks and rollout status.
+
 ## 2026-12-11 · Contact page usability (SB-009) · Codex Cloud
 
 - Made the main WhatsApp action easier to find, added topic-specific message drafts, and clarified the teaching enquiry form and contact details. See the Contact page PR for checks and rollout status.

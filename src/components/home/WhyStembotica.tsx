@@ -59,7 +59,7 @@ export function WhyStembotica() {
             return (
               <div
                 key={reason.title}
-                className={`${homeSection.card} ${homeSection.cardPadding} transition-colors hover:border-[#A8C6B0]`}
+                className={`${homeSection.card} ${homeSection.cardPadding} card-elevation`}
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
                   <Icon className="h-5 w-5" aria-hidden="true" />

@@ -59,7 +59,7 @@ export function CourseKitExplainer() {
                 <span className={`${styles.node} ${item.color} grid size-12 place-items-center rounded-full border-2 md:size-16`} aria-hidden="true">
                   <Icon className="size-6 md:size-8" strokeWidth={1.6} />
                 </span>
-                <div className={`${homeSection.card} ${homeSection.cardPadding} flex-1 pt-6 md:mt-4 md:pt-5`}>
+                <div className={`${homeSection.card} ${homeSection.cardPadding} card-elevation flex-1 pt-6 md:mt-4 md:pt-5`}>
                   <p className={`text-xs font-bold ${index === 1 ? "text-[#9A4719]" : "text-[#215d49]"}`}>{item.step}</p>
                   <h3 className={`mt-1.5 ${homeSection.cardHeading} text-slate-900`}>{item.title}</h3>
                   <p className={homeSection.cardBody}>{item.description}</p>
