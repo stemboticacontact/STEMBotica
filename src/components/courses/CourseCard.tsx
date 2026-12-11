@@ -13,9 +13,9 @@ export function CourseCard({ course }: { course: CourseItem }) {
   const { language, t } = useApp();
 
   return (
-    <article className={`${siteStyles.card} group flex flex-col overflow-hidden shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#A8C6B0] hover:shadow-md`}>
+    <article className={`${siteStyles.card} card-elevation flex flex-col overflow-hidden`}>
       <Link href={`/courses/${course.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#EAF0E9]" aria-label={course.title}>
-        <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`} alt={`Illustrative project: ${course.thumbnailLabel}`} width={800} height={500} className="h-full w-full object-cover transition duration-300 group-hover:scale-105"/>
+        <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`} alt={`Illustrative project: ${course.thumbnailLabel}`} width={800} height={500} className="h-full w-full object-cover"/>
         <div className="absolute inset-x-0 top-0 flex justify-between gap-2 p-3"><span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#183D35]">{course.category}</span>{course.hasKit && <span className="flex items-center gap-1 rounded-full bg-[#183D35] px-3 py-1 text-xs font-semibold text-white"><PackageCheck className="h-3.5 w-3.5"/>{t.common.kitIncluded}</span>}</div>
       </Link>
 
@@ -25,7 +25,7 @@ export function CourseCard({ course }: { course: CourseItem }) {
           <Badge variant="primary">{course.level}</Badge>
         </div>
 
-        <h3 className="mt-3 font-heading text-base font-bold leading-snug text-slate-900 group-hover:text-[#183D35] sm:text-lg">
+        <h3 className="mt-3 font-heading text-base font-bold leading-snug text-slate-900 sm:text-lg">
           <Link href={`/courses/${course.slug}`}>
             {language === "hi" && course.titleHi ? course.titleHi : course.title}
           </Link>
