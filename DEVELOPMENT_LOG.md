@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-11 · Preserve card hover and improve catalogue filters (SB-012) · Codex Cloud
+
+- Restored original course and learning-benefit hover effects with reduced-motion support. Kept the new elevation on the previously static Course + Kit steps. Made active advanced filters visible on mobile and added result announcements and clearer keyboard focus. See the preservation PR for checks and rollout status.
+
 ## 2026-12-11 · Featured Courses hover restoration (SB-011) · Codex Cloud
 
 - Restored the earlier Featured Courses hover treatment while retaining reduced-motion support. See the restoration PR for checks and rollout status.
