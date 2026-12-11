@@ -98,12 +98,11 @@ export function CoursesCatalogClient({
     return sorted;
   }, [courses, search, category, level, kitFilter, priceFilter, sortBy]);
 
+  const advancedFilterCount = [level !== "All", kitFilter !== "all", priceFilter !== "all"].filter(Boolean).length;
   const hasActiveFilters =
     search.trim() !== "" ||
     category !== "All" ||
-    level !== "All" ||
-    kitFilter !== "all" ||
-    priceFilter !== "all";
+    advancedFilterCount > 0;
 
   return (
     <div className="space-y-6">
@@ -124,7 +123,7 @@ export function CoursesCatalogClient({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by topic, or project (e.g. Arduino, IoT, Python)..."
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#183D35] focus:bg-white focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#183D35] focus:bg-white"
             />
           </div>
 
@@ -133,10 +132,11 @@ export function CoursesCatalogClient({
               type="button"
               onClick={() => setMobileFiltersOpen((prev) => !prev)}
               aria-expanded={mobileFiltersOpen}
+              aria-controls="advanced-course-filters"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50 md:hidden cursor-pointer"
             >
               <SlidersHorizontal className="h-4 w-4 text-[#183D35]" />
-              <span>Filters</span>
+              <span>Filters{advancedFilterCount > 0 && ` (${advancedFilterCount})`}</span>
             </button>
 
             <label htmlFor="course-sort" className="sr-only">
@@ -146,7 +146,7 @@ export function CoursesCatalogClient({
               id="course-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 focus:border-[#183D35] focus:outline-none"
+              className="min-h-11 min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 focus:border-[#183D35]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -180,6 +180,7 @@ export function CoursesCatalogClient({
 
         {/* Secondary Filters (always visible on md+, collapsible on mobile) */}
         <div
+          id="advanced-course-filters"
           className={`mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-3 ${
             mobileFiltersOpen ? "grid" : "hidden md:grid"
           }`}
@@ -239,7 +240,7 @@ export function CoursesCatalogClient({
 
       {/* Results Count & Reset */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-        <p>
+        <p role="status">
           Showing <span className="font-semibold text-slate-900">{filtered.length}</span> of{" "}
           {courses.length} courses
         </p>
@@ -247,7 +248,7 @@ export function CoursesCatalogClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#183D35] hover:text-[#C44D08] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-[#183D35] hover:text-[#C44D08] cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Clear all filters

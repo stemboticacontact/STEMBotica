@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-11
 
+- Restored existing course and learning-benefit hover effects. Kept the new lift on the Course + Kit steps.
+- Made active mobile filters visible and improved keyboard focus and result announcements in the course catalogue.
 - Restored the original hover lift and image zoom on the homepage Featured Courses cards.
 - Added a subtle hover lift, shadow, and border emphasis to course cards, learning benefits, and the three Course + Kit steps.
 - Improved the Contact page with a prominent WhatsApp button, quick links for course, kit, and school enquiries, and clearer teaching enquiry fields.

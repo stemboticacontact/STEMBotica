@@ -15,6 +15,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 | SB-009 | Verification in PR | Improve Contact page usability and verify the WhatsApp entry points. | `feat/contact-page` · Codex Cloud |
 | SB-010 | Verification in PR | Refine card hover and verify pointer and motion preferences. | `feat/refine-card-hover` · Codex Cloud |
 | SB-011 | Verification in PR | Restore the original homepage Featured Courses hover. | `fix/restore-featured-hover` · Codex Cloud |
+| SB-012 | Verification in PR | Preserve existing hover effects and improve catalogue filter feedback. | `fix/preserve-card-hover` · Codex Cloud |
 
 ## Completed
 

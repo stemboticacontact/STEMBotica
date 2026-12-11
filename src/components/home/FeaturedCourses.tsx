@@ -33,7 +33,7 @@ export function FeaturedCourses() {
 
         <div className={`${homeSection.grid} sm:grid-cols-2 lg:grid-cols-3`}>
           {featured.map((course) => (
-            <CourseCard key={course.id} course={course} hoverStyle="featured" />
+            <CourseCard key={course.id} course={course} />
           ))}
         </div>
       </div>
