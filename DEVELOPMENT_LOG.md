@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Homepage section removal · Codex Cloud
+
+- Removed the learning-benefits section and its component. See the PR for checks and rollout.
+
 ## 2026-12-13 · Learning pathway cards · Codex Cloud
 
 - Clarified the projects and linked catalogue categories, tightened mobile spacing, and added a link to the complete catalogue. See the PR for tests and rollout.

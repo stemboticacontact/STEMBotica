@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { FeaturedCourses } from "@/components/home/FeaturedCourses";
 import { CourseKitExplainer } from "@/components/home/CourseKitExplainer";
-import { WhyStembotica } from "@/components/home/WhyStembotica";
 import { ParentOutcomes } from "@/components/home/ParentOutcomes";
 import { ProjectGallery } from "@/components/home/ProjectGallery";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <TrustStrip />
       <FeaturedCourses />
       <CourseKitExplainer />
-      <WhyStembotica />
       <ParentOutcomes />
       <ProjectGallery />
       <HomeFaqSection />
