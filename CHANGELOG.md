@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-13
+
+- Made teaching enquiry formats visible and added a character count for optional details.
+
 ## 2026-12-11
 
 - Restored existing course and learning-benefit hover effects. Kept the new lift on the Course + Kit steps.

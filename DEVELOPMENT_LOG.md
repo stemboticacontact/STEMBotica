@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-13 · Teaching enquiry UI (SB-013) · Codex Cloud
+
+- Used visible format choices, a details counter, and a clearer WhatsApp handoff in the Contact page enquiry section. See the PR for checks and rollout status.
+
 ## 2026-12-11 · Preserve card hover and improve catalogue filters (SB-012) · Codex Cloud
 
 - Restored original course and learning-benefit hover effects with reduced-motion support. Kept the new elevation on the previously static Course + Kit steps. Made active advanced filters visible on mobile and added result announcements and clearer keyboard focus. See the preservation PR for checks and rollout status.
