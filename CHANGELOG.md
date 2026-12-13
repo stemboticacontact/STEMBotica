@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-14
+
+- Removed the “Built for Indian School Students & Home Internet Speeds” section from the homepage.
+
 ## 2026-12-13
 
 - Refined the homepage learning pathways with project-led copy, clearer category links, and tighter mobile spacing.
