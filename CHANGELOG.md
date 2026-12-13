@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-13
 
+- Refined the homepage learning pathways with project-led copy, clearer category links, and tighter mobile spacing.
+
 - Made teaching enquiry formats visible and added a character count for optional details.
 
 ## 2026-12-11
