@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Homepage hero learning points · Local Codex
+
+- Replaced the four checklist items in the hero. See the homepage hero PR for build checks and deployment verification.
+
 ## 2026-12-14 · Homepage section removal · Codex Cloud
 
 - Removed the learning-benefits section and its component. See the PR for checks and rollout.

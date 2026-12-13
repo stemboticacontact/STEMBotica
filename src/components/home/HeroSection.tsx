@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/Button";
 import { useApp } from "@/context/AppContext";
 
 const learningFeatures = [
-  "English + Hindi explanations",
-  "Low-voltage, solderless kits",
-  "Virtual circuit practice",
-  "Completion certificate preview",
+  "Learn by doing",
+  "Create real-world solutions",
+  "Think beyond textbooks",
+  "Earn course completion certificates",
 ];
 
 export function HeroSection() {
