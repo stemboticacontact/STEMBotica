@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Course approach · Codex Cloud
+
+- Added five learning points and a scroll reveal with reduced-motion support. See the ui/course-approach PR for verification and rollout.
+
 ## 2026-12-14 · Rover columns · Codex Cloud
 
 - Replaced paragraphs with four build steps and kept equal columns across screen sizes. See the ui/rover-columns PR for checks and deployment.
