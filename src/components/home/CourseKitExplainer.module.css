@@ -88,3 +88,55 @@
 @media (min-width: 1024px) {
   .timeline { --gap-half: 0.75rem; }
 }
+
+@media (width < 48rem) {
+  .timeline {
+    --surface: white;
+    gap: 0;
+    margin-top: 1.25rem;
+    padding: 1.25rem clamp(0.875rem, 4vw, 1.5rem);
+    border: 1px solid #dce8e0;
+    border-radius: 1.25rem;
+    background: var(--surface);
+  }
+
+  .step {
+    flex-direction: row;
+    gap: 0.875rem;
+  }
+
+  .step:not(:last-child) {
+    padding-bottom: 1.5rem;
+  }
+
+  .step:not(:last-child)::before {
+    position: absolute;
+    inset: 2.5rem auto 0 calc(1.25rem - 1px);
+    width: 2px;
+    background: #c5dbcf;
+    content: "";
+  }
+
+  .node {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .step .content {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .content h3,
+  .content p:last-child {
+    margin-top: 0.25rem;
+  }
+}
