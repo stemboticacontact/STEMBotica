@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Mobile course steps · Codex Cloud
+
+- Combined the three steps into one timeline below 768px. See the ui/mobile-steps PR for comparisons and deployment.
+
 ## 2026-12-14 · Mobile learning points · Codex Cloud
 
 - Added an image overlay below 640px. See the ui/mobile-overlay PR for comparisons and rollout.

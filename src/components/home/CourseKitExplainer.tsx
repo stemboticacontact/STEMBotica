@@ -5,6 +5,8 @@ import styles from "./CourseKitExplainer.module.css";
 const steps = [
   {
     step: "Step 1",
+    mobileTitle: "Choose your course",
+    mobileDescription: "Watch the free introduction, then choose Course Only or Course + Kit.",
     title: "Order Course or Course + Kit",
     description:
       "Choose a project that interests your child and pick 'Course Only' or 'Course + Kit'. Watch the free course introduction before choosing.",
@@ -13,6 +15,8 @@ const steps = [
   },
   {
     step: "Step 2",
+    mobileTitle: "Get the matching kit",
+    mobileDescription: "Course + Kit includes the project parts. Delivery starts when checkout opens.",
     title: "Kit Arrives Safely at Home",
     description:
       "The Course + Kit option includes hardware for the project. Kit delivery opens with live checkout.",
@@ -21,6 +25,8 @@ const steps = [
   },
   {
     step: "Step 3",
+    mobileTitle: "Build and test",
+    mobileDescription: "Follow the guided lessons to build your project. Try the quizzes in the course preview.",
     title: "Learn & Build Guided Projects",
     description:
       "Explore the syllabus and try the module checks and final assessment in the course preview.",
@@ -59,10 +65,16 @@ export function CourseKitExplainer() {
                 <span className={`${styles.node} ${item.color} grid size-12 place-items-center rounded-full border-2 md:size-16`} aria-hidden="true">
                   <Icon className="size-6 md:size-8" strokeWidth={1.6} />
                 </span>
-                <div className={`${homeSection.card} ${homeSection.cardPadding} card-elevation flex-1 pt-6 md:mt-4 md:pt-5`}>
+                <div className={`${styles.content} ${homeSection.card} ${homeSection.cardPadding} card-elevation flex-1 pt-6 md:mt-4 md:pt-5`}>
                   <p className={`text-xs font-bold ${index === 1 ? "text-[#9A4719]" : "text-[#215d49]"}`}>{item.step}</p>
-                  <h3 className={`mt-1.5 ${homeSection.cardHeading} text-slate-900`}>{item.title}</h3>
-                  <p className={homeSection.cardBody}>{item.description}</p>
+                  <h3 className={`mt-1.5 ${homeSection.cardHeading} text-slate-900`}>
+                    <span className="md:hidden">{item.mobileTitle}</span>
+                    <span className="hidden md:inline">{item.title}</span>
+                  </h3>
+                  <p className={homeSection.cardBody}>
+                    <span className="md:hidden">{item.mobileDescription}</span>
+                    <span className="hidden md:inline">{item.description}</span>
+                  </p>
                 </div>
               </li>
             );
