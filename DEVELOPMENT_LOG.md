@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · HOME-ROVER · Codex Cloud
+
+- Added a generated rover lesson illustration and project copy. Lint, Pages export, image loading and course navigation passed at 320, 390 and 1440 px. See the feat/parent-rover-project PR for rollout.
+
 ## 2026-12-14 · Homepage hero learning points · Local Codex
 
 - Replaced the four checklist items in the hero. See the homepage hero PR for build checks and deployment verification.
