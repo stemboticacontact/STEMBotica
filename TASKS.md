@@ -5,7 +5,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
 | HOME-GALLERY | Removed | Track gallery removal and deployment in the branch PR. | remove/project-gallery / Codex Cloud |
-| HOME-STEPS | Implemented | Track the illustrated desktop steps in the branch PR. | ui/desktop-steps / Codex Cloud |
+| HOME-STEPS | Implemented | Track mobile visibility checks in the branch PR. | fix/mobile-hardware / Codex Cloud |
 | HOME-ORDER | Implemented | Track the roadmap, hardware steps and outcomes sequence in the branch PR. | ui/outcomes-after-steps / Codex Cloud |
 | HOME-MAP | Implemented | Track roadmap checks and deployment in the branch PR. | feat/learning-roadmap / Codex Cloud |
 | HOME-ROVER | Implemented | Track mobile overlay verification in the branch PR. | ui/mobile-overlay / Codex Cloud |

@@ -7,14 +7,19 @@
   position: relative;
 }
 
-.node {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 -0.5rem 1.25rem;
-  box-shadow: inset 0 0 0 0.25rem var(--surface);
+.artwork {
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
 }
 
-.artwork,
+.step:first-child .artwork {
+  clip-path: polygon(0 0, 94% 0, 94% 69%, 100% 76%, 100% 100%, 0 100%);
+}
+
+.step:nth-child(2) .artwork {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 70%, 0 48%);
+}
+
 .arrow {
   display: none;
 }
@@ -27,22 +32,9 @@
     border-radius: 1.5rem;
   }
 
-  .step .node { display: none; }
-
   .artwork {
-    display: block;
     height: clamp(8rem, 12vw, 10.5rem);
-    aspect-ratio: 1;
     margin: auto;
-    background: center / contain no-repeat;
-  }
-
-  .step:first-child .artwork {
-    clip-path: polygon(0 0, 94% 0, 94% 69%, 100% 76%, 100% 100%, 0 100%);
-  }
-
-  .step:nth-child(2) .artwork {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 70%, 0 48%);
   }
 
   .step .content {
@@ -107,28 +99,20 @@
 
   .step {
     flex-direction: row;
+    align-items: center;
     gap: 0.875rem;
   }
 
   .step:not(:last-child) {
-    padding-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #dce8e0;
   }
 
-  .step:not(:last-child)::before {
-    position: absolute;
-    inset: 2.5rem auto 0 calc(1.25rem - 1px);
-    width: 2px;
-    background: #c5dbcf;
-    content: "";
-  }
-
-  .node {
+  .artwork {
+    height: clamp(3.5rem, 18vw, 6rem);
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
     margin: 0;
-    border: none;
-    box-shadow: none;
   }
 
   .step .content {
