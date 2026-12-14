@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Learning outcomes order · Codex Cloud
+
+- Moved ParentOutcomes before FeaturedCourses. See the ui/outcomes-after-steps PR for checks and deployment.
+
 ## 2026-12-14 · Homepage order · Codex Cloud
 
 - Moved CourseKitExplainer above FeaturedCourses. See the ui/steps-after-roadmap PR for verification and deployment.
