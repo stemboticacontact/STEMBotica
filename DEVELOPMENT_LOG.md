@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Rover columns · Codex Cloud
+
+- Replaced paragraphs with four build steps and kept equal columns across screen sizes. See the ui/rover-columns PR for checks and deployment.
+
 ## 2026-12-14 · Rover layout · Codex Cloud
 
 - Aligned the lesson text left and the full image right beneath one heading. Lint, Pages export and five Chromium viewport checks passed. See the ui/rover-alignment PR for deployment.
