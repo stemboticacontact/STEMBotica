@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-15 · Teaching heading · Codex Cloud
+
+- Consolidated the section headings and preserved the existing anchor. See the ui/teaching-heading PR for checks and rollout.
+
 ## 2026-12-14 · Homepage invitation · Codex Cloud
 
 - Placed FinalCtaSection before HomeFaqSection. See the ui/cta-before-faq PR for verification and rollout.
