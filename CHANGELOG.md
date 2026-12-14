@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Updated the learning outcomes image and aligned the mobile headings and course button.
 - Placed learning outcomes immediately after the three hardware steps.
 - Moved the three hardware steps directly below the learning roadmap.
 - Replaced the three homepage project cards with a four-stage learning roadmap.
