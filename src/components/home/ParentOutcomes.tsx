@@ -15,13 +15,10 @@ export function ParentOutcomes() {
   return (
     <section aria-labelledby="parent-outcomes-heading" className={`${homeSection.spacing} border-y border-slate-200 bg-[#EAF0E9]/60`}>
       <div className={`${homeSection.container} grid items-center grid-cols-2 gap-x-3 gap-y-3 sm:gap-6 lg:gap-x-12 lg:gap-y-8`}>
-        <h2 id="parent-outcomes-heading" className={`${homeSection.heading} text-slate-900 text-balance col-span-2 scroll-mt-24`}>
-          What Your Child Will Build and Learn
+        <h2 id="parent-outcomes-heading" className={`${homeSection.heading} text-slate-900 text-balance text-center col-span-2 scroll-mt-24`}>
+          How we teach at STEMBotica
         </h2>
-        <div className={`${styles.points} contents sm:block sm:self-end sm:space-y-5`}>
-          <h3 className="col-span-2 font-heading text-base font-bold text-[#183D35] sm:text-xl lg:text-2xl">
-            How we teach at STEMBotica
-          </h3>
+        <div className={`${styles.points} contents sm:block sm:self-end`}>
           <ul className="space-y-2 sm:list-disc sm:pl-4 text-sm text-slate-700 marker:text-[#246447] lg:space-y-3 lg:text-base">
             {approach.map(([title, detail]) => (
               <li key={title}>
