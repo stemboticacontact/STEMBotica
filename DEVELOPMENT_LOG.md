@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Homepage order · Codex Cloud
+
+- Moved CourseKitExplainer above FeaturedCourses. See the ui/steps-after-roadmap PR for verification and deployment.
+
 ## 2026-12-14 · Learning roadmap · Codex Cloud
 
 - Replaced TrustStrip with LearningRoadmap, preserving the hero anchor. The four stages suggest a route through the catalogue. See the feat/learning-roadmap PR for tests and deployment.
