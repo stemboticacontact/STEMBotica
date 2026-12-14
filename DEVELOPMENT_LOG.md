@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Project gallery removal · Codex Cloud
+
+- Removed ProjectGallery and its homepage reference. See the remove/project-gallery PR for checks and deployment.
+
 ## 2026-12-14 · Desktop hardware steps · Codex Cloud
 
 - Added three illustrative WebP assets and a connected desktop sequence. See the ui/desktop-steps PR for checks and deployment.
