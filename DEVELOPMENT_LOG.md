@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Homepage invitation · Codex Cloud
+
+- Placed FinalCtaSection before HomeFaqSection. See the ui/cta-before-faq PR for verification and rollout.
+
 ## 2026-12-14 · Hardware visibility · Codex Cloud
 
 - Added #hardware-steps and exposed the project illustrations on phones. See the fix/mobile-hardware PR for verification and rollout.
