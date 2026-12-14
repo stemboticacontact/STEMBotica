@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
-import { TrustStrip } from "@/components/home/TrustStrip";
+import { LearningRoadmap } from "@/components/home/LearningRoadmap";
 import { FeaturedCourses } from "@/components/home/FeaturedCourses";
 import { CourseKitExplainer } from "@/components/home/CourseKitExplainer";
 import { ParentOutcomes } from "@/components/home/ParentOutcomes";
@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <TrustStrip />
+      <LearningRoadmap />
       <FeaturedCourses />
       <CourseKitExplainer />
       <ParentOutcomes />
