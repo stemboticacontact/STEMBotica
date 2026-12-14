@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Updated the four learning points in the homepage hero.
 - Removed the “Built for Indian School Students & Home Internet Speeds” section from the homepage.
 
 ## 2026-12-13
