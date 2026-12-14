@@ -4,7 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-15
 
-- Centred “How we teach at STEMBotica” as the sole heading above the teaching points and image.
+- Left-aligned “How we teach at STEMBotica” as the sole heading above the teaching points and image.
 
 ## 2026-12-14
 

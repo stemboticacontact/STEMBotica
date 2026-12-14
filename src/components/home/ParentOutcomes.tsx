@@ -15,7 +15,7 @@ export function ParentOutcomes() {
   return (
     <section aria-labelledby="parent-outcomes-heading" className={`${homeSection.spacing} border-y border-slate-200 bg-[#EAF0E9]/60`}>
       <div className={`${homeSection.container} grid items-center grid-cols-2 gap-x-3 gap-y-3 sm:gap-6 lg:gap-x-12 lg:gap-y-8`}>
-        <h2 id="parent-outcomes-heading" className={`${homeSection.heading} text-slate-900 text-balance text-center col-span-2 scroll-mt-24`}>
+        <h2 id="parent-outcomes-heading" className={`${homeSection.heading} text-slate-900 text-balance text-left col-span-2 scroll-mt-24`}>
           How we teach at STEMBotica
         </h2>
         <div className={`${styles.points} contents sm:block sm:self-end`}>
