@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| HOME-MAP | Implemented | Track roadmap checks and deployment in the branch PR. | feat/learning-roadmap / Codex Cloud |
 | HOME-ROVER | Implemented | Track teaching approach and motion checks in the branch PR. | ui/course-approach / Codex Cloud |
 | SB-001 | Verification in PR | Shared GitHub workflow and documentation, including automatic merge and Pages verification. See the PR for merge and deployment status. Both chats start new tasks from the latest `origin/main`. | [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1) · Local Codex |
 | SB-002 | Blocked on owner | Deploy the Intro to Robotics LMS permanently. Approve the prepared paid host or provide an approved alternative. Verify HTTPS, persistent storage, and both test roles. | [`lms-pilot-hosting`](https://github.com/stemboticacontact/STEMBotica/tree/lms-pilot-hosting) · Local Codex |

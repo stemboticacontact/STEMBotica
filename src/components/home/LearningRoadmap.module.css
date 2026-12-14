@@ -1,0 +1,70 @@
+.stage {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+}
+
+.stage:not(:last-child) {
+  padding-bottom: 1.5rem;
+}
+
+.stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 3.5rem;
+  bottom: 0;
+  left: 1.75rem;
+  border-left: 2px dashed #a8c6b0;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  color: #183d35;
+  background: #eaf0e9;
+}
+
+.stage:last-child .marker {
+  background: #183d35;
+  color: #ffc293;
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 1rem;
+  }
+
+  .stage:not(:last-child) {
+    padding-bottom: 0;
+  }
+
+  .stage:not(:last-child)::after {
+    inset: 1.75rem auto auto calc(50% + 1.75rem);
+    width: calc(100% - 3.5rem);
+    border-left: none;
+    border-top: 2px dashed #a8c6b0;
+  }
+}
+
+@keyframes arrive {
+  from { transform: translateY(7px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .marker {
+      animation-name: arrive;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
