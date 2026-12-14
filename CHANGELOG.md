@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Illustrated the desktop Course + Kit process with a rover lesson, parts and finished build.
 - Made the mobile Course + Kit steps easier to scan with a connected timeline.
 - Improved phone readability with expandable learning points over a shaded image.
 - Updated the learning outcomes image and aligned the mobile headings and course button.

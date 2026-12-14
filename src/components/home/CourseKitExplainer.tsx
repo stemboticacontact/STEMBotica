@@ -7,9 +7,9 @@ const steps = [
     step: "Step 1",
     mobileTitle: "Choose your course",
     mobileDescription: "Watch the free introduction, then choose Course Only or Course + Kit.",
-    title: "Order Course or Course + Kit",
-    description:
-      "Choose a project that interests your child and pick 'Course Only' or 'Course + Kit'. Watch the free course introduction before choosing.",
+    artwork: "lesson",
+    title: "Choose a project",
+    description: "Watch the free introduction. Pick Course Only if you have the parts, or choose Course + Kit.",
     icon: Laptop,
     color: "bg-[#E7F2EA] text-[#215d49]",
   },
@@ -17,9 +17,9 @@ const steps = [
     step: "Step 2",
     mobileTitle: "Get the matching kit",
     mobileDescription: "Course + Kit includes the project parts. Delivery starts when checkout opens.",
-    title: "Kit Arrives Safely at Home",
-    description:
-      "The Course + Kit option includes hardware for the project. Kit delivery opens with live checkout.",
+    artwork: "parts",
+    title: "Unpack the kit",
+    description: "The rover kit includes motors, wheels and a distance sensor. Delivery starts when checkout opens.",
     icon: Package,
     color: "bg-[#FFF1E4] text-[#9A4719]",
   },
@@ -27,9 +27,9 @@ const steps = [
     step: "Step 3",
     mobileTitle: "Build and test",
     mobileDescription: "Follow the guided lessons to build your project. Try the quizzes in the course preview.",
-    title: "Learn & Build Guided Projects",
-    description:
-      "Explore the syllabus and try the module checks and final assessment in the course preview.",
+    artwork: "rover",
+    title: "Build and test",
+    description: "Follow the lesson to wire your rover. Put a book in its path and test whether it turns in time.",
     icon: Wrench,
     color: "bg-[#E7F2EA] text-[#215d49]",
   },
@@ -47,7 +47,8 @@ export function CourseKitExplainer() {
             From Screen to Working Hardware in 3 Steps
           </h2>
           <p className={`${homeSection.intro} text-slate-600`}>
-            No hunting for parts in electronics markets or guessing wiring diagrams.
+            <span className="md:hidden">No hunting for parts in electronics markets or guessing wiring diagrams.</span>
+            <span className="hidden md:inline">See how a robotics lesson turns into a rover that can steer around obstacles.</span>
           </p>
         </div>
 
@@ -56,7 +57,11 @@ export function CourseKitExplainer() {
             const Icon = item.icon;
             return (
               <li key={item.step} className={`${styles.step} flex min-w-0 flex-col`}>
-                <div className={styles.trace} aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className={styles.artwork}
+                  style={{ backgroundImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/step-${item.artwork}.webp)` }}
+                />
                 {index < steps.length - 1 && (
                   <span className={styles.arrow} aria-hidden="true">
                     <ChevronRight className="size-3.5" />
