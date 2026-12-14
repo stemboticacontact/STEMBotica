@@ -20,8 +20,8 @@ export default function HomePage() {
       <HeroSection />
       <LearningRoadmap />
       <CourseKitExplainer />
-      <FeaturedCourses />
       <ParentOutcomes />
+      <FeaturedCourses />
       <ProjectGallery />
       <HomeFaqSection />
       <FinalCtaSection />
