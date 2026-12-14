@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Mobile learning points · Codex Cloud
+
+- Added an image overlay below 640px. See the ui/mobile-overlay PR for comparisons and rollout.
+
 ## 2026-12-14 · Square rover image · Codex Cloud
 
 - Added a 1080px square WebP recreated from the supplied reference. See the ui/square-rover PR for layout checks and rollout.

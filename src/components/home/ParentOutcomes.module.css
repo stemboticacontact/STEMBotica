@@ -21,3 +21,69 @@
     }
   }
 }
+
+@media (width < 40rem) {
+  .points,
+  .projectImage {
+    grid-area: 2 / 1 / 3 / -1;
+    border-radius: 1rem;
+  }
+
+  .projectImage {
+    max-width: none;
+    align-self: start;
+  }
+
+  .points {
+    display: block;
+    z-index: 1;
+    margin-top: 62%;
+    padding: 22% 1.125rem 0.75rem;
+    background: linear-gradient(transparent, rgb(10 38 33 / 92%) 18vw, #102f29 32vw);
+    color: white;
+  }
+
+  .points h3 {
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 4px #102f29;
+  }
+
+  .points li {
+    margin: 0;
+    border-top: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .points summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    color: white;
+  }
+
+  .points summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .points summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    border: solid #ffc293;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .points details[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .points p {
+    margin: 0 0 0.875rem;
+    color: #eaf0e9;
+    line-height: 1.6;
+  }
+}
