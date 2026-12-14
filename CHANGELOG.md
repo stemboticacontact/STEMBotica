@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Removed the “Imagine what you could build” gallery from the homepage.
 - Illustrated the desktop Course + Kit process with a rover lesson, parts and finished build.
 - Made the mobile Course + Kit steps easier to scan with a connected timeline.
 - Improved phone readability with expandable learning points over a shaded image.
