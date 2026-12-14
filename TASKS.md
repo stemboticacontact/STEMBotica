@@ -6,7 +6,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 |---|---|---|---|
 | HOME-GALLERY | Removed | Track gallery removal and deployment in the branch PR. | remove/project-gallery / Codex Cloud |
 | HOME-STEPS | Implemented | Track mobile visibility checks in the branch PR. | fix/mobile-hardware / Codex Cloud |
-| HOME-ORDER | Implemented | Track the roadmap, hardware steps and outcomes sequence in the branch PR. | ui/outcomes-after-steps / Codex Cloud |
+| HOME-ORDER | Implemented | Track invitation placement before FAQs in the branch PR. | ui/cta-before-faq / Codex Cloud |
 | HOME-MAP | Implemented | Track roadmap checks and deployment in the branch PR. | feat/learning-roadmap / Codex Cloud |
 | HOME-ROVER | Implemented | Track mobile overlay verification in the branch PR. | ui/mobile-overlay / Codex Cloud |
 | SB-001 | Verification in PR | Shared GitHub workflow and documentation, including automatic merge and Pages verification. See the PR for merge and deployment status. Both chats start new tasks from the latest `origin/main`. | [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1) · Local Codex |

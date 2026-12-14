@@ -21,8 +21,8 @@ export default function HomePage() {
       <CourseKitExplainer />
       <ParentOutcomes />
       <FeaturedCourses />
-      <HomeFaqSection />
       <FinalCtaSection />
+      <HomeFaqSection />
     </>
   );
 }
