@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Improved phone readability with expandable learning points over a shaded image.
 - Updated the learning outcomes image and aligned the mobile headings and course button.
 - Placed learning outcomes immediately after the three hardware steps.
 - Moved the three hardware steps directly below the learning roadmap.
