@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-14 · Desktop hardware steps · Codex Cloud
+
+- Added three illustrative WebP assets and a connected desktop sequence. See the ui/desktop-steps PR for checks and deployment.
+
 ## 2026-12-14 · Mobile course steps · Codex Cloud
 
 - Combined the three steps into one timeline below 768px. See the ui/mobile-steps PR for comparisons and deployment.
