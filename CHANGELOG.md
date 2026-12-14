@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-14
 
+- Kept rover learning points beside the project image on phones and tablets.
 - Placed the rover project heading above the lesson text and image.
 - Replaced the parent overview cards with a guided rover project and a link to Intro to Robotics.
 - Updated the four learning points in the homepage hero.
