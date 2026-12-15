@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-15
 
+- Brought the teaching points and rover photo closer to the heading and aligned their top edges on tablets and desktops.
 - Left-aligned “How we teach at STEMBotica” as the sole heading above the teaching points and image.
 
 ## 2026-12-14
