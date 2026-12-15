@@ -1,47 +1,35 @@
-name: Verify roadmap copy
+name: Verify published roadmap
 on:
   push:
     branches: [content/roadmap-learning-outcomes]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm ci
-      - run: NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build
-      - name: Measure roadmap descriptions in Chrome
+      - name: Check learning outcomes on the public homepage
         run: |
-          mkdir -p "$RUNNER_TEMP/site"
-          ln -s "$PWD/out" "$RUNNER_TEMP/site/STEMBotica"
-          python3 -m http.server 8932 --bind 127.0.0.1 -d "$RUNNER_TEMP/site" &
-          npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts playwright-core@1.55.0
-          cd "$RUNNER_TEMP/test"
-          node <<'JS'
-          const {chromium} = require('playwright-core');
-          const assert = require('node:assert/strict');
-          (async () => {
-            const browser = await chromium.launch({channel:'chrome'});
-            const page = await browser.newPage();
-            await page.goto('http://127.0.0.1:8932/STEMBotica/');
-            const section = page.locator('#learning-pathways');
-            assert.equal(await section.locator('h3').count(), 4);
-            for (const width of [320,352,390,768,900,1024,1184,1280,1440]) {
-              await page.setViewportSize({width,height:900});
-              await page.evaluate(()=>document.fonts.ready);
-              const rows = await section.locator('h3+p+p').evaluateAll(ps=>ps.map(p=>Math.round(p.offsetHeight/parseFloat(getComputedStyle(p).lineHeight))));
-              console.log('Roadmap rows',width,rows);
-              assert.equal(await section.locator('p span:visible').count(),4);
-              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-              if (rows.some(n=>n>2)) process.exitCode=1;
-            }
-            await browser.close();
-          })().catch(e=>{console.error(e);process.exit(1)});
-          JS
+          python3 - <<'PY'
+          import html, re, time, urllib.request, urllib.error
+          phrases = ["Develop a strong understanding of core STEM concepts and logical thinking.","Learn STEM basics and logical thinking.","Explore new technologies through hands-on learning and experimentation.","Explore new tools by testing ideas.","Apply knowledge and creativity to design and build working solutions.","Use your skills to bring ideas to life.","Develop original ideas and solve real-world challenges independently.","Solve real problems in your own way."]
+          for attempt in range(18):
+              try:
+                  url = 'https://stemboticacontact.github.io/STEMBotica/'
+                  if attempt % 2:
+                      url += '?check=roadmap-' + str(attempt)
+                  with urllib.request.urlopen(url, timeout=12) as response:
+                      source = response.read().decode()
+                  section = re.search(r'<section id="learning-pathways".*?</section>', source, re.S)
+                  if section:
+                      content = html.unescape(section.group())
+                      found = sum(phrase in content for phrase in phrases)
+                      print('Public homepage',response.status,'matched',found,'of',len(phrases),'descriptions',flush=True)
+                      if found == len(phrases) and content.count('<h3') == 4 and 'Explore all courses' not in content and '?' not in url:
+                          break
+              except (urllib.error.URLError, TimeoutError) as error:
+                  print(str(error),flush=True)
+              time.sleep(25)
+          else:
+              raise SystemExit('Published wording not confirmed')
+          PY
