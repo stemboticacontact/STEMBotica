@@ -1,0 +1,37 @@
+name: Verify the published roadmap introduction
+on:
+  push:
+    branches: [content/age-neutral-roadmap]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Check the public homepage
+        run: |
+          python3 - <<'PY'
+          import html
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+
+          url = 'https://stemboticacontact.github.io/STEMBotica/'
+          expected = "A progressive learning journey that builds curiosity, develops practical skills and empowers learners to turn their ideas into real-world solutions."
+          for attempt in range(20):
+              try:
+                  with urllib.request.urlopen(url, timeout=12) as response:
+                      page = response.read().decode()
+                  match = re.search(r'<section id="learning-pathways".*?</section>', page, re.S)
+                  if match:
+                      roadmap = html.unescape(match.group())
+                      if expected in roadmap and '>Your learning roadmap</p>' in roadmap and not re.search(r'\byoung\b', roadmap, re.I):
+                          print('Public homepage returned HTTP 200 with the updated roadmap label and introduction.')
+                          break
+              except (urllib.error.URLError, TimeoutError) as error:
+                  print(error, flush=True)
+              time.sleep(20)
+          else:
+              raise SystemExit('Could not confirm updated wording on the public homepage')
+          PY
