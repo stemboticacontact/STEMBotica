@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-16 · Roadmap examples · Codex Cloud
+
+- Added examples that adapt to the width of each stage. See content/roadmap-detail for line counts and rollout.
+
 ## 2026-12-15 · Short roadmap descriptions · Codex Cloud
 
 - Kept stage names, subheadings and icons. See content/short-roadmap for line counts and deployment.
