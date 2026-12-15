@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-15 · Teaching layout · Codex Cloud
+
+- Grouped the points with their course link and top-aligned the square photo. See the ui/teaching-spacing PR for checks and rollout.
+
 ## 2026-12-15 · Teaching heading alignment · Codex Cloud
 
 - Left-aligned the heading at every breakpoint. See the ui/left-teaching-heading PR for verification and deployment.
