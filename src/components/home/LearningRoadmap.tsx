@@ -7,25 +7,25 @@ const stages = [
     name: "Foundation",
     icon: Lightbulb,
     focus: "Discover the Fundamentals",
-    description: "Build a strong understanding of STEM concepts, logical thinking, basic electronics and programming through simple, guided activities.",
+    description: "Learn to code and wire a circuit.",
   },
   {
     name: "Explorer",
     icon: Search,
     focus: "Experiment & Explore",
-    description: "Explore how technology works through hands-on experiments, interactive coding and practical projects using real-world components.",
+    description: "Test ideas with code and sensors.",
   },
   {
     name: "Creator",
     icon: Cog,
     focus: "Design & Build",
-    description: "Combine knowledge and practical skills to design, build and programme working projects while developing creativity and problem-solving abilities.",
+    description: "Build and program a robot.",
   },
   {
     name: "Innovator",
     icon: Rocket,
     focus: "Innovate & Solve",
-    description: "Apply advanced concepts, explore emerging technologies and develop original solutions to real-world challenges through independent projects.",
+    description: "Solve a problem you care about.",
   },
 ];
 

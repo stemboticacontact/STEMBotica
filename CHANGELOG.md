@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-15
 
+- Shortened each roadmap description to one sentence.
 - Updated the four roadmap stages to show how learners progress from guided activities to independent projects.
 - Removed the Explore all courses button below the four roadmap stages.
 - Added six teaching methods, practical examples and a link to the full course catalogue.
