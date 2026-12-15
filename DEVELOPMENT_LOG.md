@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-15 · Teaching methods · Codex Cloud
+
+- Added a teaching introduction and six illustrated points, with expandable phone descriptions. See content/teaching-methods for checks and deployment.
+
 ## 2026-12-15 · Rover placement · Codex Cloud
 
 - Restored the pre-PR #27 image placement while keeping the points top-aligned. See fix/teaching-photo for verification and deployment.
