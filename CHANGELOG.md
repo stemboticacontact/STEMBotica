@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-15
 
+- Removed the Explore all courses button below the four roadmap stages.
 - Added six teaching methods, practical examples and a link to the full course catalogue.
 - Restored the previous rover photo size and placement, keeping the teaching points directly below the heading.
 - Left-aligned “How we teach at STEMBotica” as the sole heading above the teaching points and image.

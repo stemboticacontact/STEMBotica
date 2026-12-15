@@ -1,5 +1,4 @@
-import { ArrowRight, Bot, CodeXml, Cpu, Rocket } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Bot, CodeXml, Cpu, Rocket } from "lucide-react";
 import { homeSection } from "./sectionStyles";
 import styles from "./LearningRoadmap.module.css";
 
@@ -42,7 +41,7 @@ export function LearningRoadmap() {
         <p className={`${homeSection.intro} text-slate-600`}>
           Follow the four stages at your own pace or start with a project that interests you.
         </p>
-        <ol className="my-7 grid md:my-9 md:grid-cols-4">
+        <ol className="mt-7 grid md:mt-9 md:grid-cols-4">
           {stages.map(({ name, icon: Icon, focus, example }) => (
             <li key={name} className={styles.stage}>
               <span className={styles.marker} aria-hidden="true"><Icon size={25} /></span>
@@ -54,9 +53,6 @@ export function LearningRoadmap() {
             </li>
           ))}
         </ol>
-        <Button href="/courses" variant="secondary">
-          Explore all courses <ArrowRight size={17} aria-hidden="true" />
-        </Button>
       </div>
     </section>
   );
