@@ -1,0 +1,47 @@
+name: Verify roadmap copy
+on:
+  push:
+    branches: [content/roadmap-learning-outcomes]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build
+      - name: Measure roadmap descriptions in Chrome
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          ln -s "$PWD/out" "$RUNNER_TEMP/site/STEMBotica"
+          python3 -m http.server 8932 --bind 127.0.0.1 -d "$RUNNER_TEMP/site" &
+          npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts playwright-core@1.55.0
+          cd "$RUNNER_TEMP/test"
+          node <<'JS'
+          const {chromium} = require('playwright-core');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({channel:'chrome'});
+            const page = await browser.newPage();
+            await page.goto('http://127.0.0.1:8932/STEMBotica/');
+            const section = page.locator('#learning-pathways');
+            assert.equal(await section.locator('h3').count(), 4);
+            for (const width of [320,352,390,768,900,1024,1184,1280,1440]) {
+              await page.setViewportSize({width,height:900});
+              await page.evaluate(()=>document.fonts.ready);
+              const rows = await section.locator('h3+p+p').evaluateAll(ps=>ps.map(p=>Math.round(p.offsetHeight/parseFloat(getComputedStyle(p).lineHeight))));
+              console.log('Roadmap rows',width,rows);
+              assert.equal(await section.locator('p span:visible').count(),4);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+              if (rows.some(n=>n>2)) process.exitCode=1;
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
