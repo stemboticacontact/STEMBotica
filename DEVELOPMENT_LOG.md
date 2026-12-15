@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-15 · Rover placement · Codex Cloud
+
+- Restored the pre-PR #27 image placement while keeping the points top-aligned. See fix/teaching-photo for verification and deployment.
+
 ## 2026-12-15 · Teaching layout · Codex Cloud
 
 - Grouped the points with their course link and top-aligned the square photo. See the ui/teaching-spacing PR for checks and rollout.

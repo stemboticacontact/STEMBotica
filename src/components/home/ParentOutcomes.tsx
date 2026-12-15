@@ -14,11 +14,11 @@ const approach = [
 export function ParentOutcomes() {
   return (
     <section aria-labelledby="parent-outcomes-heading" className={`${homeSection.spacing} border-y border-slate-200 bg-[#EAF0E9]/60`}>
-      <div className={`${homeSection.container} grid items-start grid-cols-2 gap-3 sm:gap-x-6 sm:gap-y-4 lg:gap-x-8 lg:gap-y-5`}>
+      <div className={`${homeSection.container} grid items-start grid-cols-2 gap-3 sm:gap-6 lg:gap-x-12 lg:gap-y-8`}>
         <h2 id="parent-outcomes-heading" className={`${homeSection.heading} text-slate-900 text-balance text-left col-span-2 scroll-mt-24`}>
           How we teach at STEMBotica
         </h2>
-        <div className="contents sm:grid sm:gap-5">
+        <div className="contents sm:grid sm:gap-6">
           <div className={styles.points}>
             <ul className="space-y-2 sm:list-disc sm:pl-4 text-sm text-slate-700 marker:text-[#246447] lg:space-y-3 lg:text-base">
               {approach.map(([title, detail]) => (
@@ -42,7 +42,7 @@ export function ParentOutcomes() {
           alt="A student wires a two-wheeled rover while following a STEMBotica video lesson, with a robotics kit beside the laptop."
           width={1080}
           height={1080}
-          className={`${styles.projectImage} h-auto w-full max-w-[420px] justify-self-start rounded-xl sm:rounded-2xl`}
+          className={`${styles.projectImage} h-auto w-full max-w-[540px] justify-self-center sm:self-center rounded-xl sm:rounded-2xl`}
         />
       </div>
     </section>
