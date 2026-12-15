@@ -43,7 +43,7 @@ export function LearningRoadmap() {
           From curious beginner to confident innovator
         </h2>
         <p className={`${homeSection.intro} text-slate-600`}>
-          A progressive learning journey that builds curiosity, develops practical skills and empowers young learners to turn their ideas into real-world solutions.
+          A progressive learning journey that builds curiosity, develops practical skills and empowers learners to turn their ideas into real-world solutions.
         </p>
         <ol className="mt-7 grid md:mt-9 md:grid-cols-4">
           {stages.map(({ name, icon: Icon, focus, description, compact }) => (

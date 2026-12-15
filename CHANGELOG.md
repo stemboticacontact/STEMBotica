@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-16
 
+- Removed age-specific wording from the roadmap introduction.
+
 - The roadmap now describes the skills learners develop across courses, from logical thinking to independent problem-solving.
 
 ## 2026-12-15
