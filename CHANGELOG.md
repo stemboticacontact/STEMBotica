@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-16
+
+- Added practical examples to the four learning stages, with shorter wording for narrow columns.
+
 ## 2026-12-15
 
 - Shortened each roadmap description to one sentence.

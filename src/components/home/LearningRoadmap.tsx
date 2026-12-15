@@ -7,25 +7,29 @@ const stages = [
     name: "Foundation",
     icon: Lightbulb,
     focus: "Discover the Fundamentals",
-    description: "Learn to code and wire a circuit.",
+    description: "Wire a simple circuit and write code to make an LED blink.",
+    compact: "Build a circuit and code an LED to blink.",
   },
   {
     name: "Explorer",
     icon: Search,
     focus: "Experiment & Explore",
-    description: "Test ideas with code and sensors.",
+    description: "Change the light level and watch how a sensor responds.",
+    compact: "Use sensors to track changes in light.",
   },
   {
     name: "Creator",
     icon: Cog,
     focus: "Design & Build",
-    description: "Build and program a robot.",
+    description: "Combine code, sensors and motors to build a working rover.",
+    compact: "Build a rover that dodges obstacles.",
   },
   {
     name: "Innovator",
     icon: Rocket,
     focus: "Innovate & Solve",
-    description: "Solve a problem you care about.",
+    description: "Find an everyday problem, then design and test your own solution.",
+    compact: "Design and test a fix for a daily problem.",
   },
 ];
 
@@ -42,13 +46,16 @@ export function LearningRoadmap() {
           A progressive learning journey that builds curiosity, develops practical skills and empowers young learners to turn their ideas into real-world solutions.
         </p>
         <ol className="mt-7 grid md:mt-9 md:grid-cols-4">
-          {stages.map(({ name, icon: Icon, focus, description }) => (
+          {stages.map(({ name, icon: Icon, focus, description, compact }) => (
             <li key={name} className={styles.stage}>
               <span className={styles.marker} aria-hidden="true"><Icon size={25} /></span>
-              <div>
+              <div className="w-full min-w-0">
                 <h3 className="font-heading text-xl font-bold text-slate-900">{name}</h3>
                 <p className="mt-1 text-sm font-semibold text-brand-primary md:min-h-10 xl:min-h-0">{focus}</p>
-                <p className={homeSection.cardBody}>{description}</p>
+                <p className={`${homeSection.cardBody} @container text-balance`}>
+                  <span className="@[15.5rem]:hidden">{compact}</span>
+                  <span className="hidden @[15.5rem]:inline">{description}</span>
+                </p>
               </div>
             </li>
           ))}
