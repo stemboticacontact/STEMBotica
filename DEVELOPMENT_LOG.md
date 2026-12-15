@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-16 · Roadmap learning outcomes · Codex Cloud
+
+- Replaced project examples with general learning outcomes for both wide and narrow columns. See content/roadmap-learning-outcomes for checks and deployment.
+
 ## 2026-12-16 · Roadmap examples · Codex Cloud
 
 - Added examples that adapt to the width of each stage. See content/roadmap-detail for line counts and rollout.
