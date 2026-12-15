@@ -15,7 +15,7 @@ const stages = [
     icon: Search,
     focus: "Experiment & Explore",
     description: "Explore new technologies through hands-on learning and experimentation.",
-    compact: "Try new tools and test ideas.",
+    compact: "Explore new tools by testing ideas.",
   },
   {
     name: "Creator",
@@ -52,9 +52,9 @@ export function LearningRoadmap() {
               <div className="w-full min-w-0">
                 <h3 className="font-heading text-xl font-bold text-slate-900">{name}</h3>
                 <p className="mt-1 text-sm font-semibold text-brand-primary md:min-h-10 xl:min-h-0">{focus}</p>
-                <p className={`${homeSection.cardBody} @container text-balance`}>
-                  <span className="@[15.5rem]:hidden">{compact}</span>
-                  <span className="hidden @[15.5rem]:inline">{description}</span>
+                <p className={`${homeSection.cardBody} @container text-balance xl:-mx-2`}>
+                  <span className="@[17.875rem]:hidden">{compact}</span>
+                  <span className="hidden @[17.875rem]:inline">{description}</span>
                 </p>
               </div>
             </li>
