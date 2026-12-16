@@ -1,0 +1,42 @@
+name: Verify the published roadmap progression
+on:
+  push:
+    branches: [content/roadmap-learning-progression]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Check the public homepage
+        run: |
+          python3 - <<'PY'
+          import html
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+
+          url = 'https://stemboticacontact.github.io/STEMBotica/'
+          stages = [
+              ('Foundation', 'Learn core STEM concepts and practise breaking problems into steps.', 'Learn STEM basics with guided practice.'),
+              ('Explorer', 'Build on the basics by testing ideas and observing what changes.', 'Test ideas and see what changes.'),
+              ('Creator', 'Combine what you have learned to plan, build and improve a project.', 'Plan, build and improve a project.'),
+              ('Innovator', 'Choose a real problem, then design and test your own solution.', 'Design your own fix for a real problem.'),
+          ]
+          for attempt in range(20):
+              try:
+                  with urllib.request.urlopen(url, timeout=12) as response:
+                      page = response.read().decode()
+                  section = re.search(r'<section id="learning-pathways".*?</section>', page, re.S)
+                  if section:
+                      items = re.findall(r'<li\b[^>]*>.*?</li>', html.unescape(section.group()), re.S)
+                      if len(items) == 4 and all(all(phrase in item for phrase in stage) for item, stage in zip(items, stages)):
+                          print('Public homepage serves the updated descriptions for all four roadmap stages.')
+                          break
+              except (urllib.error.URLError, TimeoutError) as error:
+                  print(error, flush=True)
+              time.sleep(20)
+          else:
+              raise SystemExit('Could not confirm updated roadmap wording on the public homepage')
+          PY
