@@ -2,6 +2,10 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-16 · Roadmap progression · Codex Cloud
+
+- Clarified what learners do at each stage, from guided fundamentals to designing and testing their own solution. See content/roadmap-learning-progression for checks and rollout.
+
 ## 2026-12-16 · Roadmap introduction · Codex Cloud
 
 - Removed “young” from the introduction. The label already read “Your learning roadmap”. See content/age-neutral-roadmap for checks and deployment.

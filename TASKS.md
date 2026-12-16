@@ -7,7 +7,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 | HOME-GALLERY | Removed | Track gallery removal and deployment in the branch PR. | remove/project-gallery / Codex Cloud |
 | HOME-STEPS | Implemented | Track mobile visibility checks in the branch PR. | fix/mobile-hardware / Codex Cloud |
 | HOME-ORDER | Implemented | Track invitation placement before FAQs in the branch PR. | ui/cta-before-faq / Codex Cloud |
-| HOME-MAP | Implemented | Track the roadmap introduction and rollout in the branch PR. | content/age-neutral-roadmap / Codex Cloud |
+| HOME-MAP | Implemented | Track roadmap progression and rollout in the branch PR. | content/roadmap-learning-progression / Codex Cloud |
 | HOME-ROVER | Implemented | Track teaching methods and rollout in the branch PR. | content/teaching-methods / Codex Cloud |
 | SB-001 | Verification in PR | Shared GitHub workflow and documentation, including automatic merge and Pages verification. See the PR for merge and deployment status. Both chats start new tasks from the latest `origin/main`. | [PR #1](https://github.com/stemboticacontact/STEMBotica/pull/1) · Local Codex |
 | SB-002 | Blocked on owner | Deploy the Intro to Robotics LMS permanently. Approve the prepared paid host or provide an approved alternative. Verify HTTPS, persistent storage, and both test roles. | [`lms-pilot-hosting`](https://github.com/stemboticacontact/STEMBotica/tree/lms-pilot-hosting) · Local Codex |
