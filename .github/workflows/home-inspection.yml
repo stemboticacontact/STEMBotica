@@ -1,0 +1,17 @@
+name: Inspect the public course homepage
+on:
+  push:
+    branches: [feat/homepage-learning-experience]
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import urllib.request, re
+          page = urllib.request.urlopen("https://stemboticacontact.github.io/STEMBotica/").read().decode()
+          for section in re.findall('<h[12].*?</h[12]>',page):
+              print(re.sub('<.*?>','',section))
+          print('HTML bytes',len(page))
+          PY
