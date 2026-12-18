@@ -2,6 +2,13 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-18 · HOME-LEARN · Codex Cloud
+
+- Based `feat/homepage-learning-experience` on `a678e4f`. Implementation `19891a8` updates the Next.js routes and metadata, home and layout components, public lesson and kit views, demo-session links, release data, challenge logic and tests. Removed the language switch, Hindi UI dictionary and unused font dependency.
+- Kept existing introductions separate from commercial curriculum and test data. Added active-stage recommendations, search aliases, local challenge progress, sample-only certification, accessible dialogs and disabled measurement hooks. No backend, merchant or company-site changes.
+- Ran locked install, lint, type checks, four Node tests, Pages static build, internal export scan (27 HTML files), 320–1920 px Chromium checks at 13 widths, featured layout fixtures from zero through eight, mobile touch, keyboard, disabled storage, six demo roles, sample cart, FAQ and lesson checks. Captured desktop and phone comparisons. Fixed modal focus return, favicon, static kit anchors and label contrast. Automated contrast checks flag the preserved orange brand wordmark, which is logo text.
+- The cloud network blocked direct Pages access. A temporary read-only Actions job checks the public build and interactions using Chrome. No change to the permanent Pages workflow. Track merge, deployment and live verification in [PR #37](https://github.com/stemboticacontact/STEMBotica/pull/37). Full course approval, commerce, persistent accounts and verified certificates remain separate.
+
 ## 2026-12-16 · Roadmap progression · Codex Cloud
 
 - Clarified what learners do at each stage, from guided fundamentals to designing and testing their own solution. See content/roadmap-learning-progression for checks and rollout.
