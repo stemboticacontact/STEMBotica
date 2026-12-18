@@ -1,6 +1,8 @@
+import { CourseCard } from "@/components/courses/CourseCard";
+import { Suspense } from "react";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
-import { coursesData } from "@/data/courses";
+import { catalogue } from "@/data/catalogue";
 import { CoursesCatalogClient } from "@/components/courses/CoursesCatalogClient";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
@@ -15,15 +17,23 @@ export default function CoursesPage() {
     <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
       <Breadcrumb items={[{ label: "Courses" }]} />
       <div className="mb-8 max-w-2xl">
-        <h1 className={`${siteStyles.pageTitle} text-slate-900`}>
-          STEM, Robotics &amp; Coding Courses
-        </h1>
+        <h1 className={`${siteStyles.pageTitle} text-slate-900`}>STEM, Robotics &amp; Coding Courses</h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
-          Filter by topic, difficulty, or hardware kit option. Course fees are indicative during this preview.
+          Filter by topic, difficulty, or hardware kit option. Start with a free introductory activity.
         </p>
       </div>
 
-      <CoursesCatalogClient courses={coursesData} />
+      <Suspense
+        fallback={
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {catalogue.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        }
+      >
+        <CoursesCatalogClient courses={catalogue} />
+      </Suspense>
     </section>
   );
 }

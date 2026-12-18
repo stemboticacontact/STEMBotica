@@ -1,48 +1,42 @@
-/**
- * PLACEHOLDER DATA — Frequently Asked Questions for Home & Courses.
- * Edit questions/answers here without touching components.
- */
-export interface FaqEntry {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-export const homeFaqsData: FaqEntry[] = [
+export const homeFaqsData = [
   {
-    id: "faq-1",
-    question: "How does 'Course + Kit' work? Can my child start before the kit arrives?",
-    answer:
-      "Course + Kit combines online learning with the parts for your project. You can watch the free introductions and try preview assessments now. Enrollment and shipping open with live checkout.",
+    "id": "faq-1",
+    "question": "Which course should I start with?",
+    "answer": "If you are new to STEM, start with a beginner-friendly course that matches your interests. Explore the learning roadmap, check the course requirements and try a free lesson before choosing your course."
   },
   {
-    id: "faq-2",
-    question: "Are the robotics and electronics kits safe at home?",
-    answer:
-      "Yes. All STEMBotica starter and IoT kits run on low-voltage 5V USB or AA battery power with zero soldering required. Every lesson includes clear safety tips and parent-friendly setup steps.",
+    "id": "faq-2",
+    "question": "Do I need prior coding or electronics experience?",
+    "answer": "Many beginner courses are designed for learners starting from the fundamentals. Courses that require previous experience will clearly explain their prerequisites on the course page."
   },
   {
-    id: "faq-3",
-    question: "Are lessons available in Hindi as well as English?",
-    answer:
-      "Yes. Our courses are designed with simple English screens and bilingual (English + Hindi) explanations so students from CBSE, ICSE, and state-board schools can learn comfortably.",
+    "id": "faq-3",
+    "question": "Can I try a lesson before enrolling?",
+    "answer": "Yes. You can explore the available free introductory lessons to experience our teaching approach and understand what you will learn before enrolling."
   },
   {
-    id: "faq-4",
-    question: "Will my child receive a certificate after completing a course?",
-    answer:
-      "Complete all module checks and score at least 70% on the final assessment to see a preview certificate. You can retry the final.",
+    "id": "faq-4",
+    "question": "Do I need to purchase a hardware kit?",
+    "answer": "Software-based courses can be completed without a hardware kit. For electronics and robotics projects, you can use compatible components you already own or choose a matching Course + Kit option where available."
   },
   {
-    id: "faq-5",
-    question: "How do partner school batch codes work?",
-    answer:
-      "If your child's school partners with STEMBotica for workshops or ATL labs, the school shares a batch code. The checkout currently accepts sample codes for preview. Contact us for school package details.",
+    "id": "faq-5",
+    "question": "What equipment is required to attend a course?",
+    "answer": "Equipment requirements depend on the course. Most coding and simulation activities require a laptop or desktop computer with internet access. Hardware projects may require additional components, which are listed on the individual course page."
   },
   {
-    id: "faq-6",
-    question: "What internet speed or computer is needed?",
-    answer:
-      "Lessons are optimized for standard home broadband or 4G mobile hotspots. A basic Windows, Mac, or Chromebook laptop is recommended for uploading Arduino/Python code.",
+    "id": "faq-6",
+    "question": "What language are the courses taught in?",
+    "answer": "Our courses are currently taught in Hinglish, a conversational combination of Hindi and English. Technical terminology and written learning materials are provided in English to help learners become familiar with standard STEM concepts."
   },
+  {
+    "id": "faq-7",
+    "question": "Will I receive a certificate after completing a course?",
+    "answer": "Eligible courses provide a STEMBotica course completion certificate after you complete the required learning activities, module checks and final assessment with a minimum score of 70%. You can retry the final assessment if needed."
+  },
+  {
+    "id": "faq-8",
+    "question": "Can my school enrol a group of students?",
+    "answer": "Yes. STEMBotica offers learning programmes for schools and institutions. Schools can explore suitable courses, learning formats and group enrolment options through our For Schools section or contact our team for assistance."
+  }
 ];

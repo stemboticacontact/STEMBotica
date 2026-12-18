@@ -10,12 +10,12 @@ import {
   CheckCircle2,
   Clock,
   FolderKanban,
-  Languages,
   PackageCheck,
   ShoppingCart,
   Tag,
 } from "lucide-react";
-import type { CourseItem } from "@/data/courses";
+import { coursesData } from "@/data/courses";
+import type { PublicCourse } from "@/data/catalogue";
 import { formatINR } from "@/lib/format";
 import { useApp } from "@/context/AppContext";
 import { Badge } from "@/components/ui/Badge";
@@ -25,14 +25,15 @@ import { CurriculumAccordion } from "./CurriculumAccordion";
 import { CourseCard } from "./CourseCard";
 
 export function CourseDetailClient({
-  course,
+  slug,
   relatedCourses,
 }: {
-  course: CourseItem;
-  relatedCourses: CourseItem[];
+  slug: string;
+  relatedCourses: PublicCourse[];
 }) {
+  const course = coursesData.find(c=>c.slug===slug)!;
   const router = useRouter();
-  const { addToCart, applyCouponCode, language } = useApp();
+  const { addToCart, applyCouponCode } = useApp();
 
   const [purchaseMode, setPurchaseMode] = useState<"course-only" | "course-kit">(
     course.hasKit && course.priceCoursePlusKit !== null ? "course-kit" : "course-only"
@@ -75,8 +76,7 @@ export function CourseDetailClient({
     }
   };
 
-  const displayTitle =
-    language === "hi" && course.titleHi ? course.titleHi : course.title;
+
 
   return (
     <div className="pb-24 lg:pb-12">
@@ -96,7 +96,7 @@ export function CourseDetailClient({
             </div>
 
             <h1 className={`${siteStyles.pageTitle} mt-4 text-slate-900`}>
-              {displayTitle}
+              {course.title}
             </h1>
 
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -111,10 +111,6 @@ export function CourseDetailClient({
               <span className="inline-flex items-center gap-1.5">
                 <FolderKanban className="h-4 w-4 text-[#C44D08]" aria-hidden="true" />
                 {course.projectCount} Hands-On Projects
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Languages className="h-4 w-4 text-[#246447]" aria-hidden="true" />
-                {course.languageSupport}
               </span>
             </div>
 

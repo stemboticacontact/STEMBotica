@@ -1,6 +1,6 @@
 export const siteConfig = {
   brandName: "STEMBotica",
-  subdomainUrl: "https://learn.stembotica.co.in",
+  subdomainUrl: "https://stemboticacontact.github.io/STEMBotica",
   mainSiteUrl: "https://stembotica.co.in",
   tagline: "Learn Robotics, IoT, Arduino, Coding & AI by Building Real Projects",
   brandTagline: "From Roots to Rockets",

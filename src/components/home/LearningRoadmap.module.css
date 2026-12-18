@@ -53,8 +53,14 @@
 }
 
 @keyframes arrive {
-  from { transform: translateY(7px); opacity: 0.7; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(7px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -66,5 +72,60 @@
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
     }
+  }
+}
+.stage {
+  flex-direction: column;
+}
+.stage::after {
+  pointer-events: none;
+  z-index: 0;
+}
+.toggle {
+  display: flex;
+  gap: 1rem;
+  text-align: left;
+  width: 100%;
+  border-radius: 1rem;
+}
+.toggle:is(:hover, [aria-expanded="true"]) .marker {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px #b84b0b;
+}
+.details {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  display: grid;
+  gap: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  background: #f1f7f3;
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+.details > div > * + * {
+  margin-top: 0.65rem;
+}
+@media (min-width: 48rem) {
+  .toggle {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .details {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .details {
+    animation: arrive 0.22s ease-out;
+  }
+  .marker {
+    transition: box-shadow 0.2s ease-out;
   }
 }

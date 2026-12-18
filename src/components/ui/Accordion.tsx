@@ -1,6 +1,7 @@
 "use client";
+import { measure } from "@/lib/measure";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export interface AccordionItem {
@@ -9,13 +10,8 @@ export interface AccordionItem {
   content: React.ReactNode;
 }
 
-export function Accordion({
-  items,
-  defaultOpenId,
-}: {
-  items: AccordionItem[];
-  defaultOpenId?: string;
-}) {
+export function Accordion({ items, defaultOpenId }: { items: AccordionItem[]; defaultOpenId?: string }) {
+  const prefix = useId();
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? items[0]?.id ?? null);
 
   return (
@@ -27,7 +23,11 @@ export function Accordion({
             <button
               type="button"
               aria-expanded={isOpen}
-              onClick={() => setOpenId(isOpen ? null : item.id)}
+              aria-controls={prefix + item.id}
+              onClick={() => {
+                if (!isOpen && item.id.startsWith("faq-")) measure("faq", item.id);
+                setOpenId(isOpen ? null : item.id);
+              }}
               className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium text-slate-900 transition-colors hover:bg-slate-50 cursor-pointer"
             >
               <span className="text-sm sm:text-base font-semibold">{item.title}</span>
@@ -38,11 +38,16 @@ export function Accordion({
                 aria-hidden="true"
               />
             </button>
-            {isOpen && (
-              <div className="px-5 pb-5 pt-1 text-sm leading-relaxed text-slate-600">
-                {item.content}
+            <div
+              id={prefix + item.id}
+              inert={!isOpen}
+              aria-hidden={!isOpen}
+              className={`grid motion-safe:transition-[grid-template-rows] duration-200 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-5 pb-5 pt-1 text-sm leading-relaxed text-slate-600">{item.content}</div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

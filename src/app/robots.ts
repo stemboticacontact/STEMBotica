@@ -1,3 +1,4 @@
+import {siteConfig} from "@/data/site";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,10 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/cart", "/checkout", "/dashboard"],
+        disallow: ["/cart", "/checkout", "/dashboard","/login"].map(route=>new URL(siteConfig.subdomainUrl).pathname+route),
       },
     ],
-    sitemap: "https://learn.stembotica.co.in/sitemap.xml",
+    sitemap: siteConfig.subdomainUrl+"/sitemap.xml",
   };
 }
 

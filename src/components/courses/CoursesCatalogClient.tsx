@@ -3,7 +3,10 @@
 import { siteStyles } from "@/lib/siteStyles";
 import React, { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import type { CourseCategory, CourseItem, CourseLevel } from "@/data/courses";
+import type { CourseCategory, CourseLevel } from "@/data/courses";
+import { useSearchParams } from "next/navigation";
+import { relevance, type PublicCourse } from "@/data/catalogue";
+import { release } from "@/data/release";
 import { CourseCard } from "./CourseCard";
 
 const CATEGORIES: ("All" | CourseCategory)[] = [
@@ -27,7 +30,7 @@ export function CoursesCatalogClient({
   courses,
   initialQuery = "",
 }: {
-  courses: CourseItem[];
+  courses: PublicCourse[];
   initialQuery?: string;
 }) {
   const [search, setSearch] = useState(initialQuery);
@@ -37,13 +40,18 @@ export function CoursesCatalogClient({
   const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const params = useSearchParams();
+  const [stage,setStage] = useState("");
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    setLevel(LEVELS.find(l=>l===params.get("level"))??"All");
+    setKitFilter("all");
+    setStage(params.get("stage")??"");
     setSearch(params.get("q") ?? initialQuery);
     setCategory(CATEGORIES.find(item => item === params.get("category")) ?? "All");
-  }, [initialQuery]);
+  }, [initialQuery, params]);
 
   const resetFilters = () => {
+    setStage("");
     setSearch("");
     setCategory("All");
     setLevel("All");
@@ -56,30 +64,24 @@ export function CoursesCatalogClient({
     const q = search.trim().toLowerCase();
 
     const list = courses.filter((c) => {
-      if (q) {
-        const matchesQuery =
-          c.title.toLowerCase().includes(q) ||
-          c.shortDescription.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q);
-        if (!matchesQuery) return false;
-      }
-
+      if (stage && !c.learningStages.includes(stage)) return false;
+      if (!relevance(c,q)) return false;
       if (category !== "All" && c.category !== category) return false;
       if (level !== "All" && c.level !== level) return false;
 
       if (kitFilter === "with-kit" && !c.hasKit) return false;
       if (kitFilter === "without-kit" && c.hasKit) return false;
 
-      if (priceFilter === "under-1000" && c.priceCourseOnly >= 1000) return false;
+      if (priceFilter === "under-1000" && (c.publishedPrice ?? Infinity) >= 1000) return false;
       if (
         priceFilter === "1000-1500" &&
-        (c.priceCourseOnly < 1000 || c.priceCourseOnly > 1500)
+        ((c.publishedPrice ?? Infinity) < 1000 || (c.publishedPrice ?? Infinity) > 1500)
       ) {
         return false;
       }
       if (
         priceFilter === "kit-under-3000" &&
-        (c.priceCoursePlusKit === null || c.priceCoursePlusKit >= 3000)
+        (c.publishedBundlePrice == null || c.publishedBundlePrice >= 3000)
       ) {
         return false;
       }
@@ -89,23 +91,25 @@ export function CoursesCatalogClient({
 
     const sorted = [...list];
     if (sortBy === "price-asc") {
-      sorted.sort((a, b) => a.priceCourseOnly - b.priceCourseOnly);
+      sorted.sort((a, b) => (a.publishedPrice ?? Infinity) - (b.publishedPrice ?? Infinity));
     } else if (sortBy === "price-desc") {
-      sorted.sort((a, b) => b.priceCourseOnly - a.priceCourseOnly);
+      sorted.sort((a, b) => (b.publishedPrice ?? Infinity) - (a.publishedPrice ?? Infinity));
     } else if (sortBy === "projects-desc") {
       sorted.sort((a, b) => b.projectCount - a.projectCount);
     }
     return sorted;
-  }, [courses, search, category, level, kitFilter, priceFilter, sortBy]);
+  }, [stage, courses, search, category, level, kitFilter, priceFilter, sortBy]);
 
   const advancedFilterCount = [level !== "All", kitFilter !== "all", priceFilter !== "all"].filter(Boolean).length;
   const hasActiveFilters =
-    search.trim() !== "" ||
+    stage || search.trim() !== "" ||
     category !== "All" ||
     advancedFilterCount > 0;
 
   return (
     <div className="space-y-6">
+      {stage && <p>Learning stage · <strong>{stage}</strong></p>}
+      {params.has("free") && <p>Free introductory lessons</p>}
       {/* Search + Category Pills + Sort Bar */}
       <div className={`${siteStyles.card} p-4 sm:p-5`}>
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -149,8 +153,8 @@ export function CoursesCatalogClient({
               className="min-h-11 min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 focus:border-[#183D35]"
             >
               <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              {release.pricing && <><option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option></>}
               <option value="projects-desc">Most Projects</option>
             </select>
           </div>
@@ -158,7 +162,7 @@ export function CoursesCatalogClient({
 
         {/* Category Pills */}
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {CATEGORIES.map((cat) => {
+          {CATEGORIES.filter(cat=>cat==="All" || courses.some(c=>c.category===cat)).map((cat) => {
             const active = category === cat;
             return (
               <button
@@ -195,7 +199,7 @@ export function CoursesCatalogClient({
               onChange={(e) => setLevel(e.target.value as "All" | CourseLevel)}
               className="mt-1 min-h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800"
             >
-              {LEVELS.map((lvl) => (
+              {LEVELS.filter(lvl=>lvl==="All" || courses.some(c=>c.level===lvl)).map((lvl) => (
                 <option key={lvl} value={lvl}>
                   {lvl === "All" ? "All Levels" : lvl}
                 </option>
@@ -214,14 +218,14 @@ export function CoursesCatalogClient({
               className="mt-1 min-h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800"
             >
               <option value="all">With or Without Kit</option>
-              <option value="with-kit">With Physical Kit</option>
+              <option value="with-kit">Physical build guide</option>
               <option value="without-kit">Without Kit (Software / Sim)</option>
             </select>
           </div>
 
-          <div>
+          {release.pricing && <div>
             <label htmlFor="filter-price" className="block text-xs font-semibold text-slate-600">
-              Indicative Price Range
+              Price Range
             </label>
             <select
               id="filter-price"
@@ -234,7 +238,7 @@ export function CoursesCatalogClient({
               <option value="1000-1500">Course ₹1,000 – ₹1,500</option>
               <option value="kit-under-3000">Course + Kit under ₹3,000</option>
             </select>
-          </div>
+          </div>}
         </div>
       </div>
 

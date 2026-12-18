@@ -1,22 +1,13 @@
-"use client";
+import Link from "next/link";
+import { freeLesson } from "@/data/catalogue";
+import { hero } from "@/data/home";
 
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, PackageCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { useApp } from "@/context/AppContext";
-
-const learningFeatures = [
-  "Learn by doing",
-  "Create real-world solutions",
-  "Think beyond textbooks",
-  "Earn course completion certificates",
-];
-
 export function HeroSection() {
-  const { t, language } = useApp();
-
   return (
-    <section className="relative isolate overflow-hidden bg-[#102b23] text-white">
+    <section id="hero" className="relative isolate overflow-hidden bg-[#102b23] text-white">
       <Image
         src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/hero-workshop-v2.webp`}
         alt=""
@@ -31,35 +22,51 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto flex min-h-[34rem] max-w-7xl items-end px-5 pb-9 pt-48 sm:min-h-[38rem] sm:px-8 sm:pt-56 lg:min-h-[39rem] lg:items-center lg:py-16">
-        <div className="max-w-[34rem]">
+        <div className="max-w-[38rem]">
           <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#ebf5ed] sm:text-sm">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#102b23]/70 px-3 py-1.5">
-              <PackageCheck className="size-4" aria-hidden="true" /> Hands-on kits
+              <GraduationCap className="size-4" aria-hidden="true" /> {hero.badge}
             </span>
           </div>
 
-          <h1 className="mt-4 text-[clamp(2rem,5.2vw,4.15rem)] font-extrabold leading-[1.08] tracking-tight sm:mt-5">
-            {language === "hi" ? "सीखें, बनाएँ और नए विचार खोजें।" : (
-              <>Young minds.<br />Real projects.<br /><span className="text-[#ffc293]">Endless possibilities.</span></>
-            )}
+          <h1 className="mt-4 text-[clamp(1.68rem,8.55vw,3.6rem)] font-extrabold leading-[1.08] tracking-tight sm:mt-5">
+            {hero.headline[0]}
+            <br />
+            {hero.headline[1]}
+            <br />
+            <span className="text-[#ffc293]">{hero.headline[2]}</span>
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#edf5ef] sm:mt-5 sm:text-base lg:text-lg">
-            Discover robotics, coding, IoT and AI through hands-on projects, guided lessons and hardware kits — at your own pace.
+            {hero.description}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 max-[450px]:[&>a]:w-full">
             <Button href="/courses" size="lg" className="focus-visible:outline-white">
-              {t.common.exploreCourses}<ArrowRight className="size-4" aria-hidden="true" />
+              {hero.explore}
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
-            <Button href="#learning-pathways" variant="ghost" size="lg" className="border border-white/60 bg-white !text-brand-primary hover:bg-[#ebf5ed] focus-visible:outline-white">
-              Find your learning path
-            </Button>
+            {freeLesson && (
+              <Button
+                href={`/courses/${freeLesson.slug}/#free-lesson`}
+                variant="ghost"
+                size="lg"
+                className="border border-white/60 bg-white !text-brand-primary hover:bg-[#ebf5ed] focus-visible:outline-white"
+              >
+                {hero.tryLesson}
+              </Button>
+            )}
           </div>
 
           <ul className="mt-6 grid gap-x-4 gap-y-2 text-xs text-[#edf5ef] sm:grid-cols-2 sm:text-sm">
-            {learningFeatures.map(feature => (
+            {hero.benefits.map((feature, i) => (
               <li key={feature} className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-[#aad8b6]" aria-hidden="true" />
-                {feature}
+                {i === 3 ? (
+                  <Link className="underline decoration-white/50 underline-offset-4" href="#certification">
+                    {feature}
+                  </Link>
+                ) : (
+                  feature
+                )}
               </li>
             ))}
           </ul>

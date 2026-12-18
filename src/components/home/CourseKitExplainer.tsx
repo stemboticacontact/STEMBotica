@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/Button";
+import { release } from "@/data/release";
 import { homeSection } from "./sectionStyles";
 import { ChevronRight } from "lucide-react";
 import styles from "./CourseKitExplainer.module.css";
@@ -5,27 +7,21 @@ import styles from "./CourseKitExplainer.module.css";
 const steps = [
   {
     step: "Step 1",
-    mobileTitle: "Choose your course",
-    mobileDescription: "Watch the free introduction, then choose Course Only or Course + Kit.",
     artwork: "lesson",
-    title: "Choose a project",
-    description: "Watch the free introduction. Pick Course Only if you have the parts, or choose Course + Kit.",
+    title: "Choose Your Course",
+    description: "Explore the course, watch a free lesson and select Course Only or Course + Kit where available.",
   },
   {
     step: "Step 2",
-    mobileTitle: "Get the matching kit",
-    mobileDescription: "Course + Kit includes the project parts. Delivery starts when checkout opens.",
     artwork: "parts",
-    title: "Unpack the kit",
-    description: "The rover kit includes motors, wheels and a distance sensor. Delivery starts when checkout opens.",
+    title: release.shipping ? "Receive Your Kit" : "Gather Your Components",
+    description: !release.shipping ? "Check the project guide for compatible parts or ask us about standalone kits and bundles." : "Get the matching electronic components and hardware required to complete your projects.",
   },
   {
     step: "Step 3",
-    mobileTitle: "Build and test",
-    mobileDescription: "Follow the guided lessons to build your project. Try the quizzes in the course preview.",
     artwork: "rover",
-    title: "Build and test",
-    description: "Follow the lesson to wire your rover. Put a book in its path and test whether it turns in time.",
+    title: "Build and Experiment",
+    description: "Follow the guided lessons, assemble your project, test your creation and explore new possibilities.",
   },
 ];
 
@@ -41,8 +37,7 @@ export function CourseKitExplainer() {
             From Screen to Working Hardware in 3 Steps
           </h2>
           <p className={`${homeSection.intro} text-slate-600`}>
-            <span className="md:hidden">No hunting for parts in electronics markets or guessing wiring diagrams.</span>
-            <span className="hidden md:inline">See how a robotics lesson turns into a rover that can steer around obstacles.</span>
+            See how a robotics lesson turns into a rover that can steer around obstacles.
           </p>
         </div>
 
@@ -63,18 +58,20 @@ export function CourseKitExplainer() {
                 <div className={`${styles.content} ${homeSection.card} ${homeSection.cardPadding} card-elevation flex-1 pt-6 md:mt-4 md:pt-5`}>
                   <p className={`text-xs font-bold ${index === 1 ? "text-[#9A4719]" : "text-[#215d49]"}`}>{item.step}</p>
                   <h3 className={`mt-1.5 ${homeSection.cardHeading} text-slate-900`}>
-                    <span className="md:hidden">{item.mobileTitle}</span>
-                    <span className="hidden md:inline">{item.title}</span>
+                    {item.title}
                   </h3>
                   <p className={homeSection.cardBody}>
-                    <span className="md:hidden">{item.mobileDescription}</span>
-                    <span className="hidden md:inline">{item.description}</span>
+                    {item.description}
                   </p>
                 </div>
               </li>
             );
           })}
         </ol>
+        <div className="mt-6 text-center">
+          <p className="mb-4 text-sm leading-relaxed text-slate-700">Already have the components? Choose Course Only and start learning with your existing hardware.<br/>Software-only courses don’t require a physical kit.</p>
+          <Button href="/kits" variant="outline">Explore STEM Kits</Button>
+        </div>
       </div>
     </section>
   );

@@ -1,3 +1,6 @@
+import { Challenge } from "@/components/home/Challenge";
+import { Certification } from "@/components/home/Certification";
+import { siteConfig } from "@/data/site";
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { LearningRoadmap } from "@/components/home/LearningRoadmap";
@@ -7,10 +10,23 @@ import { ParentOutcomes } from "@/components/home/ParentOutcomes";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
+const title = "STEMBotica Learn | Online Coding, Robotics, Electronics & AI Courses";
+const description =
+  "Explore hands-on online STEM courses in coding, electronics, robotics and AI. Build real projects, practise through interactive challenges and learn at your own pace with STEMBotica.";
+const url = siteConfig.subdomainUrl + "/";
 export const metadata: Metadata = {
-  title: "STEMBotica Learn | Online Robotics, IoT, Arduino, Coding & AI Courses",
-  description:
-    "Learn Robotics, IoT, Arduino, Python Coding, and AI by building real projects at home. Hardware kits delivered across India.",
+  title: { absolute: title },
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title,
+    description,
+    url,
+    type: "website",
+    siteName: "STEMBotica Learn",
+    locale: "en_IN",
+    images: [{ url: url + "images/hero-workshop-v2.webp", alt: "Hands-on STEM workshop" }],
+  },
 };
 
 export default function HomePage() {
@@ -18,9 +34,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <LearningRoadmap />
+      <FeaturedCourses />
+      <Challenge />
       <CourseKitExplainer />
       <ParentOutcomes />
-      <FeaturedCourses />
+      <Certification />
       <FinalCtaSection />
       <HomeFaqSection />
     </>

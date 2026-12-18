@@ -1,9 +1,9 @@
 "use client";
 
 import { siteStyles } from "@/lib/siteStyles";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PurchasedAccess } from "./PurchasedAccess";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { clearDemoRole } from "@/lib/demo-session";
 import { ArrowLeft, ArrowRight, CheckCircle2, LayoutDashboard } from "lucide-react";
 import { workspaces, type WorkspaceId, type WorkspaceSection } from "@/data/workspaces";
@@ -12,6 +12,12 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
   const router = useRouter();
   const workspace = workspaces[role];
   const [activeSection, setActiveSection] = useState<number | null>(null);
+  const params=useSearchParams();
+  useEffect(()=>{
+    const index=workspace.sections.findIndex(s=>s.title===params.get("section"));
+    setActiveSection(index<0?null:index);
+    setNotice("");
+  },[params,workspace]);
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const section: WorkspaceSection | undefined =

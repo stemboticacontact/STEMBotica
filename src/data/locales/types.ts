@@ -1,4 +1,3 @@
-export type LanguageCode = "en" | "hi";
 
 export interface LocaleDictionary {
   languageName: string;

@@ -9,11 +9,10 @@ export function FinalCtaSection() {
         <div className="rounded-2xl bg-[#183D35] p-5 text-white shadow-xs sm:p-8 xl:flex xl:items-center xl:justify-between xl:gap-8">
           <div className="max-w-2xl">
             <h2 className={homeSection.heading}>
-              Ready to Start Your Child&apos;s First Robotics or Coding Project?
+              Ready to turn curiosity into creation?
             </h2>
             <p className={`${homeSection.intro} text-slate-200`}>
-              Pick a beginner-friendly course with doorstep kit delivery, or enquire about a partner
-              school batch code for discounted student access.
+              Discover a course, build your first project and begin your STEM learning journey.
             </p>
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row xl:mt-0 xl:shrink-0">
@@ -26,7 +25,7 @@ export function FinalCtaSection() {
               variant="ghost"
               className="border border-white/60 bg-white !text-brand-primary hover:bg-[#ebf5ed] focus-visible:outline-white"
             >
-              Request School Batch
+              For Schools
             </Button>
           </div>
         </div>
