@@ -1,17 +1,71 @@
-name: Inspect the public course homepage
+name: Check published learning experience
 on:
   push:
     branches: [feat/homepage-learning-experience]
 permissions: {}
 jobs:
-  inspect:
+  public:
     runs-on: ubuntu-latest
+    timeout-minutes: 24
     steps:
-      - run: |
-          python3 - <<'PY'
-          import urllib.request, re
-          page = urllib.request.urlopen("https://stemboticacontact.github.io/STEMBotica/").read().decode()
-          for section in re.findall('<h[12].*?</h[12]>',page):
-              print(re.sub('<.*?>','',section))
-          print('HTML bytes',len(page))
-          PY
+      - name: Install browser driver
+        run: npm install --prefix "$RUNNER_TEMP/check" --no-audit --ignore-scripts playwright-core@1.55.0
+      - name: Wait for new Pages release
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsSL "https://stemboticacontact.github.io/STEMBotica/?release=$GITHUB_RUN_ID-$i" > "$RUNNER_TEMP/home" || true
+            if grep -q 'id="challenge"' "$RUNNER_TEMP/home"; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - name: Verify public desktop and mobile interactions in Chrome
+        run: |
+          cd "$RUNNER_TEMP/check"
+          node <<'JS'
+          const {chromium}=require("playwright-core");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const b=await chromium.launch({channel:"chrome"});
+            const url='https://stemboticacontact.github.io/STEMBotica/';
+            for(const width of [1440,390]){
+              const p=await b.newPage({viewport:{width,height:860},reducedMotion:"reduce"});
+              const errors=[];
+              p.on("pageerror",e=>errors.push(e.message));
+              await p.goto(url+"?published="+Date.now(),{waitUntil:"networkidle"});
+              assert.equal(await p.locator('main h1').count(),1);
+              assert.equal(await p.locator('#featured article').count(),6);
+              assert.equal(await p.locator('#faq button').count(),8);
+              assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              const btn=name=>p.getByRole("button",{name,exact:true});
+              await btn("Foundation").click();
+              await p.locator('#learning-pathways a:visible').first().waitFor();
+              const c=p.locator("#challenge");
+              const slider=c.locator("input").first();
+              assert.equal(await slider.inputValue(),"80");
+              await slider.press("Home");
+              await c.getByText("Lamp ON",{exact:true}).waitFor();
+              await btn("Next Challenge").click();
+              await slider.press("End");
+              await btn("Next Challenge").click();
+              await c.locator("select").selectOption("<");
+              await slider.press("Home");await slider.press("End");
+              await btn("Finish Challenge").click();
+              await c.getByText("You Made the Street Light Work!").waitFor();
+              await btn("View Sample Certificate").click();
+              await p.locator("dialog").waitFor();
+              await p.keyboard.press("Escape");
+              await p.locator("dialog").waitFor({state:"hidden"});
+              await btn("Search courses").click();
+              await p.locator("dialog input").fill("robot car");
+              assert.match(await p.locator("dialog a").first().innerText(),/Robotics/);
+              await p.keyboard.press("Escape");
+              await p.locator('#hero a[href*="free-lesson"]').click();
+              const rover=p.locator('#free-lesson input[type=range]');
+              await rover.press("Home");
+              await p.getByText(/Motors stopped/).waitFor();
+              assert.deepEqual(errors,[]);
+              await p.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
