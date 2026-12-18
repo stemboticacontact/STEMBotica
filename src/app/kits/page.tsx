@@ -1,14 +1,13 @@
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
-import { kitsData } from "@/data/kits";
-import { KitBundleCard } from "@/components/kits/KitBundleCard";
+import { Suspense } from "react";
+import { GuideList, Guides } from "@/components/kits/Guides";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Hardware Kits & Course Bundles",
-  description:
-    "Pre-tested, kid-safe 5V Arduino, Robotics, and IoT kits delivered home with step-by-step online video courses.",
+  description: "Explore hardware and component guides for Arduino, robotics and IoT projects.",
 };
 
 export default function KitsPage() {
@@ -22,8 +21,8 @@ export default function KitsPage() {
             Hands-On Hardware Kits &amp; Course Bundles
           </h1>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            Every kit is pre-checked by our lab team and paired with guided online lessons.
-            Prices shown are sample placeholder figures for preview.
+            Compare component guides for your project. Use compatible parts you already own or contact us
+            about standalone kits and Course + Kit options.
           </p>
         </div>
         <Button href="/for-schools" variant="outline">
@@ -31,11 +30,9 @@ export default function KitsPage() {
         </Button>
       </div>
 
-      <div className={`${siteStyles.grid} md:grid-cols-2`}>
-        {kitsData.map((kit) => (
-          <KitBundleCard key={kit.id} kit={kit} />
-        ))}
-      </div>
+      <Suspense fallback={<GuideList />}>
+        <Guides />
+      </Suspense>
     </section>
   );
 }

@@ -1,12 +1,12 @@
-import type { CourseItem } from "@/data/courses";
+import type { PublicCourse } from "@/data/catalogue";
 import { siteConfig } from "@/data/site";
 
-export function buildCourseJsonLd(course: CourseItem) {
+export function buildCourseJsonLd(course: PublicCourse) {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
     name: course.title,
-    description: course.fullSummary,
+    description: course.shortDescription,
     provider: {
       "@type": "EducationalOrganization",
       name: siteConfig.brandName,
@@ -14,6 +14,6 @@ export function buildCourseJsonLd(course: CourseItem) {
       sameAs: siteConfig.mainSiteUrl,
     },
     educationalLevel: course.level,
-    inLanguage: ["en", "hi"],
+    inLanguage: "en",
   };
 }

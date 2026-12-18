@@ -31,14 +31,13 @@ export interface CourseItem {
   id: string;
   slug: string;
   title: string;
-  titleHi?: string;
   shortDescription: string;
   fullSummary: string;
   category: CourseCategory;
   level: CourseLevel;
   duration: string;
   projectCount: number;
-  languageSupport: string;
+  teachingLanguage: string;
   /** PLACEHOLDER DATA: Replace with verified pricing */
   priceCourseOnly: number;
   /** Null when course is software-only (no physical hardware kit) */
@@ -73,7 +72,6 @@ export const coursesData: CourseItem[] = [
     id: "course-arduino-ldr",
     slug: "arduino-basics-smart-street-light",
     title: "Arduino Basics: Build a Smart Street Light (LDR)",
-    titleHi: "Arduino बेसिक्स: स्मार्ट स्ट्रीट लाइट (LDR) बनाएं",
     shortDescription:
       "Start electronics and C++ coding from zero by building an automatic day/night street light using an Arduino Uno and LDR sensor.",
     fullSummary:
@@ -82,7 +80,7 @@ export const coursesData: CourseItem[] = [
     level: "Beginner",
     duration: "4 Weeks (12 Lessons)",
     projectCount: 4,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 999,
     priceCoursePlusKit: 2499,
     hasKit: true,
@@ -177,7 +175,6 @@ export const coursesData: CourseItem[] = [
     id: "course-rgb-pwm",
     slug: "rgb-led-and-pwm-mood-lamp",
     title: "RGB LED and PWM Mood Lamp",
-    titleHi: "RGB LED और PWM मूड लैंप प्रोजेक्ट",
     shortDescription:
       "Master colour mixing, Pulse Width Modulation (PWM), and potentiometer controls to build a custom desk mood lamp.",
     fullSummary:
@@ -186,7 +183,7 @@ export const coursesData: CourseItem[] = [
     level: "Beginner",
     duration: "3 Weeks (9 Lessons)",
     projectCount: 3,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 799,
     priceCoursePlusKit: 1999,
     hasKit: true,
@@ -252,7 +249,7 @@ export const coursesData: CourseItem[] = [
     faqs: [
       {
         question: "Do I need coding experience to start?",
-        answer: "No coding experience is needed. The lessons use step-by-step wiring visuals and English and Hindi explanations.",
+        answer: "No coding experience is needed. The lessons use step-by-step wiring visuals and clear explanations.",
       },
     ],
   },
@@ -260,7 +257,6 @@ export const coursesData: CourseItem[] = [
     id: "course-iot-beginners",
     slug: "iot-for-beginners",
     title: "IoT for Beginners",
-    titleHi: "शुरुआती छात्रों के लिए IoT (Internet of Things)",
     shortDescription:
       "Connect sensors to Wi-Fi with ESP8266/ESP32 and monitor room temperature or control appliances from a phone dashboard.",
     fullSummary:
@@ -269,7 +265,7 @@ export const coursesData: CourseItem[] = [
     level: "Intermediate",
     duration: "6 Weeks (16 Lessons)",
     projectCount: 4,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 1499,
     priceCoursePlusKit: 3299,
     hasKit: true,
@@ -343,7 +339,6 @@ export const coursesData: CourseItem[] = [
     id: "course-intro-robotics",
     slug: "intro-to-robotics",
     title: "Intro to Robotics",
-    titleHi: "रोबोटिक्स का परिचय: अपनी पहली रोबोट कार बनाएं",
     shortDescription:
       "Assemble a 2WD robot chassis, wire motor drivers and ultrasonic sensors, and program an obstacle-avoiding rover.",
     fullSummary:
@@ -352,7 +347,7 @@ export const coursesData: CourseItem[] = [
     level: "Intermediate",
     duration: "6 Weeks (15 Lessons)",
     projectCount: 3,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 1499,
     priceCoursePlusKit: 3799,
     hasKit: true,
@@ -426,7 +421,6 @@ export const coursesData: CourseItem[] = [
     id: "course-coding-python",
     slug: "coding-for-kids-with-python",
     title: "Coding for Kids with Python",
-    titleHi: "बच्चों के लिए Python कोडिंग",
     shortDescription:
       "Learn Python programming from scratch by building interactive quizzes, math helpers, and mini terminal/turtle games.",
     fullSummary:
@@ -435,7 +429,7 @@ export const coursesData: CourseItem[] = [
     level: "Beginner",
     duration: "5 Weeks (15 Lessons)",
     projectCount: 5,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 999,
     priceCoursePlusKit: null,
     hasKit: false,
@@ -503,7 +497,6 @@ export const coursesData: CourseItem[] = [
     id: "course-ai-basics",
     slug: "ai-basics-for-students",
     title: "AI Basics for Students",
-    titleHi: "छात्रों के लिए AI (आर्टिफिशियल इंटेलिजेंस) की शुरुआत",
     shortDescription:
       "Understand how Machine Learning, image classifiers, and responsible AI work by training your own beginner models.",
     fullSummary:
@@ -512,7 +505,7 @@ export const coursesData: CourseItem[] = [
     level: "Advanced",
     duration: "5 Weeks (14 Lessons)",
     projectCount: 3,
-    languageSupport: "English + Hindi Explanations",
+    teachingLanguage: "Hinglish",
     priceCourseOnly: 1299,
     priceCoursePlusKit: null,
     hasKit: false,

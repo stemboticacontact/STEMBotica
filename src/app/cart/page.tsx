@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CartClient } from "@/components/commerce/CartClient";
 
 export const metadata: Metadata = {
+  robots: {index:false},
   title: "Your Cart",
   description: "Review selected STEMBotica courses and hardware kit bundles (UI demo).",
 };

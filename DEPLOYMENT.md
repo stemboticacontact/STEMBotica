@@ -6,6 +6,8 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+The default build is `prelaunch`. Use `NEXT_PUBLIC_RELEASE_MODE=testing` only for local sandbox testing. Production needs separate approval and working services for each capability in `src/data/release.ts`. A mode change alone cannot enable payments or issue a valid certificate. Rebuild for changes to published lessons, challenge schedules and metadata. For homepage changes run `node --experimental-strip-types --test tests/*.mjs` on Node 22.6+ alongside the checks below.
+
 ## Checks before automatic merge
 
 Use Node 22 for parity with Pages, or the newer Node version specified by the relevant service configuration. From a clean task branch, install locked dependencies with `npm ci`.

@@ -36,7 +36,7 @@ export default function AboutPage() {
           <h2 className={`${siteStyles.cardHeading} mt-3 text-slate-900`}>Our Mission</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Help young learners across India build working electronics, robots, and software projects
-            at home — with safe kits, clear bilingual guidance, and affordable pricing.
+            at home — with safe kits, clear guidance, and hands-on projects.
           </p>
         </div>
 

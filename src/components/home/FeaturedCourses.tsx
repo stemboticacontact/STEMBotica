@@ -1,41 +1,45 @@
 import { homeSection } from "./sectionStyles";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { coursesData } from "@/data/courses";
+import { catalogue } from "@/data/catalogue";
+import { selectFeatured, columns } from "@/data/release";
 import { CourseCard } from "@/components/courses/CourseCard";
 
 export function FeaturedCourses() {
-  const featured = coursesData.filter((c) => c.featured);
+  const featured = selectFeatured(catalogue);
+  if (!featured.length) return null;
 
   return (
-    <section className={homeSection.spacing}>
+    <section id="featured" className={homeSection.spacing}>
       <div className={homeSection.container}>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className={`${homeSection.eyebrow} text-[#C44D08]`}>
-              Project-Based Curriculum
-            </p>
-            <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>
-              Featured Courses
-            </h2>
+            <p className={`${homeSection.eyebrow} text-[#B84B0B]`}>Project-Based Curriculum</p>
+            <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>Featured Courses</h2>
             <p className={`${homeSection.intro} max-w-2xl text-slate-600`}>
-              Pick a course only or bundle it with a doorstep hardware kit. Course fees are indicative during this preview.
+              Choose a project that interests you and try a free introductory lesson. No kit needed to start.
             </p>
           </div>
           <Link
             href="/courses"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#183D35] hover:text-[#C44D08]"
+            className="hidden sm:inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#183D35] hover:text-[#B84B0B]"
           >
             <span>Browse all courses</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className={`${homeSection.grid} sm:grid-cols-2 lg:grid-cols-3`}>
+        <div className={`${homeSection.grid} featured-grid ${columns(featured.length)}`}>
           {featured.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseCard spotlight={featured.length === 1} key={course.id} course={course} />
           ))}
         </div>
+        <Link
+          className="mt-5 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-brand-primary sm:hidden"
+          href="/courses"
+        >
+          Browse all courses <ArrowRight size={16} />
+        </Link>
       </div>
     </section>
   );

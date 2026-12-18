@@ -15,8 +15,8 @@
   --color-brand-green: #246447;
   --color-brand-green-light: #EAF3E9;
 
-  --font-heading: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -68,3 +68,16 @@
 }
 
 @layer base { body { background: #F7F5EF; } }
+
+html { scroll-padding-top: 5rem; }
+html:has(dialog[open]) { overflow: hidden; }
+dialog::backdrop { background: rgb(8 29 26 / 65%); }
+button:enabled { cursor: pointer; }
+@media (width < 40rem) {
+  .featured-grid article:nth-child(n+4) { display: none; }
+}
+@media (width >= 64rem) {
+  .featured-grid:has(article:nth-child(5):last-child) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .featured-grid:has(article:nth-child(5):last-child) article { grid-column: span 2; }
+  .featured-grid:has(article:nth-child(5):last-child) article:nth-child(4) { grid-column: 2 / span 2; }
+}

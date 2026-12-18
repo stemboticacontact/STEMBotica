@@ -4,6 +4,8 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| HOME-LEARN | Implemented, verification tracked in [PR #37](https://github.com/stemboticacontact/STEMBotica/pull/37) | English navigation, roadmap, free activities, adaptive discovery, street-light simulation, kit guides, teaching, certificate sample, FAQs and release controls. Record Pages evidence in PR. | `feat/homepage-learning-experience` · Codex Cloud |
+| HOME-LAUNCH | Pending approvals | Owner and trainers to approve at least one complete curriculum, assessment content, prices, hardware and fulfilment. Engineering to verify backend access, payments, school seats and certificate issuance before commercial launch. See SB-002 through SB-007. | Owner, trainers and engineering |
 | HOME-GALLERY | Removed | Track gallery removal and deployment in the branch PR. | remove/project-gallery / Codex Cloud |
 | HOME-STEPS | Implemented | Track mobile visibility checks in the branch PR. | fix/mobile-hardware / Codex Cloud |
 | HOME-ORDER | Implemented | Track invitation placement before FAQs in the branch PR. | ui/cta-before-faq / Codex Cloud |

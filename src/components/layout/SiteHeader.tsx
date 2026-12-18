@@ -2,73 +2,28 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ExternalLink, Menu, Search, ShoppingCart, User } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { Menu, Search, ShoppingCart } from "lucide-react";
+
 import { useApp } from "@/context/AppContext";
 import { BrandLogo } from "./BrandLogo";
-import { LanguageToggle } from "./LanguageToggle";
+import { Account, Navigation, Announcement } from "./Navigation";
 import { SearchModal } from "./SearchModal";
 import { MobileDrawer } from "./MobileDrawer";
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const { t, cartCount } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
     <>
-      {/* Top utility bar with brand tagline & link back to stembotica.co.in */}
-      <div className="border-b border-slate-200 bg-[#EAF0E9] text-xs text-slate-700">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
-          <p className="min-w-0 truncate font-medium text-[#183D35]">
-            {siteConfig.brandTagline}
-          </p>
-          <a
-            href={siteConfig.mainSiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#183D35] hover:text-[#C44D08] transition-colors"
-          >
-            <span>{t.nav.backToMainSite}</span>
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
+      <Announcement />
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-            {siteConfig.navLinks.map((item) => {
-              const active =
-                pathname === item.href ||
-                pathname.startsWith(`${item.href}/`);
-              return (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-[#EAF0E9] font-semibold text-[#183D35]"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-[#183D35]"
-                  }`}
-                >
-                  {t.nav[item.key]}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Header Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <div className="hidden md:block">
-              <LanguageToggle />
-            </div>
-
+          <Navigation />
+          <div className="flex items-center gap-0 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -91,14 +46,7 @@ export function SiteHeader() {
               )}
             </Link>
 
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#183D35] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#102D27]"
-            >
-              <User className="h-4 w-4" aria-hidden="true" />
-              <span>{t.nav.login}</span>
-            </Link>
-
+            <Account />
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -111,8 +59,8 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
+      {drawerOpen && <MobileDrawer onClose={() => setDrawerOpen(false)} />}
     </>
   );
 }

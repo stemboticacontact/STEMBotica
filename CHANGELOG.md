@@ -2,6 +2,12 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-18
+
+- Explore four learning stages, find a project by topic or component, and try a free lesson without signing in. The course directory now distinguishes introductory activities from hardware requirements.
+- Experiment with daylight, thresholds and a faulty rule in the three-part Smart Street Light simulation. Progress can resume in the same browser.
+- Updated English navigation, component guidance, teaching examples, sample certificate, school invitation and eight FAQs. Preserved the original workshop and rover images, card interactions and detailed footer.
+
 ## 2026-12-16
 
 - Clarified how the four roadmap stages progress from guided practice to independent problem-solving.

@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CheckoutClient } from "@/components/commerce/CheckoutClient";
 
 export const metadata: Metadata = {
+  robots: {index:false},
   title: "Checkout",
   description: "STEMBotica Checkout UI layout (frontend prototype only, no real payments).",
 };

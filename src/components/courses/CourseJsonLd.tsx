@@ -1,7 +1,7 @@
-import type { CourseItem } from "@/data/courses";
+import type { PublicCourse } from "@/data/catalogue";
 import { buildCourseJsonLd } from "@/lib/seo";
 
-export function CourseJsonLd({ course }: { course: CourseItem }) {
+export function CourseJsonLd({ course }: { course: PublicCourse }) {
   const jsonLd = buildCourseJsonLd(course);
   return (
     <script

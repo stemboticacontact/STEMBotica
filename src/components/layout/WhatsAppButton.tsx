@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useRef } from "react";
+import { catalogue } from "@/data/catalogue";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import { siteConfig } from "@/data/site";
@@ -8,9 +10,44 @@ export function WhatsAppButton() {
   const { t } = useApp();
   const detail = pathname.startsWith("/courses/") && pathname !== "/courses/";
 
+  const course = catalogue.find((c) => pathname.split("/").includes(c.slug));
+  const message = pathname.startsWith("/for-schools")
+    ? "Hello STEMBotica, I would like to discuss learning programmes for our school."
+    : `Hello STEMBotica, I would like to know more about ${course?.title ?? "your online courses"}.`;
+  const ref = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const button = ref.current!;
+    let frame = 0;
+    function check() {
+      frame = 0;
+      const b = button.getBoundingClientRect();
+      const overlap = [
+        ...document.querySelectorAll(
+          "main :is(button,input,select,a,summary,textarea,video),#challenge,#faq,footer",
+        ),
+      ].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      });
+      button.style.visibility = overlap ? "hidden" : "visible";
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(check);
+    }
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   return (
     <a
-      href={siteConfig.contact.whatsappUrl}
+      ref={ref}
+      href={siteConfig.contact.whatsappUrl + "?text=" + encodeURIComponent(message)}
       aria-label={t.whatsapp.ariaLabel}
       title={t.whatsapp.tooltip}
       className={`fixed right-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-[#103820] shadow-lg transition-colors hover:bg-[#48e383] ${detail ? "bottom-24" : "bottom-5"} lg:bottom-6`}

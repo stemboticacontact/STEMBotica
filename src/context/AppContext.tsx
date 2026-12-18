@@ -2,8 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { en } from "@/data/locales/en";
-import { hi } from "@/data/locales/hi";
-import type { LanguageCode, LocaleDictionary } from "@/data/locales/types";
+import type { LocaleDictionary } from "@/data/locales/types";
 
 export interface CartItem {
   id: string;
@@ -18,8 +17,6 @@ export interface CartItem {
 }
 
 interface AppContextValue {
-  language: LanguageCode;
-  setLanguage: (lang: LanguageCode) => void;
   t: LocaleDictionary;
   cart: CartItem[];
   cartCount: number;
@@ -39,7 +36,6 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const CART_STORAGE_KEY = "stembotica_learn_cart_v1";
-const LANG_STORAGE_KEY = "stembotica_learn_lang_v1";
 
 /**
  * Mock coupon / school batch codes for UI demonstration only.
@@ -52,7 +48,6 @@ const MOCK_COUPONS: Record<string, { percent: number; label: string }> = {
 };
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>("en");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [discountPercent, setDiscountPercent] = useState<number>(0);
@@ -61,10 +56,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (savedLang === "en" || savedLang === "hi") {
-        setLanguageState(savedLang);
-      }
       const savedCart = window.localStorage.getItem(CART_STORAGE_KEY);
       if (savedCart) {
         const parsed = JSON.parse(savedCart);
@@ -88,14 +79,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [cart, hydrated]);
 
-  const setLanguage = (lang: LanguageCode) => {
-    setLanguageState(lang);
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage errors
-    }
-  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -186,13 +169,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [cart]
   );
 
-  const t = language === "hi" ? hi : en;
+  const t = en;
 
   return (
     <AppContext.Provider
       value={{
-        language,
-        setLanguage,
         t,
         cart,
         cartCount,

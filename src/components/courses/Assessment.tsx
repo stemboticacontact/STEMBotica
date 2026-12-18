@@ -8,6 +8,7 @@ export function Assessment({ slug, title, moduleIndex }: { slug: string; title: 
   const [score, setScore] = useState<number | null>(null);
   const final = moduleIndex === undefined;
   const questions = questionsFor(slug, moduleIndex);
+  const pass = Math.ceil(questions.length * 0.7);
   const key = "stembotica-assessment-v1-" + slug;
   const [progress,setProgress] = useState<Record<string, number>>({});
   const [storageNotice,setStorageNotice] = useState("");
@@ -37,8 +38,8 @@ export function Assessment({ slug, title, moduleIndex }: { slug: string; title: 
     <button className="font-bold text-brand-primary underline" disabled={final && completed < moduleCount} aria-expanded={open} onClick={() => setOpen(!open)}>{final ? "Final assessment · 35 questions" : "Module knowledge check · 5 questions"}</button>
     {final && <p className="text-sm">{completed} of {moduleCount} module checks completed. Complete all checks to unlock the final assessment.</p>}
     {storageNotice && <p role="status">{storageNotice}</p>}
-    {final && progress.final >= 25 && <div className="rounded-xl border-2 border-brand-green p-6"><strong>Certificate of completion · Preview</strong><p>{title}</p><p>Best score: {progress.final} / 35</p></div>}
-    {open && <><p className="text-sm">{final ? "Score at least 25 out of 35 (70% or higher) for a preview certificate. You may retry." : "Choose one answer per question, then check your score."}</p>
+    {final && completed === moduleCount && progress.final >= pass && <div className="rounded-xl border-2 border-brand-green p-6"><strong>Certificate of completion · Preview</strong><p>{title}</p><p>Best score: {progress.final} / 35</p></div>}
+    {open && <><p className="text-sm">{final ? `Score at least ${pass} out of ${questions.length} (70% or higher) for a preview certificate. You may retry.` : "Choose one answer per question, then check your score."}</p>
     {score === null ? <form onSubmit={event => { event.preventDefault(); grade(); }}>
       {questions.map((q,i) => <fieldset key={q.prompt} className="mb-4 border-t py-3"><legend className="font-semibold">{i+1}. {q.prompt}</legend>{q.options.map(option => <label key={option} className="block py-1"><input required type="radio" className="mr-2" name={`q-${i}`} checked={answers[i] === option} onChange={() => setAnswers({...answers, [i]:option})}/>{option}</label>)}</fieldset>)}
       <button className="rounded-lg bg-brand-primary px-4 py-2 text-white">Check score</button>

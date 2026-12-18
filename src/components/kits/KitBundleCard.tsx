@@ -1,4 +1,6 @@
 "use client";
+import { useSandbox } from "@/lib/useSandbox";
+import { kitCategories } from "@/data/catalogue";
 
 import { siteStyles } from "@/lib/siteStyles";
 import Image from "next/image";
@@ -10,6 +12,7 @@ import { useApp } from "@/context/AppContext";
 import { Badge } from "@/components/ui/Badge";
 
 export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
+  const {testing} = useSandbox();
   const { addToCart } = useApp();
 
   const handleAddBundle = () => {
@@ -25,7 +28,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
   };
 
   return (
-    <article className={`${siteStyles.card} ${siteStyles.cardPadding} flex flex-col transition-shadow hover:shadow-md`}>
+    <article id={kit.id} className={`${siteStyles.card} ${siteStyles.cardPadding} flex flex-col transition-shadow hover:shadow-md`}>
       <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.linkedCourseSlug}-v2.webp`} alt={`Illustrative project made with ${kit.name}`} width={600} height={600} className="mb-5 aspect-[16/9] w-full rounded-xl object-cover"/>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Badge variant="neutral">{kit.level}</Badge>
@@ -39,13 +42,13 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
             {kit.name}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{kit.tagline}</p>
+          <p className="mt-1 text-sm text-slate-600">{kitCategories[kit.id]} · Component guide</p>
         </div>
       </div>
 
       <div className="mt-5 rounded-xl bg-slate-50 p-4">
         <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          What&apos;s Inside the Box
+          Example components
         </p>
         <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
           {kit.contents.map((item) => (
@@ -57,7 +60,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
         </ul>
       </div>
 
-      <div className="mt-4 space-y-1.5 text-xs text-slate-600">
+      {testing && <div className="mt-4 space-y-1.5 text-xs text-slate-600">
         <p className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
           <span>{kit.safetyNote}</span>
@@ -66,7 +69,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           <Truck className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
           <span>{kit.deliveryEstimate}</span>
         </p>
-      </div>
+      </div>}
 
       <div className="mt-5 border-t border-slate-100 pt-4">
         <p className="text-xs text-slate-500">Linked Online Course:</p>
@@ -79,7 +82,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
         </Link>
       </div>
 
-      <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
+      {testing ? <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-slate-500">
             Kit only: <span className="font-semibold text-slate-700">{formatINR(kit.kitOnlyPrice)}</span> (Placeholder)
@@ -99,6 +102,7 @@ export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
           Add Bundle to Cart
         </button>
       </div>
+      : <Link className="mt-4 font-semibold underline" href="/contact">Enquire about compatible parts</Link>}
     </article>
   );
 }

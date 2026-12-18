@@ -1,13 +1,14 @@
+import { siteConfig } from "@/data/site";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { coursesData, getCourseBySlug } from "@/data/courses";
+import { catalogue } from "@/data/catalogue";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { CourseDetailClient } from "@/components/courses/CourseDetailClient";
+import { Introduction } from "@/components/courses/Introduction";
 import { CourseJsonLd } from "@/components/courses/CourseJsonLd";
 
 export async function generateStaticParams() {
-  return coursesData.map((course) => ({ slug: course.slug }));
+  return catalogue.map((course) => ({ slug: course.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const course = getCourseBySlug(slug);
+  const course = catalogue.find(c=>c.slug===slug);
   if (!course) {
     return { title: "Course Not Found" };
   }
@@ -26,7 +27,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${course.title} | STEMBotica Learn`,
       description: course.shortDescription,
-      url: `https://learn.stembotica.co.in/courses/${course.slug}`,
+      url: `${siteConfig.subdomainUrl}/courses/${course.slug}/`,
     },
   };
 }
@@ -37,14 +38,11 @@ export default async function CourseDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const course = getCourseBySlug(slug);
+  const course = catalogue.find(c=>c.slug===slug);
   if (!course) {
     notFound();
   }
 
-  const relatedCourses = coursesData
-    .filter((c) => c.slug !== course.slug)
-    .slice(0, 3);
 
   return (
     <>
@@ -57,7 +55,7 @@ export default async function CourseDetailPage({
           ]}
         />
       </div>
-      <CourseDetailClient course={course} relatedCourses={relatedCourses} />
+      <Introduction course={course} />
     </>
   );
 }

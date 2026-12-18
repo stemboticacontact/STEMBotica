@@ -120,7 +120,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {t.footer.rights}
           </p>
           <p>
-            Course portal on <span className="text-slate-200">learn.stembotica.co.in</span>
+            STEMBotica Learn
           </p>
         </div>
       </div>
