@@ -1,108 +1,152 @@
 "use client";
-import { useSandbox } from "@/lib/useSandbox";
-import { kitCategories } from "@/data/catalogue";
-
-import { siteStyles } from "@/lib/siteStyles";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
-import type { KitBundleItem } from "@/data/kits";
-import { formatINR } from "@/lib/format";
+import type { Kit } from "@/data/kits";
+import { matchingCourses, guides, type PublicCourse } from "@/data/catalogue";
+import { useSandbox } from "@/lib/useSandbox";
 import { useApp } from "@/context/AppContext";
-import { Badge } from "@/components/ui/Badge";
+import { formatINR } from "@/lib/format";
+import { kitLine } from "@/lib/preview-cart";
+import { release } from "@/data/release";
+import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/data/site";
 
-export function KitBundleCard({ kit }: { kit: KitBundleItem }) {
-  const {testing} = useSandbox();
-  const { addToCart } = useApp();
-
-  const handleAddBundle = () => {
-    addToCart({
-      id: kit.id,
-      itemType: "kit",
-      slug: kit.linkedCourseSlug,
-      title: `${kit.linkedCourseTitle} (Course + Kit)`,
-      purchaseMode: "course-kit",
-      unitPrice: kit.bundlePrice,
-      kitName: kit.name,
-    });
-  };
-
+export function KitImage({ kit }: { kit: Kit }) {
   return (
-    <article id={kit.id} className={`${siteStyles.card} ${siteStyles.cardPadding} flex flex-col transition-shadow hover:shadow-md`}>
-      <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.linkedCourseSlug}-v2.webp`} alt={`Illustrative project made with ${kit.name}`} width={600} height={600} className="mb-5 aspect-[16/9] w-full rounded-xl object-cover"/>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Badge variant="neutral">{kit.level}</Badge>
-      </div>
-
-      <div className="mt-4 flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E9] text-[#183D35]">
-          <Package className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <div>
-          <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-            {kit.name}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">{kitCategories[kit.id]} · Component guide</p>
-        </div>
-      </div>
-
-      <div className="mt-5 rounded-xl bg-slate-50 p-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Example components
+    <Image
+      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.image}`}
+      alt={kit.project + " project example"}
+      width={800}
+      height={500}
+      className="aspect-[16/10] h-auto w-full rounded-xl object-cover"
+    />
+  );
+}
+export function KitAction({ kit }: { kit: Kit }) {
+  const { testing } = useSandbox();
+  const { addToCart, cart } = useApp();
+  const line = kitLine(kit);
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      {release.pricing && kit.publishedPrice != null && <strong>{formatINR(kit.publishedPrice)}</strong>}
+      {kit.stockStatus === "unavailable" && <span>Out of stock</span>}
+      {testing && line && (
+        <>
+          <span>Sample price · {formatINR(line.unitPrice)}</span>
+          {cart.some((i) => i.id === kit.id) ? (
+            <Button href="/cart">View Cart</Button>
+          ) : (
+            <Button onClick={() => addToCart(line)}>Add kit only</Button>
+          )}
+        </>
+      )}
+      <Button
+        external
+        variant="outline"
+        href={
+          siteConfig.contact.whatsappUrl +
+          "?text=" +
+          encodeURIComponent(`Hello STEMBotica, I would like to know more about ${kit.name}.`)
+        }
+      >
+        Enquire about this kit
+      </Button>
+    </div>
+  );
+}
+export function Components({ kit }: { kit: Kit }) {
+  return (
+    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+      {kit.contents.map((part) => (
+        <li key={part}>{part}</li>
+      ))}
+    </ul>
+  );
+}
+export function KitBundleCard({ kit }: { kit: Kit }) {
+  const links = matchingCourses(kit.id);
+  const base = guides.filter((k) => kit.requiredBaseKitIds.includes(k.id));
+  return (
+    <article
+      id={kit.id}
+      className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+    >
+      <Link href={`/kits/${kit.slug}`}>
+        <KitImage kit={kit} />
+        <p className="mt-4 text-xs font-semibold text-brand-green">
+          {kit.category} · {kit.productType}
         </p>
-        <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
-          {kit.contents.map((item) => (
-            <li key={item} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
-              <span>{item}</span>
-            </li>
+        <h2 className="mt-2 text-lg font-bold text-brand-primary">{kit.name}</h2>
+      </Link>
+      <p className="my-3 text-sm">{kit.description}</p>
+      <details className="mb-3 rounded-xl bg-slate-50 p-3">
+        <summary className="cursor-pointer text-sm font-semibold">View Complete Component List</summary>
+        <Components kit={kit} />
+      </details>
+      {base.length > 0 && <p>Requires {base.map((k) => k.name).join(", ")}. Sold separately.</p>}
+      {links.length > 0 && (
+        <div className="mb-4 text-sm">
+          <strong>Compatible Courses</strong>
+          {links.map((c) => (
+            <Link key={c.id} className="block py-1 text-brand-green underline" href={`/courses/${c.slug}`}>
+              {c.title}
+            </Link>
           ))}
-        </ul>
-      </div>
-
-      {testing && <div className="mt-4 space-y-1.5 text-xs text-slate-600">
-        <p className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
-          <span>{kit.safetyNote}</span>
-        </p>
-        <p className="flex items-center gap-2">
-          <Truck className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
-          <span>{kit.deliveryEstimate}</span>
-        </p>
-      </div>}
-
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <p className="text-xs text-slate-500">Linked Online Course:</p>
-        <Link
-          href={`/courses/${kit.linkedCourseSlug}`}
-          className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#183D35] hover:text-[#C44D08]"
-        >
-          <span>{kit.linkedCourseTitle}</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-      </div>
-
-      {testing ? <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs text-slate-500">
-            Kit only: <span className="font-semibold text-slate-700">{formatINR(kit.kitOnlyPrice)}</span> (Placeholder)
-          </p>
-          <p className="font-heading text-2xl font-bold text-[#183D35]">
-            {formatINR(kit.bundlePrice)}{" "}
-            <span className="text-xs font-medium text-[#246447]">Course + Kit Bundle</span>
-          </p>
         </div>
-
-        <button className="rounded-lg border px-3 py-2 text-sm font-semibold" onClick={() => addToCart({id: kit.id, itemType: "kit", slug: kit.linkedCourseSlug, title: kit.name, purchaseMode: "kit-only", unitPrice: kit.kitOnlyPrice})}>Add kit only</button>
-        <button
-          type="button"
-          onClick={handleAddBundle}
-          className="min-h-11 rounded-xl bg-[#B84B0B] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C44D08] cursor-pointer"
-        >
-          Add Bundle to Cart
-        </button>
-      </div>
-      : <Link className="mt-4 font-semibold underline" href="/contact">Enquire about compatible parts</Link>}
+      )}
+      <Link
+        className="mt-auto py-2 text-sm font-semibold text-brand-green underline"
+        href={`/kits/${kit.slug}`}
+      >
+        View Kit Details →
+      </Link>
+      <KitAction kit={kit} />
     </article>
+  );
+}
+
+export function Recommendations({ course, compact = false }: { course: PublicCourse; compact?: boolean }) {
+  const options = guides.filter((k) =>
+    [...course.compatibleKitIds, ...course.expansionKitIds].includes(k.id),
+  );
+  if (!options.length) return null;
+  return (
+    <aside className="mt-5 space-y-3 rounded-xl border border-brand-secondary bg-white p-4 text-sm text-brand-primary">
+      <h3 className="font-bold">
+        {compact
+          ? "Ready to build your projects physically?"
+          : course.recommendedKitIds.length
+            ? "Recommended Hardware Kit"
+            : "Compatible hardware"}
+      </h3>
+      <p>
+        Use compatible components you already own. Purchasing a kit is optional. All available tutorials are
+        included with enrolment, regardless of kit purchase.
+      </p>
+      {options.map((kit) => (
+        <div key={kit.id} className="flex flex-wrap items-center gap-3">
+          <div className="w-28">
+            <KitImage kit={kit} />
+          </div>
+          <div className="min-w-0 flex-1 basis-44">
+            <strong>{kit.name}</strong>
+            {options.length > 1 && course.recommendedKitIds.includes(kit.id) && " · Recommended"}
+            {kit.requiredBaseKitIds.map((id) => (
+              <p key={id}>Requires {guides.find((k) => k.id === id)?.name} separately.</p>
+            ))}
+            {kit.stockStatus === "unavailable" && <p>Out of stock</p>}
+            <p>{kit.description}</p>
+            {release.pricing && kit.publishedPrice != null && <p>{formatINR(kit.publishedPrice)}</p>}
+            <Link className="inline-block py-2 font-semibold underline" href={`/kits/${kit.slug}`}>
+              View Kit Details
+            </Link>
+          </div>
+          <details className="w-full">
+            <summary className="cursor-pointer font-semibold">View Complete Component List</summary>
+            <Components kit={kit} />
+          </details>
+        </div>
+      ))}
+    </aside>
   );
 }

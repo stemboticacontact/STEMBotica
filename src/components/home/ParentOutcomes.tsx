@@ -6,8 +6,8 @@ import styles from "./ParentOutcomes.module.css";
 
 const approach = [
   [Lightbulb, "Concept-First Learning", "Understand the science and logic behind each project through clear, step-by-step explanations."],
-  [CirclePlay, "Watch, Learn & Build", "Follow the instructor step by step, pausing the video to build along."],
-  [CircuitBoard, "Hands-On Project Experience", "Create working projects using coding tools, virtual simulations, electronic components and hardware."],
+  [CirclePlay, "Watch, Learn & Build", "Follow guided demonstrations and pause to try each step yourself."],
+  [CircuitBoard, "Virtual & Physical Practicals", "Explore a project in a simulation and build it physically with compatible components."],
   [Bug, "Experiment, Debug & Improve", "When a rover turns the wrong way, check the wiring, change the code and test again."],
   [Clock, "Learn at Your Own Pace", "Replay a tricky step or revisit a lesson whenever you need to."],
   [Rocket, "Create Beyond the Classroom", "Try a new idea, such as changing how close the rover gets to an obstacle before it turns."],
@@ -25,7 +25,7 @@ export function ParentOutcomes() {
             Learning by doing, understanding through building.
           </p>
           <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-700 lg:text-base">
-            At STEMBotica, we bring concepts to life through guided lessons, hands-on projects and real-world experimentation. Learners learn by exploring, building, testing and improving their own creations.
+            At STEMBotica, we bring concepts to life through guided lessons, hands-on projects and real-world experimentation. Learners test ideas and improve their own creations.
           </p>
         </header>
         <div className="contents sm:grid sm:gap-6">

@@ -10,14 +10,14 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "For Schools & Robotics Labs",
   description:
-    "Partner with STEMBotica for school robotics batches, ATL lab workshops, teacher training, and student batch discount codes across NCR, UP, and Uttarakhand.",
+    "Partner with STEMBotica for school robotics batches, ATL lab workshops, teacher training, and project learning across NCR, UP, and Uttarakhand.",
 };
 
 const schoolOfferings = [
   {
     title: "School Student Batches",
     description:
-      "Enrol an entire class or club with bulk kit pricing, uniform curriculum pacing, and a custom school batch code.",
+      "Plan a shared learning schedule with virtual activities and practical work using your existing lab equipment.",
     icon: GraduationCap,
   },
   {
@@ -33,9 +33,9 @@ const schoolOfferings = [
     icon: Building2,
   },
   {
-    title: "Partner School Discounts",
+    title: "School Kit Enquiries",
     description:
-      "Students from partner schools receive special discount codes for home Course + Kit renewals and summer camps.",
+      "Ask about matching components and kit availability for your school projects.",
     icon: Percent,
   },
 ];
@@ -96,9 +96,9 @@ export default function ForSchoolsPage() {
             </h2>
             <ol className="mt-3 space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
               <li>Send us a WhatsApp enquiry with your approximate student count.</li>
-              <li>Our coordinator shares tailored Course + Kit pricing and a school batch code.</li>
-              <li>Kits ship either in bulk to school or directly to students&apos; homes.</li>
-              <li>Students access online lessons, Tinkercad labs, and earn certificates.</li>
+              <li>Discuss your learning objectives and the equipment available in your lab.</li>
+              <li>Identify projects that work virtually and any that need physical equipment.</li>
+              <li>Confirm the course plan and any optional kits with our team.</li>
             </ol>
           </div>
         </div>

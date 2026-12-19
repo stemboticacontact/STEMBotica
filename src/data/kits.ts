@@ -1,37 +1,54 @@
-/**
- * PLACEHOLDER DATA — Physical hardware kits & course bundles.
- * Prices and stock labels are PLACEHOLDER DATA for UI preview.
- */
-export interface KitBundleItem {
-  id: string;
-  slug: string;
-  name: string;
-  tagline: string;
-  level: "Beginner" | "Intermediate";
-  /** PLACEHOLDER DATA: Replace with real kit-only price */
-  kitOnlyPrice: number;
-  /** PLACEHOLDER DATA: Replace with real bundle price */
-  bundlePrice: number;
-  linkedCourseSlug: string;
-  linkedCourseTitle: string;
-  safetyNote: string;
-  deliveryEstimate: string;
-  contents: string[];
-}
+import type { PhysicalProduct } from "@/lib/products";
 
-export const kitsData: KitBundleItem[] = [
+export type Kit = PhysicalProduct & {
+  category: string;
+  productType:
+    | "Course Kits"
+    | "Standalone STEM Kits"
+    | "STEM Activity Kits"
+    | "Birthday & Gifting"
+    | "Expansion Kits"
+    | "School & Classroom Kits"
+    | "Other";
+  description: string;
+  image: string;
+  level?: string;
+  outcome: string;
+  project: string;
+  equipment: string;
+  instructions?: string;
+  contents: string[];
+  featured: boolean;
+  displayOrder: number;
+  kitOnlyPrice?: number;
+};
+// Publication applies to the existing component guides. kitOnlyPrice is for the local sandbox only.
+const guide = {
+  productType: "Course Kits" as const,
+  featured: false,
+  publicationStatus: "published" as const,
+  purchaseIndependently: true,
+  purchaseWithCourse: true,
+  stockStatus: "unknown" as const,
+  shippingAvailability: false,
+  requiredBaseKitIds: [] as string[],
+  relatedKitIds: [] as string[],
+};
+export const kitsData: Kit[] = [
   {
     id: "kit-arduino-starter",
     slug: "arduino-starter-kit",
     name: "STEMBotica Arduino Starter Kit",
-    tagline: "Everything needed to build the Smart Street Light (LDR) and 3 bonus circuits.",
     level: "Beginner",
     kitOnlyPrice: 1699,
-    bundlePrice: 2499,
-    linkedCourseSlug: "arduino-basics-smart-street-light",
-    linkedCourseTitle: "Arduino Basics: Build a Smart Street Light (LDR)",
-    safetyNote: "5V USB powered, zero soldering required.",
-    deliveryEstimate: "3–6 business days across India [Placeholder]",
+    ...guide,
+    category: "Electronics",
+    displayOrder: 1,
+    image: "arduino-basics-smart-street-light-v2.webp",
+    description: "Build a light-sensitive circuit with an Arduino board and an LDR.",
+    outcome: "Read a light sensor and control an LED.",
+    project: "Automatic street light",
+    equipment: "Computer with USB and the appropriate board software.",
     contents: [
       "Arduino Uno Compatible Board + USB Cable",
       "400-Point Solderless Breadboard",
@@ -44,14 +61,16 @@ export const kitsData: KitBundleItem[] = [
     id: "kit-rgb-mood-lamp",
     slug: "creative-rgb-mood-lamp-kit",
     name: "STEMBotica Creative Light & PWM Kit",
-    tagline: "Hands-on RGB colour mixing kit for hands-on electronics projects.",
     level: "Beginner",
     kitOnlyPrice: 1399,
-    bundlePrice: 1999,
-    linkedCourseSlug: "rgb-led-and-pwm-mood-lamp",
-    linkedCourseTitle: "RGB LED and PWM Mood Lamp",
-    safetyNote: "Low-voltage 5V components with frosted diffuser dome.",
-    deliveryEstimate: "3–6 business days across India [Placeholder]",
+    ...guide,
+    category: "Electronics",
+    displayOrder: 2,
+    image: "rgb-led-and-pwm-mood-lamp-v2.webp",
+    description: "Mix colours using an RGB LED and a microcontroller.",
+    outcome: "Adjust brightness on three colour channels.",
+    project: "Colour-changing mood lamp",
+    equipment: "Computer with USB and a compatible programming environment.",
     contents: [
       "Microcontroller Board + USB Cable",
       "Common-Cathode RGB LEDs x3 + Frosted Diffuser Dome",
@@ -64,14 +83,16 @@ export const kitsData: KitBundleItem[] = [
     id: "kit-iot-builder",
     slug: "wifi-iot-builder-kit",
     name: "STEMBotica Wi-Fi IoT Builder Kit",
-    tagline: "Build connected temperature monitors, moisture alerts, and smart home demos.",
     level: "Intermediate",
     kitOnlyPrice: 2099,
-    bundlePrice: 3299,
-    linkedCourseSlug: "iot-for-beginners",
-    linkedCourseTitle: "IoT for Beginners",
-    safetyNote: "3.3V–5V safe sensors only; no 220V mains wiring.",
-    deliveryEstimate: "3–6 business days across India [Placeholder]",
+    ...guide,
+    category: "IoT",
+    displayOrder: 3,
+    image: "iot-for-beginners-v2.webp",
+    description: "Explore connected sensor projects with a Wi-Fi board.",
+    outcome: "Compare local readings with updates sent over a network.",
+    project: "Temperature monitor",
+    equipment: "Computer, compatible Wi-Fi and a suitable power supply.",
     contents: [
       "ESP8266 NodeMCU / ESP32 Wi-Fi Board + USB Cable",
       "DHT11 Temperature & Humidity Sensor",
@@ -83,14 +104,16 @@ export const kitsData: KitBundleItem[] = [
     id: "kit-2wd-rover",
     slug: "2wd-obstacle-rover-kit",
     name: "STEMBotica 2WD Obstacle Rover Kit",
-    tagline: "Complete wheeled robotics kit with chassis, dual gear motors, and ultrasonic eyes.",
     level: "Intermediate",
     kitOnlyPrice: 2499,
-    bundlePrice: 3799,
-    linkedCourseSlug: "intro-to-robotics",
-    linkedCourseTitle: "Intro to Robotics",
-    safetyNote: "Includes screwdriver & pre-cut acrylic chassis; add 4x AA cells locally.",
-    deliveryEstimate: "4–7 business days across India [Placeholder]",
+    ...guide,
+    category: "Robotics",
+    displayOrder: 4,
+    image: "intro-to-robotics-v2.webp",
+    description: "Explore how motors, wheels and a distance sensor work together.",
+    outcome: "Test obstacle detection and motor control.",
+    project: "Two-wheel obstacle rover",
+    equipment: "Computer, suitable motor power supply and batteries compatible with the holder.",
     contents: [
       "2WD Acrylic Chassis + Caster Wheel + Screws",
       "Dual BO Gear Motors + Rubber Wheels",

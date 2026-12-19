@@ -4,17 +4,10 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 import { en } from "@/data/locales/en";
 import type { LocaleDictionary } from "@/data/locales/types";
 
-export interface CartItem {
-  id: string;
-  itemType: "course" | "kit";
-  slug: string;
-  title: string;
-  purchaseMode: "course-only" | "course-kit" | "kit-only" | "school-package";
-  seats?: number;
-  unitPrice: number;
-  quantity: number;
-  kitName?: string;
-}
+import { insert, totals, type CartItem } from "@/lib/products";
+import { restoreCart, filterCart, offers } from "@/lib/preview-cart";
+import { readOrders, previewEnrolments } from "@/lib/preview-orders";
+export type { CartItem };
 
 interface AppContextValue {
   t: LocaleDictionary;
@@ -60,7 +53,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (savedCart) {
         const parsed = JSON.parse(savedCart);
         if (Array.isArray(parsed)) {
-          setCart(parsed);
+          setCart(restoreCart(parsed));
         }
       }
     } catch {
@@ -79,7 +72,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [cart, hydrated]);
 
-
   const showToast = (msg: string) => {
     setToastMessage(msg);
     window.setTimeout(() => {
@@ -88,41 +80,41 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addToCart = (newItem: Omit<CartItem, "quantity">) => {
-    setCart((prev) => {
-      const existingIndex = prev.findIndex(
-        (item) => item.id === newItem.id && item.purchaseMode === newItem.purchaseMode
-      );
-      if (existingIndex > -1) {
-        return prev.map((item, idx) =>
-          idx === existingIndex ? { ...item, quantity: item.quantity + 1 } : item
-        );
+    if (newItem.purchaseMode === "course-only") {
+      try {
+        if (previewEnrolments(readOrders()).has(newItem.slug)) {
+          showToast("Already enrolled in this preview course.");
+          return;
+        }
+      } catch {
+        showToast("Unable to check preview orders.");
+        return;
       }
-      return [...prev, { ...newItem, quantity: 1 }];
-    });
-    showToast(`Added "${newItem.title}" to cart`);
+    }
+    setCart((prev) => filterCart(insert(prev, newItem)));
+    showToast(
+      cart.some((item) => item.id === newItem.id)
+        ? "Already in cart. Adjust kit quantities in your cart."
+        : `Added “${newItem.title}” to cart`,
+    );
   };
 
   const removeFromCart = (id: string, purchaseMode: CartItem["purchaseMode"]) => {
     setCart((prev) =>
-      prev.filter((item) => !(item.id === id && item.purchaseMode === purchaseMode))
+      filterCart(prev.filter((item) => !(item.id === id && item.purchaseMode === purchaseMode))),
     );
   };
 
-  const updateQuantity = (
-    id: string,
-    purchaseMode: CartItem["purchaseMode"],
-    qty: number
-  ) => {
+  const updateQuantity = (id: string, purchaseMode: CartItem["purchaseMode"], qty: number) => {
+    if (purchaseMode === "course-only" && qty > 1) return;
     if (qty <= 0) {
       removeFromCart(id, purchaseMode);
       return;
     }
     setCart((prev) =>
       prev.map((item) =>
-        item.id === id && item.purchaseMode === purchaseMode
-          ? { ...item, quantity: qty }
-          : item
-      )
+        item.id === id && item.purchaseMode === purchaseMode ? { ...item, quantity: qty } : item,
+      ),
     );
   };
 
@@ -159,15 +151,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setDiscountPercent(0);
   };
 
-  const cartCount = useMemo(
-    () => cart.reduce((sum, item) => sum + item.quantity, 0),
-    [cart]
-  );
+  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 
-  const cartSubtotal = useMemo(
-    () => cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
-    [cart]
-  );
+  const cartSubtotal = useMemo(() => totals(cart, offers).subtotal, [cart]);
 
   const t = en;
 

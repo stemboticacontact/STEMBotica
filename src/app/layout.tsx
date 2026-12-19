@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "STEMBotica Learn",
     title: "STEMBotica Learn | Project-Based STEM & Robotics Courses",
     description:
-      "Learn Robotics, IoT, Arduino, Coding & AI by building real projects at home. Optional Course + Kit bundles.",
+      "Learn Robotics, IoT, Arduino, Coding & AI by building real projects at home. Explore simulations and compatible hardware kits.",
   },
 };
 

@@ -1,6 +1,6 @@
 import {siteConfig} from "@/data/site";
 import type { MetadataRoute } from "next";
-import { catalogue } from "@/data/catalogue";
+import { catalogue,guides } from "@/data/catalogue";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.subdomainUrl;
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...courseRoutes];
+  return [...staticRoutes, ...courseRoutes,...guides.map(k=>({url:`${baseUrl}/kits/${k.slug}/`}))];
 }
 
 export const dynamic = "force-static";

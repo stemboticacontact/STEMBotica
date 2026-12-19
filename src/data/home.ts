@@ -2,20 +2,20 @@ export const hero = {
   badge: "Hands-on STEM Learning",
   headline: ["Young minds.", "Real projects.", "Endless possibilities."],
   description:
-    "Explore coding, electronics, robotics and AI through interactive lessons, hands-on projects and real-world challenges. Learn at your own pace.",
+    "Explore coding, electronics, robotics and AI through guided lessons, virtual simulations and hands-on projects. Learn at your own pace.",
   explore: "Explore Courses",
   tryLesson: "Try a Free Lesson",
   benefits: [
     "Learn by doing",
-    "Create real-world solutions",
-    "Think beyond textbooks",
+    "Practise through simulations",
+    "Build real-world projects",
     "Earn course completion certificates",
   ],
 };
 export const certification = {
   steps: [
     "Complete guided lessons",
-    "Build practical projects",
+    "Meet the required practical outcomes",
     "Test your understanding",
     "Earn your certificate",
   ],
