@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Bot, BrainCircuit, Lightbulb, CheckCircle2, RotateCcw } from "lucide-react";
+import { Bot, BrainCircuit, Lightbulb, CheckCircle2 } from "lucide-react";
 import { catalogue } from "@/data/catalogue";
 import { homeSection } from "./sectionStyles";
 import { StreetLight } from "./challenges/StreetLight";
@@ -9,7 +9,6 @@ import type { Activity, Attempt, Props } from "./challenges/Activity";
 import { storageKey, restore } from "@/lib/streetLight";
 import { legacySolved, validLabels, validProgram } from "@/lib/challenges";
 import { measure } from "@/lib/measure";
-import { Button } from "@/components/ui/Button";
 
 const registry: Activity[] = [
   {
@@ -18,10 +17,8 @@ const registry: Activity[] = [
     shortTitle: "Smart Street Light",
     category: "Electronics",
     icon: Lightbulb,
-    title: "Can You Make the Street Light Turn On?",
-    instructions:
-      "This automatic street light turns on when daylight drops below 40%. Move the daylight slider and see if you can make the lamp light up.",
-    objective: "Connect a sensor input to a lamp output.",
+    title: "How does a street light sense darkness?",
+    instructions: "Move the daylight slider below 40% to switch on the lamp.",
     outcomes: ["Light sensors", "Input and output", "Automation", "Conditional logic"],
     component: StreetLight,
     relatedCourseIds: ["course-arduino-ldr"],
@@ -36,10 +33,8 @@ const registry: Activity[] = [
     shortTitle: "Guide the Robot",
     category: "Coding & Robotics",
     icon: Bot,
-    title: "Can You Guide the Robot?",
-    instructions:
-      "Create a sequence of commands to help the robot reach its charging station without hitting an obstacle.",
-    objective: "Plan an algorithm, run it and debug the steps.",
+    title: "Program a route to the charger",
+    instructions: "Use moves and turns to reach the charger without hitting an obstacle.",
     outcomes: [
       "Algorithms",
       "Sequencing",
@@ -61,10 +56,8 @@ const registry: Activity[] = [
     shortTitle: "Train the AI",
     category: "Artificial Intelligence",
     icon: BrainCircuit,
-    title: "Can You Teach a Computer?",
-    instructions:
-      "Give the computer examples, train your model and test whether it can recognise something new.",
-    objective: "Compare predictions after changing the examples.",
+    title: "How does a model learn?",
+    instructions: "Label fruit, test a prediction, then change the examples and compare.",
     outcomes: [
       "Artificial intelligence",
       "Training data",
@@ -128,7 +121,6 @@ export function Challenge() {
   if (!item) return null;
   const Component = item.component;
   const attempt = state.attempts[version(item)] ?? {};
-  const complete = activities.every((a) => state.attempts[version(a)]?.done);
   function write(value: Progress) {
     set(value);
     try {
@@ -147,29 +139,36 @@ export function Challenge() {
     if (change.done && !attempt.done) measure("challenge_complete", item.id);
     write({ ...state, attempts: { ...state.attempts, [version(item)]: { ...attempt, ...change } } });
   }
-  function restart(all: boolean) {
-    measure("challenge_restart", all ? "all" : item.id);
+  function restart() {
+    measure("challenge_restart", item.id);
     const attempts = { ...state.attempts };
     delete attempts[version(item)];
-    write(all ? empty : { ...state, attempts });
+    write({ ...state, attempts });
     reset((v) => v + 1);
-    tabs.current?.querySelectorAll("button")[all ? 0 : index].focus();
+    tabs.current?.querySelectorAll("button")[index].focus();
   }
   const related = catalogue.find((c) => item.relatedCourseIds.includes(c.id));
   return (
-    <section id="challenge" className={homeSection.spacing + " bg-white"}>
+    <section
+      id="challenge"
+      aria-labelledby="activity-heading"
+      className="scroll-mt-20 bg-white py-8 md:py-10"
+    >
       <div className={homeSection.container}>
-        <p className={homeSection.eyebrow + " text-[#b84b0b]"}>Interactive STEM Challenges</p>
-        <h2 className={homeSection.heading + " mt-1 text-slate-900"}>Think you can solve this?</h2>
-        <p className={homeSection.intro}>
-          Explore different technologies through fun, interactive challenges. Experiment, solve problems and
-          discover how things work.
-        </p>
+        <header className="mx-auto max-w-3xl text-center">
+          <h2 id="activity-heading" className={homeSection.heading + " text-slate-900"}>
+            Experience STEM in Action
+          </h2>
+          <p className={homeSection.intro + " text-pretty text-slate-600"}>
+            Discover how STEM concepts come to life through interactive activities. Experiment, solve problems
+            and explore technology — right in your browser.
+          </p>
+        </header>
         <div
           ref={tabs}
           role="tablist"
           aria-label="STEM activities"
-          className="mt-6 grid gap-2 sm:grid-cols-3"
+          className="mx-auto mt-5 grid max-w-2xl scroll-mt-20 grid-cols-3 gap-1 rounded-xl bg-brand-primary-light p-1"
           onKeyDown={(e) => {
             const nav: Record<string, number> = {
               ArrowLeft: index - 1,
@@ -192,16 +191,14 @@ export function Challenge() {
               aria-controls="activity"
               tabIndex={index === i ? 0 : -1}
               onClick={() => choose(i)}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-left text-brand-primary hover:border-brand-green aria-selected:border-brand-primary aria-selected:bg-brand-primary aria-selected:text-white sm:p-4"
+              className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-xs font-semibold text-brand-primary hover:bg-white aria-selected:bg-brand-primary aria-selected:text-white sm:flex-row sm:gap-2 sm:text-sm"
             >
-              <Icon size={24} className="shrink-0" aria-hidden="true" />
-              <span className="flex flex-1 flex-wrap items-center justify-between gap-x-2 sm:block">
-                <strong className="block text-sm lg:text-base">{a.shortTitle}</strong>
-                <span className="text-xs">{a.category}</span>
-              </span>
-              {state.attempts[version(activities[i])]?.done && (
+              {state.attempts[version(activities[i])]?.done ? (
                 <CheckCircle2 size={18} role="img" aria-label="Completed" className="shrink-0" />
+              ) : (
+                <Icon size={18} className="shrink-0" aria-hidden="true" />
               )}
+              <span className="text-balance">{a.shortTitle}</span>
             </button>
           ))}
         </div>
@@ -210,14 +207,14 @@ export function Challenge() {
           role="tabpanel"
           aria-labelledby={item.id + "-tab"}
           tabIndex={0}
-          className="mt-4 grid items-center gap-6 rounded-2xl border border-brand-secondary bg-white p-4 shadow-sm sm:p-7 lg:grid-cols-2 lg:gap-10"
+          className="mx-auto mt-3 grid max-w-5xl grid-cols-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-5 md:grid-cols-2 md:gap-6 lg:gap-8"
         >
           <Component
             key={item.id + epoch}
             item={item}
             attempt={attempt}
             save={save}
-            retry={() => restart(false)}
+            retry={restart}
             next={() => {
               choose(index + 1);
               tabs.current?.scrollIntoView({ block: "nearest" });
@@ -225,39 +222,6 @@ export function Challenge() {
             related={related && `/courses/${related.slug}`}
           />
         </div>
-        <div className="flex items-center justify-between gap-2 pt-2 text-sm text-brand-primary">
-          <span role="status">
-            {activities.filter((a) => state.attempts[version(a)]?.done).length} of {activities.length}{" "}
-            complete
-          </span>
-          <button onClick={() => restart(true)} className="flex min-h-11 items-center gap-2 font-semibold">
-            <RotateCcw size={16} />
-            Restart all
-          </button>
-        </div>
-        {complete && (
-          <div className="mt-3 rounded-xl bg-brand-primary-light p-5 text-brand-primary">
-            <h3 className="text-xl font-bold" role="status">
-              Three challenges. Three technologies. One curious mind.
-            </h3>
-            <p className="my-3">
-              You’ve explored electronics, coding and artificial intelligence. Discover what you can build
-              next.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-              <Button href="/courses">Explore Courses</Button>
-              <button onClick={() => restart(true)}>Try Again</button>
-              <button
-                onClick={() => {
-                  choose(0);
-                  tabs.current?.scrollIntoView();
-                }}
-              >
-                Revisit Challenges
-              </button>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

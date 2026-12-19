@@ -35,8 +35,8 @@ export default function HomePage() {
       <HeroSection />
       <LearningRoadmap />
       <FeaturedCourses />
-      <Challenge />
       <CourseKitExplainer />
+      <Challenge />
       <ParentOutcomes />
       <Certification />
       <FinalCtaSection />

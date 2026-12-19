@@ -24,13 +24,13 @@ with sync_playwright() as p:
         def action(name):
             challenge.get_by_role("button",name=name,exact=True).click()
         challenge.locator("input").press("Home")
-        action("Next Activity")
+        action("Try another activity")
         for command,n in [("Move Forward",2),("Turn Left",1),("Move Forward",4),("Turn Right",1),("Move Forward",2)]:
             challenge.locator("select").select_option(str(n))
             action(command)
         action("Run")
         challenge.get_by_text("Mission accomplished!",exact=False).wait_for()
-        action("Next Activity")
+        action("Try another activity")
         for i,label in [(1,"Apple"),(3,"Banana"),(5,"Apple")]:
             challenge.locator(f'button[aria-label^="Example {i},"]').click()
             challenge.locator("button").filter(has_text=label+" (").click()
@@ -38,7 +38,10 @@ with sync_playwright() as p:
                 action("Train AI")
                 action("Test Model")
                 challenge.get_by_text("My prediction is "+("Banana" if i==3 else "Apple"),exact=False).wait_for()
-        challenge.get_by_text("Three challenges.",exact=False).wait_for()
+        assert challenge.locator('[role=tab] [aria-label=Completed]').count()==3
+        assert "Restart all" not in challenge.inner_text() and "of 3 complete" not in challenge.inner_text()
+        assert page.locator("#hardware-steps + #challenge + section #parent-outcomes-heading").count()==1
+        assert challenge.locator("h2").inner_text()=="Experience STEM in Action"
         page.locator("#hero").get_by_role("link",name="Explore Courses").click()
         page.wait_for_url("**/courses/**")
         page.get_by_role("button",name="Robotics",exact=True).click()
