@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-19 · HOME-LIGHT · Codex Cloud
+
+- Based ui/homepage-street-light on 6fbb0f5. Commit 8a14b9f presents only Smart Street Light, preserves the hidden activity code and progress, and removes the FAQ eyebrow.
+- Passed lint, TypeScript, 13 logic tests, the Pages export and Chromium checks at 320, 390, 768 and 1440 px. Verified slider persistence and preservation of existing Robot and AI records.
+- [PR #40](https://github.com/stemboticacontact/STEMBotica/pull/40) tracks deployment and the [public browser verification run](https://github.com/stemboticacontact/STEMBotica/actions/runs/50481010449).
+
 ## 2026-12-19 · HOME-ACTION · Codex Cloud
 
 - Based ui/stem-in-action on 0306543. Implementation 363ed0b places the demonstrations after Flexible Learning, updates the heading and introduction, reduces tab and panel spacing and removes collective completion and reset. Simulation engines and saved progress keys are unchanged.

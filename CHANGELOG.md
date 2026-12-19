@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-19
 
+- Featured the Smart Street Light on its own and simplified the FAQ heading.
+
 - Experience STEM in Action now follows the virtual and physical learning overview. Choose any activity from the compact tabs and retry it without affecting the others.
 
 - Try a light sensor, program a robot and train a simple fruit classifier in any order. Return in the same browser to continue.
