@@ -40,11 +40,6 @@ export interface CourseItem {
   teachingLanguage: string;
   /** PLACEHOLDER DATA: Replace with verified pricing */
   priceCourseOnly: number;
-  /** Null when course is software-only (no physical hardware kit) */
-  priceCoursePlusKit: number | null;
-  hasKit: boolean;
-  kitName?: string;
-  kitContents?: string[];
   /** PLACEHOLDER DATA: Sample rating for UI preview */
   ratingPlaceholder: number;
   /** PLACEHOLDER DATA: Sample review count for UI preview */
@@ -75,24 +70,13 @@ export const coursesData: CourseItem[] = [
     shortDescription:
       "Start electronics and C++ coding from zero by building an automatic day/night street light using an Arduino Uno and LDR sensor.",
     fullSummary:
-      "Designed for first-time builders, this guided project course takes students from understanding breadboards and LEDs to programming an Arduino Uno with Light Dependent Resistors (LDR). Students can practice every circuit in Tinkercad before their physical kit arrives at home.",
+      "Designed for first-time builders, this guided project course takes students from understanding breadboards and LEDs to programming an Arduino Uno with Light Dependent Resistors (LDR). Students can test the introductory sensor rule in the built-in simulation and use compatible parts for hardware exercises.",
     category: "Arduino",
     level: "Beginner",
     duration: "4 Weeks (12 Lessons)",
     projectCount: 4,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 999,
-    priceCoursePlusKit: 2499,
-    hasKit: true,
-    kitName: "STEMBotica Arduino Starter Kit",
-    kitContents: [
-      "Arduino Uno Compatible Board + USB Cable",
-      "400-Point Solderless Breadboard",
-      "LDR (Light Dependent Resistor) Sensors x2",
-      "Assorted LEDs (Red, Yellow, Green, White) & Resistors",
-      "Male-to-Male & Male-to-Female Jumper Wires",
-      "9V Battery Snap & Safety Guide Booklet",
-    ],
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 42,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
@@ -108,13 +92,13 @@ export const coursesData: CourseItem[] = [
     learningOutcomes: [
       "Read basic circuit diagrams and build safely on a solderless breadboard",
       "Write clean Arduino C++ sketches using digitalWrite, analogRead, and if/else logic",
-      "Simulate circuits virtually in Tinkercad before wiring physical hardware",
+      "Test the light-control rule virtually before wiring hardware",
       "Debug loose connections, polarity, and resistor values independently",
     ],
     requirements: [
       "A laptop or desktop computer with USB port (Windows, Mac, or Chromebook)",
       "Basic comfort typing on a keyboard; no prior coding or electronics required",
-      "Optional physical kit (students can start immediately on Tinkercad)",
+      "Compatible hardware for physical exercises or the built-in simulator for the initial light-control rule",
     ],
     whoIsThisFor: [
       "Learners curious about how automatic lights and gadgets work",
@@ -166,8 +150,8 @@ export const coursesData: CourseItem[] = [
         answer: "No. Every circuit uses a 5V USB-powered breadboard and jumper wires, making it safe for home use.",
       },
       {
-        question: "Can my child start before the kit arrives?",
-        answer: "Yes! Module 1 and all circuit prototypes work inside free browser-based Tinkercad simulations from day one.",
+        question: "Can my child start without a kit?",
+        answer: "Yes. Try the light-control simulation in your browser, then use compatible components for physical projects.",
       },
     ],
   },
@@ -185,16 +169,6 @@ export const coursesData: CourseItem[] = [
     projectCount: 3,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 799,
-    priceCoursePlusKit: 1999,
-    hasKit: true,
-    kitName: "STEMBotica Creative Light Kit",
-    kitContents: [
-      "Microcontroller Board + USB Cable",
-      "Common-Cathode RGB LEDs x3 + Frosted Diffuser Dome",
-      "Rotary Potentiometer Knobs x2",
-      "Mini Breadboard, Resistors & Jumper Wires",
-      "Printed Colour Mixing Reference Card",
-    ],
     ratingPlaceholder: 4.7,
     reviewCountPlaceholder: 29,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
@@ -267,15 +241,6 @@ export const coursesData: CourseItem[] = [
     projectCount: 4,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 1499,
-    priceCoursePlusKit: 3299,
-    hasKit: true,
-    kitName: "STEMBotica Wi-Fi IoT Builder Kit",
-    kitContents: [
-      "ESP8266 NodeMCU / ESP32 Wi-Fi Board + Micro-USB Cable",
-      "DHT11 Temperature & Humidity Sensor",
-      "Soil Moisture Sensor + Relay Module (5V Demo)",
-      "Breadboard, LEDs, Buzzer & Jumper Wire Set",
-    ],
     ratingPlaceholder: 4.9,
     reviewCountPlaceholder: 36,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
@@ -349,16 +314,6 @@ export const coursesData: CourseItem[] = [
     projectCount: 3,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 1499,
-    priceCoursePlusKit: 3799,
-    hasKit: true,
-    kitName: "STEMBotica 2WD Rover Kit",
-    kitContents: [
-      "2WD Acrylic Robot Chassis + Caster Wheel",
-      "BO Gear Motors x2 + Rubber Wheels x2",
-      "Arduino Uno Compatible Board + L298N Motor Driver",
-      "HC-SR04 Ultrasonic Distance Sensor + Servo Bracket",
-      "AA Battery Holder & Jumper Cables (Batteries not shipped due to courier norms)",
-    ],
     ratingPlaceholder: 4.9,
     reviewCountPlaceholder: 54,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
@@ -376,7 +331,7 @@ export const coursesData: CourseItem[] = [
       "Measure distance using ultrasonic sound waves and code turn decisions",
     ],
     requirements: [
-      "Laptop/PC with USB port + screwdriver (included in kit)",
+      "Laptop/PC with USB port and screwdriver",
       "4x AA alkaline or rechargeable batteries (sourced locally)",
     ],
     whoIsThisFor: [
@@ -431,8 +386,6 @@ export const coursesData: CourseItem[] = [
     projectCount: 5,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 999,
-    priceCoursePlusKit: null,
-    hasKit: false,
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 38,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
@@ -507,8 +460,6 @@ export const coursesData: CourseItem[] = [
     projectCount: 3,
     teachingLanguage: "Hinglish",
     priceCourseOnly: 1299,
-    priceCoursePlusKit: null,
-    hasKit: false,
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 24,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",

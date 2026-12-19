@@ -2,26 +2,26 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Modal } from "@/components/ui/Modal";
-import { catalogue, guides, kitCategories, relevance } from "@/data/catalogue";
+import { catalogue, guides, matchingCourses, relevance } from "@/data/catalogue";
 
 function results(query: string) {
   const q = query.trim().toLowerCase();
   const courses = catalogue.map((c) => ({
     label: c.title,
-    type: "Course · Free lesson",
+    type: "Free lesson · "+c.hardwareRequirement,
     href: `/courses/${c.slug}/${q.includes("free") ? "#free-lesson" : ""}`,
     score: relevance(c, q),
   }));
   const kits = guides.map((k) => {
-    const related = catalogue.find((c) => c.compatibleKitIds.includes(k.id));
-    const matches = [k.name, ...k.contents, "hardware kit", kitCategories[k.id] + " kit"].some((s) =>
+    const related = matchingCourses(k.id);
+    const matches = [k.name, ...k.contents, "hardware kit", k.category+" kit", k.description,k.project,k.productType,k.outcome].some((s) =>
       s.toLowerCase().includes(q),
     );
     return {
       label: k.name,
       type: "Kit · Component guide",
-      href: `/kits/#${k.id}`,
-      score: matches ? 102 : related && !q.includes("free") ? relevance(related, q) / 2 : 0,
+      href: `/kits/${k.slug}`,
+      score: matches ? 102 : !q.includes("free") ? Math.max(0,...related.map(c=>relevance(c,q)))/2 : 0,
     };
   });
   return [...courses, ...kits].filter((r) => r.score).sort((a, b) => b.score - a.score);

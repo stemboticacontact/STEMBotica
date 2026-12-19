@@ -45,7 +45,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/kits" className="hover:text-[#A8C6B0] transition-colors">
-                  Hardware Kits & Bundles
+                  Hardware Kits &amp; Guides
                 </Link>
               </li>
               <li>

@@ -1,3 +1,4 @@
+import { hardwareLabels, validateCatalogue, type Hardware } from "@/lib/products";
 import { coursesData, type CourseItem } from "./courses";
 import { kitsData } from "./kits";
 import { release, type Publication } from "./release";
@@ -8,10 +9,12 @@ interface Lesson {
   featured: boolean;
   freeLessonAvailable: boolean;
   certificateEligible: boolean;
-  hardwareRequirement:
-    | "No Hardware Kit Required"
-    | "Hardware Kit Optional"
-    | "Hardware Required for Physical Build";
+  hardware: Hardware;
+  hardwareExplanation: string;
+  recommendedKitIds: string[];
+  expansionKitIds: string[];
+  requiredComponents: string[];
+  academicReview?: boolean;
   compatibleKitIds: string[];
   learningStages: string[];
   projectKeywords: string[];
@@ -19,7 +22,7 @@ interface Lesson {
   prerequisites: string;
   deviceRequirements: string;
   publishedPrice?: number;
-  publishedBundlePrice?: number;
+
   shortDescription: string;
   question: string;
   choices: [string, string];
@@ -35,7 +38,11 @@ const intro = {
   certificateEligible: false,
   prerequisites: "No previous experience needed",
   deviceRequirements: "Phone, tablet or computer with internet access",
-  hardwareRequirement: "No Hardware Kit Required",
+  hardware: "none",
+  hardwareExplanation: "All activities in this introduction are digital.",
+  recommendedKitIds: [] as string[],
+  expansionKitIds: [] as string[],
+  requiredComponents: [] as string[],
 } as const;
 const lessons: Record<string, Lesson> = {
   "course-arduino-ldr": {
@@ -44,7 +51,16 @@ const lessons: Record<string, Lesson> = {
     featuredOrder: 1,
     learningStages: ["Foundation", "Creator"],
     compatibleKitIds: ["kit-arduino-starter"],
-    hardwareRequirement: "Hardware Required for Physical Build",
+    recommendedKitIds: ["kit-arduino-starter"],
+    hardware: "optional",
+    academicReview: true,
+    hardwareExplanation:
+      "The introductory light-control exercise works in a simulation. Use compatible parts to test the circuit physically.",
+    requiredComponents: [
+      "Arduino Uno compatible board and USB cable",
+      "LDR, 10 kΩ resistor and breadboard",
+      "One LED, 220 Ω resistor and jumper wires",
+    ],
     projectKeywords: ["electronics", "light sensor", "LDR", "breadboard", "LED", "Arduino Uno"],
     searchAliases: ["automatic light", "night lamp", "streetlight"],
     shortDescription: "Plan a street light that switches itself on at dusk using a light sensor.",
@@ -60,7 +76,16 @@ const lessons: Record<string, Lesson> = {
     featuredOrder: 2,
     learningStages: ["Explorer", "Creator"],
     compatibleKitIds: ["kit-2wd-rover"],
-    hardwareRequirement: "Hardware Required for Physical Build",
+    recommendedKitIds: ["kit-2wd-rover"],
+    hardware: "optional",
+    academicReview: true,
+    hardwareExplanation:
+      "Test the obstacle rule virtually. Assembling a real rover requires a chassis, motors and sensor.",
+    requiredComponents: [
+      "Two-wheel chassis, two motors and wheels",
+      "Arduino Uno compatible board, L298N driver and HC-SR04 sensor",
+      "Compatible motor supply, holder and jumper wires",
+    ],
     projectKeywords: ["obstacle-avoiding rover", "ultrasonic sensor", "motor", "wheels"],
     searchAliases: ["robot car", "robotics kit", "robot buggy", "introduction to robotics"],
     shortDescription: "Test a rover’s distance sensor and make the motors stop before a collision.",
@@ -90,7 +115,16 @@ const lessons: Record<string, Lesson> = {
     featuredOrder: 4,
     learningStages: ["Explorer"],
     compatibleKitIds: ["kit-rgb-mood-lamp"],
-    hardwareRequirement: "Hardware Kit Optional",
+    recommendedKitIds: ["kit-rgb-mood-lamp"],
+    hardware: "required",
+    academicReview: true,
+    hardwareExplanation:
+      "Physical lamp assembly requires real components. The free colour exercise is digital.",
+    requiredComponents: [
+      "Microcontroller and USB cable",
+      "Common-cathode RGB LED, current-limiting resistors and breadboard",
+      "Potentiometer and connecting wires",
+    ],
     projectKeywords: ["electronics", "RGB LED", "colour mixer", "PWM"],
     searchAliases: ["color", "mood light"],
     shortDescription: "Mix red, green and blue light to choose a colour for a mood lamp.",
@@ -106,7 +140,16 @@ const lessons: Record<string, Lesson> = {
     featuredOrder: 5,
     learningStages: ["Creator"],
     compatibleKitIds: ["kit-iot-builder"],
-    hardwareRequirement: "Hardware Required for Physical Build",
+    recommendedKitIds: ["kit-iot-builder"],
+    hardware: "required",
+    academicReview: true,
+    hardwareExplanation:
+      "Measuring real room conditions and transmitting readings requires a physical sensor and Wi-Fi board. The introduction is digital.",
+    requiredComponents: [
+      "ESP8266 or ESP32 board and USB cable",
+      "Compatible DHT11 sensor, breadboard and jumper wires",
+      "Wi-Fi connection",
+    ],
     projectKeywords: ["Wi-Fi", "sensor", "internet of things"],
     searchAliases: ["smart home", "wifi"],
     shortDescription: "Follow a sensor reading from a connected device to an online dashboard.",
@@ -137,6 +180,7 @@ export type PublicCourse = Lesson &
     duration: string;
     projectCount: number;
     hasKit: boolean;
+    hardwareRequirement: string;
   };
 export const catalogue: PublicCourse[] = coursesData
   .flatMap(({ id, slug, title, category, level, thumbnailLabel }) => {
@@ -152,6 +196,7 @@ export const catalogue: PublicCourse[] = coursesData
         level,
         thumbnailLabel,
         ...item,
+        hardwareRequirement: hardwareLabels[item.hardware],
         hasKit: item.compatibleKitIds.length > 0,
         duration: "About 5 min",
         projectCount: 1,
@@ -160,13 +205,21 @@ export const catalogue: PublicCourse[] = coursesData
   })
   .sort((a, b) => a.featuredOrder - b.featuredOrder);
 export const freeLesson = catalogue.find((c) => c.slug === "intro-to-robotics") ?? catalogue[0];
-export const guides = kitsData.filter((kit) => catalogue.some((c) => c.compatibleKitIds.includes(kit.id)));
-export const kitCategories: Record<string, string> = {
-  "kit-2wd-rover": "Robotics",
-  "kit-arduino-starter": "Electronics",
-  "kit-rgb-mood-lamp": "Electronics",
-  "kit-iot-builder": "IoT",
-};
+for (const id of Object.keys(lessons)) {
+  if (!coursesData.some((c) => c.id === id)) throw Error("Unknown course: " + id);
+}
+validateCatalogue(
+  Object.entries(lessons).map(([id, c]) => ({ id, ...c })),
+  kitsData,
+);
+export const guides = kitsData
+  .filter((k) => k.publicationStatus === "published")
+  .sort((a, b) => a.displayOrder - b.displayOrder);
+export const kitFilters = Array.from(new Set(guides.flatMap((k) => [k.category, k.productType])));
+export const matchingCourses = (kitId: string) =>
+  catalogue.filter((c) => [...c.compatibleKitIds, ...c.expansionKitIds].includes(kitId));
+export const recommended = (course: PublicCourse) =>
+  guides.filter((k) => course.recommendedKitIds.includes(k.id));
 export function relevance(c: PublicCourse, query: string) {
   const fields = [
     c.title,

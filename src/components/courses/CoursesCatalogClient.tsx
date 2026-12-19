@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import type { CourseCategory, CourseLevel } from "@/data/courses";
 import { useSearchParams } from "next/navigation";
-import { relevance, type PublicCourse } from "@/data/catalogue";
+import { recommended,relevance, type PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { CourseCard } from "./CourseCard";
 
@@ -22,7 +22,7 @@ const CATEGORIES: ("All" | CourseCategory)[] = [
 const LEVELS: ("All" | CourseLevel)[] = ["All", "Beginner", "Intermediate", "Advanced"];
 
 
-type KitFilter = "all" | "with-kit" | "without-kit";
+type KitFilter = "all" | "none" | "optional" | "required";
 type PriceFilter = "all" | "under-1000" | "1000-1500" | "kit-under-3000";
 type SortOption = "featured" | "price-asc" | "price-desc" | "projects-desc";
 
@@ -69,8 +69,7 @@ export function CoursesCatalogClient({
       if (category !== "All" && c.category !== category) return false;
       if (level !== "All" && c.level !== level) return false;
 
-      if (kitFilter === "with-kit" && !c.hasKit) return false;
-      if (kitFilter === "without-kit" && c.hasKit) return false;
+      if (kitFilter !== "all" && kitFilter !== c.hardware) return false;
 
       if (priceFilter === "under-1000" && (c.publishedPrice ?? Infinity) >= 1000) return false;
       if (
@@ -81,7 +80,7 @@ export function CoursesCatalogClient({
       }
       if (
         priceFilter === "kit-under-3000" &&
-        (c.publishedBundlePrice == null || c.publishedBundlePrice >= 3000)
+        !recommended(c).some(k=>k.publishedPrice!=null && c.publishedPrice!=null && k.publishedPrice+c.publishedPrice<3000)
       ) {
         return false;
       }
@@ -209,7 +208,7 @@ export function CoursesCatalogClient({
 
           <div>
             <label htmlFor="filter-kit" className="block text-xs font-semibold text-slate-600">
-              Kit Format
+              Project hardware
             </label>
             <select
               id="filter-kit"
@@ -217,9 +216,10 @@ export function CoursesCatalogClient({
               onChange={(e) => setKitFilter(e.target.value as KitFilter)}
               className="mt-1 min-h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800"
             >
-              <option value="all">With or Without Kit</option>
-              <option value="with-kit">Physical build guide</option>
-              <option value="without-kit">Without Kit (Software / Sim)</option>
+              <option value="all">All requirements</option>
+              <option value="optional">Kit Optional</option>
+              <option value="required">Hardware Required</option>
+              <option value="none">No Kit Required</option>
             </select>
           </div>
 

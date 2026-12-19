@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { en } from "@/data/locales/en";
 import { activeNow, announcements } from "@/data/release";
-import { catalogue, guides, kitCategories } from "@/data/catalogue";
+import { catalogue, kitFilters } from "@/data/catalogue";
 import { workspaceHref, type WorkspaceId } from "@/data/workspaces";
 import { useSandbox } from "@/lib/useSandbox";
 
@@ -38,12 +38,12 @@ const groups: Record<string, Record<string, string[][]>> = {
     ],
   },
   kits: {
-    "Component guides": unique(guides.map((k) => kitCategories[k.id]))
+    "Component guides": kitFilters
       .filter(Boolean)
-      .map((category) => [category, `/kits/?category=${category}`]),
+      .map((category) => [category, `/kits/?category=${encodeURIComponent(category)}`]),
     Explore: [
       ["All Kits", "/kits"],
-      ["How Course + Kit Works", "/#hardware-steps"],
+      ["Flexible Learning", "/#hardware-steps"],
     ],
   },
 };

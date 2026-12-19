@@ -2,6 +2,13 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-19
+
+- Try a light sensor, program a robot and train a simple fruit classifier in any order. Return in the same browser to continue.
+- Compare project hardware needs, try introductory light and rover simulations, and open the matching physical instructions without ordering a kit.
+- Browse four kit guides with component lists, equipment requirements and compatible courses. Request availability separately.
+- Updated the roadmap examples, learning illustrations, teaching principles, certificate explanation and FAQs. Preview accounts can explore separate course and kit orders and practical progress.
+
 ## 2026-12-18
 
 - Explore four learning stages, find a project by topic or component, and try a free lesson without signing in. The course directory now distinguishes introductory activities from hardware requirements.

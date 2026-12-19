@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { catalogue } from "@/data/catalogue";
+import { catalogue,guides } from "@/data/catalogue";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import { siteConfig } from "@/data/site";
@@ -10,10 +10,11 @@ export function WhatsAppButton() {
   const { t } = useApp();
   const detail = pathname.startsWith("/courses/") && pathname !== "/courses/";
 
+  const kit=guides.find(k=>pathname.split("/").includes(k.slug));
   const course = catalogue.find((c) => pathname.split("/").includes(c.slug));
   const message = pathname.startsWith("/for-schools")
     ? "Hello STEMBotica, I would like to discuss learning programmes for our school."
-    : `Hello STEMBotica, I would like to know more about ${course?.title ?? "your online courses"}.`;
+    : `Hello STEMBotica, I would like to know more about ${kit?.name ?? course?.title ?? "your online courses"}.`;
   const ref = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const button = ref.current!;

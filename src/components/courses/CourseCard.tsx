@@ -4,7 +4,7 @@ import { siteStyles } from "@/lib/siteStyles";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, FolderKanban, PackageCheck } from "lucide-react";
-import type { PublicCourse } from "@/data/catalogue";
+import { recommended, type PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { formatINR } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
@@ -66,7 +66,10 @@ export function CourseCard({ course, spotlight = false }: { course: PublicCourse
           </span>
         </div>
 
-        <p className="mt-2 text-xs text-slate-600">{course.hardwareRequirement}</p>
+        <p className="mt-2 text-xs text-slate-600">
+          {course.hardwareRequirement}
+          {course.hardware === "required" ? " for physical project" : ""}
+        </p>
         {spotlight && (
           <p className="mt-2 text-sm">
             {course.deviceRequirements}. {course.prerequisites}.
@@ -76,7 +79,14 @@ export function CourseCard({ course, spotlight = false }: { course: PublicCourse
         {release.pricing && course.publishedPrice != null && (
           <p>
             {formatINR(course.publishedPrice)}
-            {course.publishedBundlePrice != null && ` · With kit ${formatINR(course.publishedBundlePrice)}`}
+            {recommended(course).map(
+              (k) =>
+                k.publishedPrice != null && (
+                  <small className="block" key={k.id}>
+                    Optional kit · {formatINR(k.publishedPrice)}
+                  </small>
+                ),
+            )}
           </p>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">

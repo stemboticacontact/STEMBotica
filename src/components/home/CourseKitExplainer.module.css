@@ -16,10 +16,6 @@
   clip-path: polygon(0 0, 94% 0, 94% 69%, 100% 76%, 100% 100%, 0 100%);
 }
 
-.step:nth-child(2) .artwork {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 70%, 0 48%);
-}
-
 .arrow {
   display: none;
 }

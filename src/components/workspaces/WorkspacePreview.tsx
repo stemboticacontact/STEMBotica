@@ -38,7 +38,7 @@ export function WorkspacePreview({ role }: { role: WorkspaceId }) {
         <h1 className={`${siteStyles.pageTitle} mt-2`}>{workspace.title}</h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#eaf0e9] sm:text-base">{workspace.description}</p>
       </header>
-      {(role === "school-admin" || role === "student") && <PurchasedAccess school={role === "school-admin"}/>}
+      {(role === "school-admin" || role === "student" || role === "parent") && <PurchasedAccess school={role === "school-admin"}/>}
       <div className="mt-6 grid items-start gap-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label={`${workspace.title} sections`} className={`${siteStyles.card} flex flex-wrap gap-2 p-3 lg:flex-col`}>
           {[{ title: "Overview" }, ...workspace.sections].map(({ title }, position) => {

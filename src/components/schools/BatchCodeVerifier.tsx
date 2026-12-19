@@ -1,5 +1,6 @@
 "use client";
 
+import { useSandbox } from "@/lib/useSandbox";
 import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import Link from "next/link";
@@ -8,6 +9,10 @@ import { useApp } from "@/context/AppContext";
 import { sampleBatchCodes } from "@/data/schools";
 
 export function BatchCodeVerifier() {
+  const {testing}=useSandbox();
+  return testing ? <Preview/> : null;
+}
+function Preview(){
   const { applyCouponCode } = useApp();
   const [code, setCode] = useState("");
   const [result, setResult] = useState<{

@@ -1,12 +1,19 @@
 "use client";
+import { useSandbox } from "@/lib/useSandbox";
 import { siteStyles } from "@/lib/siteStyles";
 import Link from "next/link";
 import { useState } from "react";
-import { coursesData } from "@/data/courses";
+import { catalogue } from "@/data/catalogue";
+import { coursesData as allCourses } from "@/data/courses";
 import { useApp } from "@/context/AppContext";
 import { formatINR } from "@/lib/format";
 
 export function SchoolPackage() {
+  const {testing}=useSandbox();
+  return testing && catalogue.length ? <Preview/> : null;
+}
+function Preview(){
+  const coursesData=allCourses.filter(course=>catalogue.some(c=>c.id===course.id));
   const { addToCart } = useApp();
   const [slug,setSlug] = useState(coursesData[0].slug);
   const [seats,setSeats] = useState(25);

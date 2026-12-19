@@ -7,7 +7,8 @@ base = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8765/STEMBotica/"
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"), args=["--no-sandbox"])
     for width in (1440, 390, 320):
-        page = browser.new_page(viewport={"width":width,"height":900})
+        page = browser.new_page(reduced_motion="reduce",viewport={"width":width,"height":900})
+        page.set_default_timeout(6000)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base, wait_until="networkidle")
@@ -19,31 +20,45 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Homepage overflow {width}"
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=f"/tmp/stembotica-home-{width}.png")
-        page.get_by_role("link",name="Explore coding courses",exact=False).click()
+        challenge=page.locator("#challenge")
+        def action(name):
+            challenge.get_by_role("button",name=name,exact=True).click()
+        challenge.locator("input").press("Home")
+        action("Next Activity")
+        for command,n in [("Move Forward",2),("Turn Left",1),("Move Forward",4),("Turn Right",1),("Move Forward",2)]:
+            challenge.locator("select").select_option(str(n))
+            action(command)
+        action("Run")
+        challenge.get_by_text("Mission accomplished!",exact=False).wait_for()
+        action("Next Activity")
+        for i,label in [(1,"Apple"),(3,"Banana"),(5,"Apple")]:
+            challenge.locator(f'button[aria-label^="Example {i},"]').click()
+            challenge.locator("button").filter(has_text=label+" (").click()
+            if i>1:
+                action("Train AI")
+                action("Test Model")
+                challenge.get_by_text("My prediction is "+("Banana" if i==3 else "Apple"),exact=False).wait_for()
+        challenge.get_by_text("Three challenges.",exact=False).wait_for()
+        page.locator("#hero").get_by_role("link",name="Explore Courses").click()
         page.wait_for_url("**/courses/**")
-        page.wait_for_timeout(300)
-        assert page.get_by_text("Showing 1 of 6 courses").count()==1, page.locator("main").inner_text()[:1000]
-        page.get_by_role("button",name="Clear all filters").click()
         page.get_by_role("button",name="Robotics",exact=True).click()
         assert page.get_by_role("heading",name="Intro to Robotics").count()==1
-        page.get_by_role("link",name="View Course",exact=True).click()
+        page.locator("article h3 a").click()
         page.wait_for_url("**/intro-to-robotics/**")
-        assert page.get_by_role("heading",name="Intro to Robotics",exact=True).count()==1
-        page.get_by_role("button",name="Course Only",exact=False).click()
-        page.get_by_role("button",name="Add to Cart",exact=True).first.click()
-        page.get_by_role("link",name="Cart (1 items)").click()
-        page.wait_for_url("**/cart/**")
-        assert page.get_by_text("Intro to Robotics",exact=False).count()>0
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Cart overflow {width}"
+        page.get_by_role("button",name="Hardware Practical",exact=True).click()
+        page.get_by_role("link",name="Explore Compatible Kit").click()
+        page.wait_for_url("**/kits/2wd-obstacle-rover-kit/**")
+        assert not page.get_by_role("button",name="Add kit only").count()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Kit overflow {width}"
         page.goto(base+"courses/intro-to-robotics/",wait_until="networkidle")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Detail overflow {width}"
         page.screenshot(path=f"/tmp/stembotica-detail-{width}.png")
         page.locator("footer").scroll_into_view_if_needed()
-        page.wait_for_timeout(300)
+        page.evaluate("Promise.all(Array.from(document.images, i=>{i.loading='eager';return i.decode()}))")
         broken = page.evaluate("Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
         assert not broken, broken
         assert not errors, errors
-        print(f"PASS {width}px: homepage, pathways, filters, course, format selection, cart, images, no JS errors")
+        print(f"PASS {width}px: homepage, three challenges, filters, course, practicals, kit, images, no JS errors")
         page.close()
     page=browser.new_page()
     routes=["","courses/","kits/","about/","for-schools/","contact/","login/","cart/","checkout/","dashboard/","legal/privacy/","legal/terms/","legal/refund/"]

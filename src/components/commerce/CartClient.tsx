@@ -1,15 +1,25 @@
 "use client";
 
+import { PreviewAccess } from "./PreviewAccess";
 import { siteStyles } from "@/lib/siteStyles";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { formatINR } from "@/lib/format";
-import { coursesData } from "@/data/courses";
+import { catalogue, matchingCourses, recommended } from "@/data/catalogue";
+import { courseLine, kitLine, offers } from "@/lib/preview-cart";
+import { totals } from "@/lib/products";
 import { Button } from "@/components/ui/Button";
 
 export function CartClient() {
+  return (
+    <PreviewAccess>
+      <Preview />
+    </PreviewAccess>
+  );
+}
+function Preview() {
   const {
     cart,
     cartSubtotal,
@@ -35,17 +45,11 @@ export function CartClient() {
   };
 
   const handleLoadSample = () => {
-    const sample = coursesData[0];
-    if (!sample || sample.priceCoursePlusKit === null) return;
-    addToCart({
-      id: sample.id,
-      itemType: "course",
-      slug: sample.slug,
-      title: sample.title,
-      purchaseMode: "course-kit",
-      unitPrice: sample.priceCoursePlusKit,
-      kitName: sample.kitName,
-    });
+    const sample = catalogue.find((c) => recommended(c).length);
+    if (!sample) return;
+    const kit = kitLine(recommended(sample)[0], true);
+    addToCart(courseLine(sample.slug)!);
+    if (kit) addToCart(kit);
   };
 
   if (cart.length === 0) {
@@ -54,12 +58,10 @@ export function CartClient() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF0E9] text-[#183D35]">
           <ShoppingBag className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h2 className={`${siteStyles.cardHeading} mt-4 text-slate-900`}>
-          Your cart is empty
-        </h2>
+        <h2 className={`${siteStyles.cardHeading} mt-4 text-slate-900`}>Your cart is empty</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-          Browse our Robotics, Arduino, IoT, Python, and AI courses or load a sample Course + Kit
-          item to preview the checkout layout.
+          Browse our Robotics, Arduino, IoT, Python, and AI courses or load a sample Course + Kit item to
+          preview the checkout layout.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button href="/courses" variant="primary">
@@ -79,7 +81,12 @@ export function CartClient() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12">
-      {/* Cart Items */}
+      <p role="status" className="lg:col-span-12 text-sm">
+        {totals(cart, offers).shipping
+          ? "A physical kit requires shipping. No shipment is created in this preview."
+          : "Digital access only · No shipping needed."}{" "}
+        Course and kit prices are separate. Any offer applies only while both items remain in your cart.
+      </p>
       <div className="space-y-4 lg:col-span-8">
         {cart.map((item) => (
           <div
@@ -88,41 +95,55 @@ export function CartClient() {
           >
             <div className="min-w-0">
               <span className="inline-block rounded-full bg-[#EAF0E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#183D35]">
-                {({ "course-kit": "Course + Kit", "course-only": "Course only", "kit-only": "Hardware kit", "school-package": "School package" })[item.purchaseMode]}
+                {
+                  {
+                    "course-only": "Course only",
+                    "kit-only": "Hardware kit",
+                    "school-package": "School package",
+                  }[item.purchaseMode]
+                }
               </span>
               <h2 className={`${siteStyles.cardHeading} mt-2 text-slate-900`}>
-                <Link href={`/courses/${item.slug}`} className="hover:text-[#183D35]">
+                <Link
+                  href={`/${item.itemType === "kit" ? "kits" : "courses"}/${item.slug}`}
+                  className="hover:text-[#183D35]"
+                >
                   {item.title}
                 </Link>
               </h2>
-              {item.kitName && (
-                <p className="mt-0.5 text-xs text-[#246447]">Includes: {item.kitName}</p>
-              )}
-              <p className="mt-1 text-sm font-semibold text-slate-700">
-                {formatINR(item.unitPrice)} each
-              </p>
+              {item.itemType === "kit" &&
+                matchingCourses(item.id).filter((c) => cart.some((line) => line.id === c.id)).length > 1 && (
+                  <p>
+                    One kit supports multiple courses in your cart. Increase its quantity only if you need
+                    another.
+                  </p>
+                )}
+              {item.itemType === "kit" && <p className="text-xs">Physical product · No course included</p>}
+              <p className="mt-1 text-sm font-semibold text-slate-700">{formatINR(item.unitPrice)} each</p>
             </div>
 
             <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
-                <button
-                  type="button"
-                  aria-label={`Decrease quantity for ${item.title}`}
-                  onClick={() => updateQuantity(item.id, item.purchaseMode, item.quantity - 1)}
-                  className="inline-flex h-9 w-9 items-center justify-center text-slate-700 hover:bg-slate-200 rounded-l-xl cursor-pointer"
-                >
-                  <Minus className="h-4 w-4" />
-                </button>
-                <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
-                <button
-                  type="button"
-                  aria-label={`Increase quantity for ${item.title}`}
-                  onClick={() => updateQuantity(item.id, item.purchaseMode, item.quantity + 1)}
-                  className="inline-flex h-9 w-9 items-center justify-center text-slate-700 hover:bg-slate-200 rounded-r-xl cursor-pointer"
-                >
-                  <Plus className="h-4 w-4" />
-                </button>
-              </div>
+              {item.purchaseMode !== "course-only" && (
+                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
+                  <button
+                    type="button"
+                    aria-label={`Decrease quantity for ${item.title}`}
+                    onClick={() => updateQuantity(item.id, item.purchaseMode, item.quantity - 1)}
+                    className="inline-flex h-9 w-9 items-center justify-center text-slate-700 hover:bg-slate-200 rounded-l-xl cursor-pointer"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
+                  <button
+                    type="button"
+                    aria-label={`Increase quantity for ${item.title}`}
+                    onClick={() => updateQuantity(item.id, item.purchaseMode, item.quantity + 1)}
+                    className="inline-flex h-9 w-9 items-center justify-center text-slate-700 hover:bg-slate-200 rounded-r-xl cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
 
               <div className="text-right">
                 <p className="font-heading text-base font-bold text-[#183D35]">
@@ -149,7 +170,10 @@ export function CartClient() {
           <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Order Summary</h2>
 
           <form onSubmit={handleCoupon} className="mt-4">
-            <label htmlFor="cart-coupon" className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+            <label
+              htmlFor="cart-coupon"
+              className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"
+            >
               <Tag className="h-3.5 w-3.5 text-[#183D35]" aria-hidden="true" />
               Coupon / School Batch Code
             </label>

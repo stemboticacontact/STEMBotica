@@ -2,6 +2,14 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-19 · LEARN-KITS · Codex Cloud
+
+- Started `feat/challenges-and-kit-guides` from `e921535`. Implementation `e4e852a` adds a tabbed activity registry, local robot interpreter and nearest-neighbour simulation. Retained the original lamp rule and isolated the three activities from course scores.
+- Added four guide routes and reviewed six introductions. Use separate course and kit lines with an unchecked add-on. Compatible equipment is allowed. Both practical routes stay available without a kit order. Equivalent outcomes count once. Physical outcomes and final assessment thresholds remain mandatory.
+- Checked locked install, lint, TypeScript, 13 Node tests, static Pages build and 1,435 local references across 31 HTML documents. Ran Chromium at 13 widths from 320 to 1920 px, smoke and role regressions, filters, local orders, school seats, practical credit, keyboard/touch, legacy storage, disabled storage and screenshots. Axe flagged the existing orange wordmark on white. Kept brand artwork unchanged and improved breadcrumb contrast.
+- Direct public access from the cloud returned HTTP 403. The temporary [read-only verification job](https://github.com/stemboticacontact/STEMBotica/actions/runs/50455984718) runs Chrome on the public release. The release branch contains the job only in an intermediate commit. No production workflow changes. See [PR #38](https://github.com/stemboticacontact/STEMBotica/pull/38) for final build, merge, deployment and live status.
+- No production account, payment, delivery, verified assessment or certificate service was enabled. Full curricula, project equivalence, external simulations, product contents and commercial information still require review. See TASKS.md.
+
 ## 2026-12-18 · HOME-LEARN · Codex Cloud
 
 - Based `feat/homepage-learning-experience` on `a678e4f`. Implementation `19891a8` updates the Next.js routes and metadata, home and layout components, public lesson and kit views, demo-session links, release data, challenge logic and tests. Removed the language switch, Hindi UI dictionary and unused font dependency.

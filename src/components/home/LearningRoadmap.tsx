@@ -24,7 +24,7 @@ const stages = [
     name: "Explorer",
     skills: "Experimentation, prediction, pattern recognition and testing",
     start: "You can follow a simple sequence and describe what changed.",
-    example: "Change the light sensor threshold and predict when the lamp will turn on.",
+    example: "Vary daylight in the simulator and predict when the lamp will turn on.",
     icon: Search,
     focus: "Experiment & Explore",
     description: "Build on the basics by testing ideas and observing what changes.",
@@ -34,7 +34,7 @@ const stages = [
     name: "Creator",
     skills: "Project planning, combining concepts, programming and troubleshooting",
     start: "You can test one change at a time and explain the result.",
-    example: "Build an automatic street light by connecting a sensor, controller and lamp.",
+    example: "Test a light-control rule virtually, then try it with a sensor and LED if you have the parts.",
     icon: Cog,
     focus: "Design & Build",
     description: "Combine what you have learned to plan, build and improve a project.",
@@ -81,7 +81,7 @@ export function LearningRoadmap() {
             className="block font-medium text-brand-green underline"
             href={`/courses/${c.slug}`}
           >
-            {c.title}
+            {c.title} · {c.hardwareRequirement}
           </Link>
         ))}
         {courses.length > 0 && (

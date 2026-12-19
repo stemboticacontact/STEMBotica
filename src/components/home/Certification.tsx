@@ -79,8 +79,7 @@ export function Certification() {
           <p className="mb-5 text-sm text-slate-100">
             {!release.certificates &&
               "This sample is illustrative. Certificates aren’t issued for free introductions or challenges. "}
-            Eligible courses require all module checks and at least 70% on the final assessment. You can
-            retry.
+            Complete all required activities and module checks, then score at least 70% on the final assessment. You can retry. Equivalent virtual and physical practicals count equally. Buying a kit is never a condition.
           </p>
           <Button
             className="focus-visible:outline-white"

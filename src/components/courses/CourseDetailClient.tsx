@@ -2,18 +2,14 @@
 
 import { siteStyles } from "@/lib/siteStyles";
 import { Assessment } from "./Assessment";
-import { RoverDemo } from "./RoverDemo";
+import { PracticalLesson } from "./PracticalLesson";
 import React, { useState } from "react";
+import Link from "next/link";
+import { catalogue, guides } from "@/data/catalogue";
+import { courseLine, kitLine } from "@/lib/preview-cart";
+import { Recommendations } from "@/components/kits/KitBundleCard";
 import { useRouter } from "next/navigation";
-import {
-  Award,
-  CheckCircle2,
-  Clock,
-  FolderKanban,
-  PackageCheck,
-  ShoppingCart,
-  Tag,
-} from "lucide-react";
+import { Award, CheckCircle2, Clock, FolderKanban, PackageCheck, ShoppingCart, Tag } from "lucide-react";
 import { coursesData } from "@/data/courses";
 import type { PublicCourse } from "@/data/catalogue";
 import { formatINR } from "@/lib/format";
@@ -31,13 +27,16 @@ export function CourseDetailClient({
   slug: string;
   relatedCourses: PublicCourse[];
 }) {
-  const course = coursesData.find(c=>c.slug===slug)!;
+  const course = coursesData.find((c) => c.slug === slug)!;
   const router = useRouter();
   const { addToCart, applyCouponCode } = useApp();
 
-  const [purchaseMode, setPurchaseMode] = useState<"course-only" | "course-kit">(
-    course.hasKit && course.priceCoursePlusKit !== null ? "course-kit" : "course-only"
+  const info = catalogue.find((c) => c.slug === slug)!;
+  const [selected, select] = useState<string[]>([]);
+  const kits = guides.filter(
+    (k) => [...info.compatibleKitIds, ...info.expansionKitIds].includes(k.id) && kitLine(k, true),
   );
+  const chosen = kits.filter((k) => selected.includes(k.id));
   const [couponInput, setCouponInput] = useState("");
   const [couponFeedback, setCouponFeedback] = useState<{
     valid: boolean;
@@ -45,14 +44,9 @@ export function CourseDetailClient({
     percent: number;
   } | null>(null);
 
-  const basePrice =
-    purchaseMode === "course-kit" && course.priceCoursePlusKit !== null
-      ? course.priceCoursePlusKit
-      : course.priceCourseOnly;
+  const basePrice = course.priceCourseOnly + chosen.reduce((sum, k) => sum + kitLine(k, true)!.unitPrice, 0);
 
-  const discountAmount = couponFeedback?.valid
-    ? Math.round((basePrice * couponFeedback.percent) / 100)
-    : 0;
+  const discountAmount = couponFeedback?.valid ? Math.round((basePrice * couponFeedback.percent) / 100) : 0;
   const finalPrice = Math.max(0, basePrice - discountAmount);
 
   const handleApplyCoupon = (e: React.FormEvent) => {
@@ -62,21 +56,12 @@ export function CourseDetailClient({
   };
 
   const handleAddToCart = (goToCart: boolean) => {
-    addToCart({
-      id: course.id,
-      itemType: "course",
-      slug: course.slug,
-      title: course.title,
-      purchaseMode,
-      unitPrice: basePrice,
-      kitName: purchaseMode === "course-kit" ? course.kitName : undefined,
-    });
+    addToCart(courseLine(slug)!);
+    for (const kit of chosen) addToCart(kitLine(kit, true)!);
     if (goToCart) {
       router.push("/cart");
     }
   };
-
-
 
   return (
     <div className="pb-24 lg:pb-12">
@@ -87,21 +72,17 @@ export function CourseDetailClient({
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">{course.category}</Badge>
               <Badge variant="secondary">{course.level}</Badge>
-              {course.hasKit && (
+              {info.hasKit && (
                 <Badge variant="green">
                   <PackageCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Kit Available
+                  {info.hardwareRequirement}
                 </Badge>
               )}
             </div>
 
-            <h1 className={`${siteStyles.pageTitle} mt-4 text-slate-900`}>
-              {course.title}
-            </h1>
+            <h1 className={`${siteStyles.pageTitle} mt-4 text-slate-900`}>{course.title}</h1>
 
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              {course.fullSummary}
-            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">{course.fullSummary}</p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-700 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
@@ -115,10 +96,20 @@ export function CourseDetailClient({
             </div>
 
             <figure className="mt-7 overflow-hidden rounded-2xl border border-[#A8C6B0] bg-[#183D35]">
-              <video controls playsInline preload="none" aria-label={course.title + " free introduction"} className="aspect-video w-full" poster={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`} src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/videos/${course.slug}.mp4`}/>
-              <figcaption className="p-4 text-sm text-white">Free course introduction · Project and module overview</figcaption>
+              <video
+                controls
+                playsInline
+                preload="none"
+                aria-label={course.title + " free introduction"}
+                className="aspect-video w-full"
+                poster={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`}
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/videos/${course.slug}.mp4`}
+              />
+              <figcaption className="p-4 text-sm text-white">
+                Free course introduction · Project and module overview
+              </figcaption>
             </figure>
-            {course.slug === "intro-to-robotics" && <RoverDemo />}
+            <PracticalLesson course={info} track />
           </div>
 
           {/* Sticky Desktop Purchase Card */}
@@ -127,60 +118,69 @@ export function CourseDetailClient({
               <div className="flex items-baseline justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    {purchaseMode === "course-kit" ? "Course + Hardware Kit" : "Course Access Only"}
+                    Sample total
                   </p>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="font-heading text-3xl font-bold text-[#183D35]">
                       {formatINR(finalPrice)}
                     </span>
                     {discountAmount > 0 && (
-                      <span className="text-sm text-slate-400 line-through">
-                        {formatINR(basePrice)}
-                      </span>
+                      <span className="text-sm text-slate-400 line-through">{formatINR(basePrice)}</span>
                     )}
                   </div>
                 </div>
                 <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-500">
-                  Indicative price
+                  Preview only
                 </span>
               </div>
 
-              {/* Option Selector */}
-              <div className="mt-5 space-y-2.5">
-                <p className="text-xs font-semibold text-slate-700">Choose Format:</p>
-                <div className="grid grid-cols-1 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPurchaseMode("course-only")}
-                    className={`flex items-center justify-between rounded-xl border p-3 text-left text-sm transition-colors cursor-pointer ${
-                      purchaseMode === "course-only"
-                        ? "border-[#183D35] bg-[#EAF0E9] font-semibold text-[#183D35]"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                    }`}
-                  >
-                    <span>Course Only (Videos + Tinkercad)</span>
-                    <span>{formatINR(course.priceCourseOnly)}</span>
-                  </button>
-
-                  {course.hasKit && course.priceCoursePlusKit !== null ? (
-                    <button
-                      type="button"
-                      onClick={() => setPurchaseMode("course-kit")}
-                      className={`flex items-center justify-between rounded-xl border p-3 text-left text-sm transition-colors cursor-pointer ${
-                        purchaseMode === "course-kit"
-                          ? "border-[#246447] bg-[#EAF3E9] font-semibold text-[#246447]"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                      }`}
-                    >
-                      <span>Course + Physical Kit Delivered</span>
-                      <span>{formatINR(course.priceCoursePlusKit)}</span>
-                    </button>
-                  ) : (
-                    <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">
-                      Software / browser-based course — no hardware kit needed.
-                    </div>
-                  )}
-                </div>
+              <div className="mt-4 space-y-3 text-sm">
+                <strong>Course Access · {formatINR(course.priceCourseOnly)}</strong>
+                <p>
+                  Includes every available tutorial, resource and assessment. Kit purchases do not change your
+                  access.
+                </p>
+                <p>
+                  {info.hardwareExplanation}{" "}
+                  {info.hardware !== "none" && "You may use your own compatible hardware."}
+                </p>
+                {kits.map((k) => (
+                  <div key={k.id} className="rounded-xl border border-brand-secondary p-3">
+                    <label className="flex items-start gap-2 font-medium">
+                      <input
+                        className="mt-1 size-4 shrink-0"
+                        type="checkbox"
+                        checked={selected.includes(k.id)}
+                        onChange={(e) =>
+                          select(
+                            e.target.checked ? [...selected, k.id] : selected.filter((id) => id !== k.id),
+                          )
+                        }
+                      />
+                      Add {k.name}{" "}
+                      {k.requiredBaseKitIds.map(
+                        (id) => " (requires " + guides.find((g) => g.id === id)?.name + ")",
+                      )}{" "}
+                      · {formatINR(kitLine(k, true)!.unitPrice)}
+                    </label>
+                    <Link className="mt-2 block underline" href={`/kits/${k.slug}`}>
+                      View Kit Details
+                    </Link>
+                    <details className="mt-2">
+                      <summary className="cursor-pointer">View Component List</summary>
+                      {k.contents.join(" · ")}
+                    </details>
+                  </div>
+                ))}
+                {info.hasKit && !kits.length && (
+                  <Link className="block underline" href="/contact">
+                    Enquire about compatible parts
+                  </Link>
+                )}
+                <p role="status">
+                  Course {formatINR(course.priceCourseOnly)} · Kits{" "}
+                  {formatINR(basePrice - course.priceCourseOnly)} · Total {formatINR(finalPrice)}
+                </p>
               </div>
 
               {/* Action Buttons */}
@@ -190,7 +190,7 @@ export function CourseDetailClient({
                   onClick={() => handleAddToCart(true)}
                   className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#B84B0B] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#C44D08] cursor-pointer"
                 >
-                  {purchaseMode === "course-kit" ? "Buy Course + Kit" : "Enrol Now"}
+                  Review preview cart
                 </button>
                 <button
                   type="button"
@@ -231,9 +231,7 @@ export function CourseDetailClient({
                   <p
                     role="status"
                     className={`mt-2 rounded-lg px-2.5 py-1.5 text-xs font-medium ${
-                      couponFeedback.valid
-                        ? "bg-[#EAF3E9] text-[#246447]"
-                        : "bg-red-50 text-red-700"
+                      couponFeedback.valid ? "bg-[#EAF3E9] text-[#246447]" : "bg-red-50 text-red-700"
                     }`}
                   >
                     {couponFeedback.message}
@@ -248,7 +246,7 @@ export function CourseDetailClient({
                 </li>
                 <li className="flex items-center gap-2">
                   <Award className="h-4 w-4 shrink-0 text-[#183D35]" aria-hidden="true" />
-                  <span>Preview certificate at 70% on the final assessment</span>
+                  <span>Preview certificate after required work and 70% on the final</span>
                 </li>
               </ul>
             </div>
@@ -262,9 +260,7 @@ export function CourseDetailClient({
           <div className="space-y-7 md:space-y-8 lg:col-span-12">
             {/* What you will build */}
             <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
-              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-                What You Will Build
-              </h2>
+              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>What You Will Build</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {course.projectsBuilt.map((proj) => (
                   <div
@@ -280,9 +276,7 @@ export function CourseDetailClient({
 
             {/* What you will learn */}
             <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
-              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-                What You Will Learn
-              </h2>
+              <h2 className={`${siteStyles.cardHeading} text-slate-900`}>What You Will Learn</h2>
               <ul className="mt-4 space-y-2.5">
                 {course.learningOutcomes.map((outcome) => (
                   <li key={outcome} className="flex items-start gap-2.5 text-sm text-slate-700 sm:text-base">
@@ -301,32 +295,11 @@ export function CourseDetailClient({
               <CurriculumAccordion course={course} />
             </div>
 
-            {/* Kit Contents (if applicable) */}
-            {course.hasKit && course.kitContents && (
-              <div className="rounded-2xl border border-[#A8C6B0] bg-[#EAF3E9]/60 p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-                    Hardware Kit Contents ({course.kitName})
-                  </h2>
-                  <Badge variant="green">Safe 5V • No Soldering</Badge>
-                </div>
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {course.kitContents.map((part) => (
-                    <li key={part} className="flex items-start gap-2 text-sm text-slate-800">
-                      <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#246447]" aria-hidden="true" />
-                      <span>{part}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
+            <Recommendations course={info} />
             {/* Requirements & Who this is for */}
             <div className="grid gap-6 sm:grid-cols-2">
               <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
-                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-                  Requirements
-                </h2>
+                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Requirements</h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600">
                   {course.requirements.map((req) => (
                     <li key={req} className="flex items-start gap-2">
@@ -338,9 +311,7 @@ export function CourseDetailClient({
               </div>
 
               <div className={`${siteStyles.card} ${siteStyles.cardPadding}`}>
-                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-                  Who This Course Is For
-                </h2>
+                <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Who This Course Is For</h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600">
                   {course.whoIsThisFor.map((who) => (
                     <li key={who} className="flex items-start gap-2">
@@ -354,18 +325,14 @@ export function CourseDetailClient({
 
             {/* Certificate Preview */}
             <div>
-              <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>
-                Certificate of Completion
-              </h2>
+              <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>Certificate of Completion</h2>
               <Assessment slug={course.slug} title={course.title} />
             </div>
 
             {/* Course FAQs */}
             {course.faqs.length > 0 && (
               <div>
-                <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>
-                  Course FAQs
-                </h2>
+                <h2 className={`${siteStyles.cardHeading} mb-4 text-slate-900`}>Course FAQs</h2>
                 <Accordion
                   items={course.faqs.map((f, idx) => ({
                     id: `${course.id}-faq-${idx}`,
@@ -381,9 +348,7 @@ export function CourseDetailClient({
         {/* Related Courses */}
         {relatedCourses.length > 0 && (
           <div className="mt-14 border-t border-slate-200 pt-10">
-            <h2 className={`${siteStyles.cardHeading} text-slate-900`}>
-              Related Courses
-            </h2>
+            <h2 className={`${siteStyles.cardHeading} text-slate-900`}>Related Courses</h2>
             <div className={`${siteStyles.grid} sm:grid-cols-2 lg:grid-cols-3`}>
               {relatedCourses.map((rel) => (
                 <CourseCard key={rel.id} course={rel} />
@@ -397,19 +362,15 @@ export function CourseDetailClient({
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-sm lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-medium text-slate-500">
-              {purchaseMode === "course-kit" ? "Course + Kit" : "Course Only"}
-            </p>
-            <p className="font-heading text-lg font-bold text-[#183D35]">
-              {formatINR(finalPrice)}
-            </p>
+            <p className="text-[11px] font-medium text-slate-500">Sample total</p>
+            <p className="font-heading text-lg font-bold text-[#183D35]">{formatINR(finalPrice)}</p>
           </div>
           <button
             type="button"
             onClick={() => handleAddToCart(true)}
             className="min-h-11 flex-1 max-w-52 rounded-xl bg-[#B84B0B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#C44D08] cursor-pointer"
           >
-            {purchaseMode === "course-kit" ? "Buy Course + Kit" : "Enrol Now"}
+            Review preview cart
           </button>
         </div>
       </div>

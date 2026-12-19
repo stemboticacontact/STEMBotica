@@ -1,12 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { catalogue, guides, type PublicCourse } from "@/data/catalogue";
+import { PracticalLesson } from "./PracticalLesson";
+import { Recommendations } from "@/components/kits/KitBundleCard";
+import { catalogue, type PublicCourse } from "@/data/catalogue";
 import { useSandbox } from "@/lib/useSandbox";
 import { Button } from "@/components/ui/Button";
 import { siteStyles } from "@/lib/siteStyles";
-import { RoverDemo } from "./RoverDemo";
+
 import { CourseCard } from "./CourseCard";
 const Sandbox = dynamic(() => import("./CourseDetailClient").then((m) => m.CourseDetailClient));
 
@@ -14,8 +15,10 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
   const [choice, setChoice] = useState<number>();
   const { testing } = useSandbox();
   const [sandbox, setSandbox] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("practice")) setSandbox(true);
+  }, []);
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const kit = guides.find((k) => c.compatibleKitIds.includes(k.id));
   const related = catalogue.filter((other) => other.id !== c.id).slice(0, 3);
   return (
     <div className={siteStyles.container + " py-8"}>
@@ -44,7 +47,7 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
                 poster={`${base}/images/${c.slug}-v2.webp`}
                 src={`${base}/videos/${c.slug}.mp4`}
               />
-              {c.slug === "intro-to-robotics" && <RoverDemo />}
+              <PracticalLesson course={c} />
             </div>
             <div className="space-y-5">
               <section className={siteStyles.card + " p-5 space-y-3"}>
@@ -69,11 +72,25 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
               <p>
                 {c.prerequisites}. {c.deviceRequirements}. You can try this lesson without a kit.
               </p>
-              {kit && (
-                <Link className="block underline" href={`/kits/#${kit.id}`}>
-                  Physical project components · {kit.name}
-                </Link>
+              <p className="font-semibold text-brand-green">
+                {c.hardwareRequirement}
+                {c.hardware === "required" ? " for the physical project" : ""}
+              </p>
+              <p>{c.hardwareExplanation}</p>
+              {c.academicReview && (
+                <p className="text-sm">
+                  These requirements describe the project shown here. Full course completion requirements are
+                  under review.
+                </p>
               )}
+              <h2 className={siteStyles.cardHeading}>One course, complete access</h2>
+              <p>
+                Enrolment includes all available lessons, practical tutorials and assessments for the course.{" "}
+                {c.hardware !== "none" &&
+                  "You can access every available hardware tutorial without ordering parts."}{" "}
+                {!c.certificateEligible && "This free introduction does not issue a certificate."}
+              </p>
+              <Recommendations course={c} />
               <Button href="/contact">Enquire About This Course</Button>
             </div>
           </div>

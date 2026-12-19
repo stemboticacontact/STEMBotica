@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <title>Virtual circuit with a resistor and a glowing LED</title>
+  <defs>
+    <linearGradient id="case" x2=".2" y2="1"><stop stop-color="#737b84"/><stop offset=".7" stop-color="#252d36"/><stop offset="1" stop-color="#0e141b"/></linearGradient>
+    <linearGradient id="base" x2=".8" y2=".7"><stop stop-color="#818993"/><stop offset=".45" stop-color="#e5e9eb"/><stop offset="1" stop-color="#b4b9bf"/></linearGradient>
+    <radialGradient id="diode"><stop stop-color="white"/><stop offset=".35" stop-color="#fffa95"/><stop offset="1" stop-color="#ff7c09"/></radialGradient>
+    <radialGradient id="light"><stop stop-color="#ffbc29"/><stop offset="1" stop-color="#ffd75c" stop-opacity="0"/></radialGradient>
+    <pattern id="pins" width="15" height="15" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="5" height="5" rx="1.5" fill="#718593"/></pattern>
+    <pattern id="keys" width="19" height="14" patternUnits="userSpaceOnUse"><rect width="17" height="12" rx="2" fill="#30383f"/></pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <ellipse cx="220" cy="366" rx="190" ry="16" fill="#153b34" opacity=".2" filter="url(#blur)"/>
+  <g transform="rotate(-4 220 220)">
+    <g transform="translate(84 55) skewX(-6)">
+      <rect width="334" height="245" rx="16" fill="url(#case)" stroke="#a6b0b1" stroke-width="4"/>
+      <rect x="6" y="5" width="322" height="234" rx="12" fill="#131c24"/>
+      <rect x="15" y="15" width="304" height="210" rx="3" fill="#174b42"/>
+      <circle cx="168" cy="8" r="3" fill="#506067"/>
+      <path d="M15 43H319" stroke="#569584" stroke-width="2"/>
+      <path d="M31 23v12l11-6" fill="#9ce49e"/>
+      <path d="M52 29h50m177 0h24" stroke="#c1e1d7" stroke-width="5" stroke-linecap="round"/>
+      <rect x="48" y="106" width="240" height="105" rx="7" fill="#bbc2c5"/>
+      <rect x="48" y="100" width="240" height="105" rx="7" fill="#f3f6f5"/>
+      <rect x="55" y="106" width="225" height="88" fill="url(#pins)"/>
+      <path d="M56 125H280M56 169H280" stroke="#d3dedd" stroke-width="5"/>
+      <path d="M57 105h222" stroke="#d24431" stroke-width="3"/>
+      <path d="M57 197h222" stroke="#3768ae" stroke-width="3"/>
+      <g stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M82 112v-26q0-9 12-9h13q20 0 20 18v42" stroke="#ed4b23"/>
+        <path d="M127 157h60v-50m30 0v30" stroke="#667682"/>
+        <path d="M217 158v-17q0-15 15-15h8q23 0 23 18v43" stroke="#2059bb"/>
+      </g>
+      <rect x="136" y="148" width="41" height="17" rx="7" fill="#e6b983" stroke="#ab7845"/>
+      <path d="M145 149v15m8-15v15" stroke="#ce382e" stroke-width="4"/>
+      <path d="M161 149v15" stroke="#713822" stroke-width="4"/>
+      <circle cx="202" cy="90" r="60" fill="url(#light)"/>
+      <path d="M179 111V87a23 23 0 0 1 46 0v24Z" fill="url(#diode)" stroke="#fc8f1a" stroke-width="3"/>
+      <path d="M177 111h50" stroke="#ffac1d" stroke-width="8" stroke-linecap="round"/>
+      <path d="M165 87h-15m17-21-11-9m83 30h15m-17-21 11-9" stroke="#ffda79" stroke-linecap="round" stroke-width="5"/>
+    </g>
+    <path d="M8 347v10q0 12 19 14l313 12q12 0 20-6l57-58v-12Z" fill="url(#case)"/>
+    <path d="M58 296h331l28 11-65 65q-5 4-19 3L9 350Z" fill="url(#base)" stroke="#939ca2" stroke-width="2"/>
+    <g transform="matrix(1 .04 -.9 .7 74 300)">
+      <rect width="300" height="53" rx="5" fill="url(#keys)"/>
+      <rect x="104" y="58" width="96" height="24" rx="4" fill="#c3cace" stroke="#949ea5"/>
+    </g>
+  </g>
+</svg>
