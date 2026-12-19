@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| HOME-ACTION | Implemented | Compact, independent homepage demonstrations. Deployment and live verification in [PR #39](https://github.com/stemboticacontact/STEMBotica/pull/39). | ui/stem-in-action / Codex Cloud |
 | LEARN-KITS | Implemented | Three independent activities, six project classifications, four kit guides, practical routes and separate preview orders. Release checks and deployment in [PR #38](https://github.com/stemboticacontact/STEMBotica/pull/38). | feat/challenges-and-kit-guides / Codex Cloud |
 | LEARN-CONTENT | Academic review | Verify complete outcomes across all six courses, safety instructions, assessment banks and alternative routes. Develop additional simulations and approved hardware videos. Review outside tools, licences, privacy, device needs and project URLs before linking. | Academic team |
 | LEARN-PRODUCTS | Product approval | Confirm physical contents, quantities, images, compatibility, pricing, tax, inventory, shipping and any offers. No fictitious standalone or expansion products published. | Product team |

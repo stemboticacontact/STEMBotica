@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-19 · HOME-ACTION · Codex Cloud
+
+- Based ui/stem-in-action on 0306543. Implementation 363ed0b places the demonstrations after Flexible Learning, updates the heading and introduction, reduces tab and panel spacing and removes collective completion and reset. Simulation engines and saved progress keys are unchanged.
+- Passed locked install, TypeScript, lint, 13 Node tests, Pages export, internal reference scan and smoke tests. Checked all activities at eight viewport widths from 320 to 1440 px, including independent retry and restoration at 390, 768 and 1440 px.
+- Direct Pages access returned HTTP 403 in the cloud. The temporary [public Chrome run](https://github.com/stemboticacontact/STEMBotica/actions/runs/50470817274) checks the deployed homepage. See [PR #39](https://github.com/stemboticacontact/STEMBotica/pull/39) for merge and deployment evidence. The production workflow is unchanged.
+
 ## 2026-12-19 · LEARN-KITS · Codex Cloud
 
 - Started `feat/challenges-and-kit-guides` from `e921535`. Implementation `e4e852a` adds a tabbed activity registry, local robot interpreter and nearest-neighbour simulation. Retained the original lamp rule and isolated the three activities from course scores.
