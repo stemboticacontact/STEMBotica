@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-19
 
+- Experience STEM in Action now follows the virtual and physical learning overview. Choose any activity from the compact tabs and retry it without affecting the others.
+
 - Try a light sensor, program a robot and train a simple fruit classifier in any order. Return in the same browser to continue.
 - Compare project hardware needs, try introductory light and rover simulations, and open the matching physical instructions without ordering a kit.
 - Browse four kit guides with component lists, equipment requirements and compatible courses. Request availability separately.
