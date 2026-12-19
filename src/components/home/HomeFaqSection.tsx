@@ -47,7 +47,6 @@ export function HomeFaqSection() {
     <section id="faq" className={`${homeSection.spacing} border-t border-slate-200 bg-slate-50`}>
       <div className={homeSection.container}>
         <div className="text-center">
-          <p className={`${homeSection.eyebrow} text-[#183D35]`}>For learners and families</p>
           <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>Frequently Asked Questions</h2>
         </div>
 
