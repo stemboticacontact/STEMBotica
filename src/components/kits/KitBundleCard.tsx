@@ -2,14 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Kit } from "@/data/kits";
-import { matchingCourses, guides, type PublicCourse } from "@/data/catalogue";
-import { useSandbox } from "@/lib/useSandbox";
-import { useApp } from "@/context/AppContext";
+import { guides, type PublicCourse } from "@/data/catalogue";
+import { ArrowRight } from "lucide-react";
+import { stockLabels, componentLabel } from "@/lib/kitDisplay";
+import { mayOrder } from "@/lib/products";
 import { formatINR } from "@/lib/format";
-import { kitLine } from "@/lib/preview-cart";
 import { release } from "@/data/release";
-import { Button } from "@/components/ui/Button";
-import { siteConfig } from "@/data/site";
 
 export function KitImage({ kit }: { kit: Kit }) {
   return (
@@ -22,89 +20,89 @@ export function KitImage({ kit }: { kit: Kit }) {
     />
   );
 }
-export function KitAction({ kit }: { kit: Kit }) {
-  const { testing } = useSandbox();
-  const { addToCart, cart } = useApp();
-  const line = kitLine(kit);
-  return (
-    <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-      {release.pricing && kit.publishedPrice != null && <strong>{formatINR(kit.publishedPrice)}</strong>}
-      {kit.stockStatus === "unavailable" && <span>Out of stock</span>}
-      {testing && line && (
-        <>
-          <span>Sample price · {formatINR(line.unitPrice)}</span>
-          {cart.some((i) => i.id === kit.id) ? (
-            <Button href="/cart">View Cart</Button>
-          ) : (
-            <Button onClick={() => addToCart(line)}>Add kit only</Button>
-          )}
-        </>
-      )}
-      <Button
-        external
-        variant="outline"
-        href={
-          siteConfig.contact.whatsappUrl +
-          "?text=" +
-          encodeURIComponent(`Hello STEMBotica, I would like to know more about ${kit.name}.`)
-        }
-      >
-        Enquire about this kit
-      </Button>
-    </div>
-  );
-}
 export function Components({ kit }: { kit: Kit }) {
   return (
     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
       {kit.contents.map((part) => (
-        <li key={part}>{part}</li>
+        <li key={part}>{componentLabel(kit, part)}</li>
       ))}
     </ul>
   );
 }
-export function KitBundleCard({ kit }: { kit: Kit }) {
-  const links = matchingCourses(kit.id);
-  const base = guides.filter((k) => kit.requiredBaseKitIds.includes(k.id));
+export function Dependencies({ kit }: { kit: Kit }) {
+  if (!kit.requiredBaseKitIds.length) return null;
   return (
-    <article
-      id={kit.id}
-      className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
-    >
-      <Link href={`/kits/${kit.slug}`}>
-        <KitImage kit={kit} />
-        <p className="mt-4 text-xs font-semibold text-brand-green">
-          {kit.category} · {kit.productType}
-        </p>
-        <h2 className="mt-2 text-lg font-bold text-brand-primary">{kit.name}</h2>
-      </Link>
-      <p className="my-3 text-sm">{kit.description}</p>
-      <details className="mb-3 rounded-xl bg-slate-50 p-3">
-        <summary className="cursor-pointer text-sm font-semibold">View Complete Component List</summary>
-        <Components kit={kit} />
-      </details>
-      {base.length > 0 && <p>Requires {base.map((k) => k.name).join(", ")}. Sold separately.</p>}
-      {links.length > 0 && (
-        <div className="mb-4 text-sm">
-          <strong>Compatible Courses</strong>
-          {links.map((c) => (
-            <Link key={c.id} className="block py-1 text-brand-green underline" href={`/courses/${c.slug}`}>
-              {c.title}
-            </Link>
-          ))}
-        </div>
-      )}
-      <Link
-        className="mt-auto py-2 text-sm font-semibold text-brand-green underline"
-        href={`/kits/${kit.slug}`}
-      >
-        View Kit Details →
-      </Link>
-      <KitAction kit={kit} />
-    </article>
+    <p className="text-sm font-semibold">
+      Required separately ·{" "}
+      {kit.requiredBaseKitIds.map((id) => guides.find((k) => k.id === id)?.name).join(", ")}
+    </p>
   );
 }
 
+export function KitBundleCard({
+  kit,
+  query = "",
+  horizontal = false,
+  wishlistAction,
+}: {
+  kit: Kit;
+  query?: string;
+  horizontal?: boolean;
+  wishlistAction?: React.ReactNode;
+}) {
+  const href = `/kits/${kit.slug}/${query ? "?" + query : ""}`;
+  const action =
+    "inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl px-3 text-sm font-semibold";
+  return (
+    <article
+      className={`flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-brand-primary shadow-xs transition-shadow hover:shadow-md ${horizontal ? "md:grid md:grid-cols-2 md:items-center" : ""}`}
+    >
+      <Link href={href} aria-label={kit.name} className="group overflow-hidden">
+        <Image
+          width={800}
+          height={500}
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${kit.image}`}
+          alt={kit.project + " project illustration"}
+          className="aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+        />
+      </Link>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex justify-between text-xs font-semibold text-[#526658]">
+          {[kit.category, kit.level].filter(Boolean).join(" · ")}
+          {wishlistAction}
+        </div>
+        <h3 className="mt-2 font-heading text-lg font-bold leading-snug">
+          <Link href={href} className="hover:underline">
+            {kit.name}
+          </Link>
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">{kit.description}</p>
+        <Dependencies kit={kit} />
+        <div className="mt-auto pt-5">
+          <div className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-sm">
+            {release.pricing && kit.publishedPrice != null && (
+              <strong>{formatINR(kit.publishedPrice)}</strong>
+            )}
+            <span>{stockLabels[kit.stockStatus]}</span>
+          </div>
+          <div className="mt-4 flex gap-2">
+            <Link className={action + " bg-brand-accent text-[#182c26] hover:bg-[#ff923f]"} href={href}>
+              View Kit <ArrowRight size={16} aria-hidden />
+            </Link>
+            {release.kitOrdering && release.shipping && release.pricing && mayOrder(kit, false) && (
+              <a
+                href={`/cart/kit/${encodeURIComponent(kit.id)}`}
+                className={action + " border border-brand-secondary"}
+              >
+                Add to Cart
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 export function Recommendations({ course, compact = false }: { course: PublicCourse; compact?: boolean }) {
   const options = guides.filter((k) =>
     [...course.compatibleKitIds, ...course.expansionKitIds].includes(k.id),

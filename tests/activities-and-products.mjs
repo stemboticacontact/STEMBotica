@@ -15,6 +15,7 @@ import {
 import { progress } from "../src/lib/progress.ts";
 import {
   insert,
+  bundleQuote,
   totals,
   enrolledSlugs,
   validateCatalogue,
@@ -186,4 +187,20 @@ test("compulsory physical outcome cannot be substituted", () => {
   const physical = { ...plan, alternatives: [], physicalRequired: true };
   assert.ok(!progress(physical, [...plan.required, "virtual"], scores, 2).eligible);
   assert.ok(progress(physical, [...plan.required, "hardware"], scores, 2).eligible);
+});
+
+test("explicit kit pairs use approved prices and only compatible offers", () => {
+  const listing = { ...course, publishedPrice: 100 };
+  const quote = (amount) => bundleQuote(listing, kit, [{ courseId: "c", kitId: "k", amount }]);
+  assert.deepEqual(quote(10), { subtotal: 170, savings: 10, shipping: true });
+  for (const invalid of [-1, 0.5, 81]) assert.equal(quote(invalid).subtotal, 180);
+  assert.equal(bundleQuote(course, kit), null);
+  assert.equal(bundleQuote({ ...listing, compatibleKitIds: [] }, kit), null);
+  assert.equal(bundleQuote({ ...listing, compatibleKitIds: [], expansionKitIds: ["k"] }, kit).subtotal, 180);
+  assert.equal(bundleQuote(listing, standalone), null);
+  for (const stockStatus of ["unknown", "unavailable", "coming-soon", "customised", "discontinued"]) {
+    assert.equal(bundleQuote(listing, { ...kit, stockStatus }), null);
+    assert.equal(mayOrder({ ...kit, stockStatus }, false), false);
+  }
+  assert.equal(mayOrder({ ...kit, productType: "Components & Accessories" }, false), false);
 });

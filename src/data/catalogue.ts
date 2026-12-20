@@ -202,9 +202,9 @@ validateCatalogue(
   kitsData,
 );
 export const guides = kitsData
-  .filter((k) => k.publicationStatus === "published")
+  .filter((k) => k.publicationStatus === "published" && k.productType !== "Components & Accessories")
   .sort((a, b) => a.displayOrder - b.displayOrder);
-export const kitFilters = Array.from(new Set(guides.flatMap((k) => [k.category, k.productType])));
+export const kitFilters = Array.from(new Set(guides.flatMap((k) => [k.category,...(k.additionalCategories??[]), k.productType])));
 export const matchingCourses = (kitId: string) =>
   catalogue.filter((c) => [...c.compatibleKitIds, ...c.expansionKitIds].includes(kitId));
 export const recommended = (course: PublicCourse) =>
