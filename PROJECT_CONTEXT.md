@@ -38,7 +38,9 @@
 
 Maintain school services, FAQs, timeline and photo selections in `src/app/for-schools/content.ts`. Services also populate the enquiry form. Use only publication-approved WebP photos in `public/images/schools`. Check the entire published file for school names, logos, IDs, screen details and metadata before commit, including areas outside thumbnail crops. Keep private originals off GitHub.
 
-Both workshop links preselect Demo Workshop at `#school-enquiry`. Show the draft before handing off to the official WhatsApp contact. Never claim submission or send automatically. Confirm workshop arrangements and pricing individually. Keep school accounts, seat allocation and institutional checkout outside this public page.
+Use distinct photographs for the hero, workshop invitation and gallery. Sequence gallery photos from hands-on activity through instruction, experimentation, a powered project, participation and group work. Exclude or obscure visible identifiers before publishing.
+
+Both workshop links preselect Demo Workshop at `#school-enquiry`. Only include the optional topic and preferred date in the draft when Demo Workshop is selected. Accept today or later using the visitor’s local calendar. A date preference does not reserve a workshop. Show the draft before handing off to the official WhatsApp contact. Never claim submission or send automatically. Confirm workshop arrangements and pricing individually. Keep school accounts, seat allocation and institutional checkout outside this public page.
 
 ### Kit publishing
 

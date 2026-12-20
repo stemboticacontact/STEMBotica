@@ -32,7 +32,18 @@ const fields = [
 ] as const;
 const control =
   "mt-1.5 block min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-base font-normal text-slate-900";
+function localToday() {
+  const now = new Date();
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
 export function Enquiry() {
+  const [showWorkshop, setShowWorkshop] = useState(false);
+  const workshopDate = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   function review(event: FormEvent<HTMLFormElement>) {
@@ -53,8 +64,15 @@ export function Enquiry() {
         ? ""
         : "Enter a valid phone number including a country code if needed.",
     );
+    if (workshopDate.current) workshopDate.current.min = localToday();
     if (!form.reportValidity()) return;
-    const lines = [...fields.map(([key]) => key), "Interested services", "Additional requirements"]
+    const lines = [
+      ...fields.map(([key]) => key),
+      "Interested services",
+      "Preferred workshop date",
+      "Preferred topic",
+      "Additional requirements",
+    ]
       .filter(values)
       .map((key) => key + ": " + values(key));
     setDraft(["Hello STEMBotica, I’d like to discuss a school programme.", "", ...lines].join("\n"));
@@ -100,6 +118,10 @@ export function Enquiry() {
                 <input
                   type="checkbox"
                   id={name === demo ? "demo-option" : undefined}
+                  onChange={
+                    name === demo ? (event) => setShowWorkshop(event.currentTarget.checked) : undefined
+                  }
+                  aria-controls={name === demo ? "workshop-preferences" : undefined}
                   name="Interested services"
                   className="size-5 shrink-0 accent-brand-green"
                   value={name}
@@ -107,6 +129,33 @@ export function Enquiry() {
                 {name}
               </label>
             ))}
+          </div>
+        </fieldset>
+        <fieldset
+          id="workshop-preferences"
+          hidden={!showWorkshop}
+          disabled={!showWorkshop}
+          className="min-w-0 sm:col-span-2"
+        >
+          <legend className="sr-only">Demo Workshop preferences</legend>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="min-w-0">
+              Preferred workshop date (optional)
+              <input
+                ref={workshopDate}
+                type="date"
+                name="Preferred workshop date"
+                min={showWorkshop ? localToday() : undefined}
+                onFocus={(e) => {
+                  e.currentTarget.min = localToday();
+                }}
+                className={control + " min-w-0"}
+              />
+            </label>
+            <label className="min-w-0">
+              Preferred topic (optional)
+              <input name="Preferred topic" type="text" maxLength={120} className={control} />
+            </label>
           </div>
         </fieldset>
         <label className="sm:col-span-2">

@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- See students working with electronics, browse six workshop moments and optionally include a preferred date and topic in a school demo enquiry.
 - Explore school programmes, see workshop photos and prepare a tailored demo or service enquiry for review in WhatsApp.
 - Browse STEM kits by technology, difficulty and compatible course. Explore kit details, request a quote or scan a QR code for public setup and safety guidance.
 

@@ -1,5 +1,6 @@
 """Run against a Pages export. Only inspect WhatsApp links, never send a message."""
 import os
+from datetime import date, timedelta
 import sys
 from urllib.parse import parse_qs, urlparse
 
@@ -18,6 +19,9 @@ with sync_playwright() as playwright:
         assert "Bring Hands-On STEM Learning to Your School" in main.locator("h1").inner_text().replace("\n", " ")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert main.locator("article").count() == 8
+        assert main.get_by_text("What Happens Next?", exact=True).count() == 1
+        assert main.get_by_text("Simplify school administration", exact=False).count() == 1
+        assert main.get_by_text("Manage digital lessons", exact=False).count() == 1
         assert main.locator("details").count() == 10
         assert main.locator("form input[type=checkbox]").count() == 9
         if os.environ.get("SCHOOL_SCREENSHOTS"):
@@ -32,15 +36,19 @@ with sync_playwright() as playwright:
             assert first != dialog.locator("img").get_attribute("src")
             dialog.get_by_label("Previous image").click()
             assert first == dialog.locator("img").get_attribute("src")
-        visited = set()
+        visited = []
         while dialog.locator("img").get_attribute("src") not in visited:
             photo = dialog.locator("img")
             photo.evaluate("img=>img.decode()")
-            visited.add(photo.get_attribute("src"))
+            visited.append(photo.get_attribute("src"))
             if not dialog.get_by_label("Next image").count():
                 break
             dialog.get_by_label("Next image").click()
-        assert len(visited) >= main.locator("button img").count()
+        assert [path.split("/")[-1] for path in visited] == [
+            "breadboard-build.webp", "simulation.webp", "circuit.webp",
+            "powered-project.webp", "discovery.webp", "classroom.webp",
+        ]
+        assert main.locator("img").first.get_attribute("src") not in visited
         page.keyboard.press("Escape")
         assert not dialog.count()
         assert main.get_by_text("View Gallery").evaluate("e=>e===document.activeElement")
@@ -59,11 +67,15 @@ with sync_playwright() as playwright:
         service = form.get_by_label("STEM Lab Development")
         service.check()
         demo = form.get_by_label("Demo Workshop")
+        preferred = form.get_by_label("Preferred workshop date")
+        topic = form.get_by_label("Preferred topic")
+        assert not preferred.is_visible() and not topic.is_visible()
         links = main.get_by_text("Request a Demo Workshop", exact=True)
         assert links.count() == 2
         for link in links.all():
             demo.uncheck()
             link.click()
+            assert preferred.is_visible() and topic.is_visible()
             assert page.url.endswith("#school-enquiry") and demo.is_checked() and service.is_checked()
         for label, invalid, valid in [("Email", "bad", "test@example.org"),
                                       ("Phone number","123","9876543210"),
@@ -84,6 +96,26 @@ with sync_playwright() as playwright:
         assert "Designation" not in draft
         dialog.get_by_text("Edit details").click()
         assert service.is_checked() and demo.is_checked()
+        assert "Preferred" not in draft
+        today = date.fromisoformat(preferred.get_attribute("min"))
+        assert today.isoformat() == page.evaluate("""() => new Intl.DateTimeFormat('sv-SE').format(new Date())""")
+        preferred.fill((today - timedelta(days=1)).isoformat())
+        review.click()
+        assert preferred.evaluate("input=>input.validity.rangeUnderflow") and not dialog.count()
+        topic.fill("Sensors & LEDs")
+        for choice in (today, today + timedelta(days=5)):
+            preferred.fill(choice.isoformat())
+            review.click()
+            text = parse_qs(urlparse(dialog.get_by_text("Open WhatsApp").get_attribute("href")).query)["text"][0]
+            for detail in ("Preferred workshop date: " + choice.isoformat(), "Preferred topic: Sensors & LEDs"):
+                assert detail in text and detail in dialog.inner_text()
+            dialog.get_by_text("Edit details").click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        demo.uncheck()
+        assert not preferred.is_visible() and not topic.is_visible()
+        review.click()
+        assert "Preferred" not in dialog.inner_text() and "Demo Workshop" not in dialog.inner_text()
+        dialog.get_by_text("Edit details").click()
         assert main.locator("img").evaluate_all("imgs=>imgs.every(i=>i.naturalWidth>0)")
         assert not errors, errors
         print("Passed", width, flush=True)

@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · SCHOOL-WORKSHOPS · Codex Cloud
+
+- `refine/school-workshops` from `da8b51c`, implementation `0b88833`. Added a hands-on hero and six distinct gallery photos from the approved collection with identifying details obscured. Updated ERP and LMS copy, enquiry next steps and optional workshop preferences.
+- Passed lint, TypeScript, Pages build, 18 unit tests, 35-page link scan, 13-route regression checks and Chromium at 320/390/768/1024/1440 px. Verified gallery sequence, both demo links, blank and deselected preferences, rejection of past dates, current and future dates in the WhatsApp draft and local dates in two time zones. Axe checks passed on the page, expanded form and gallery at 320 and 1440. No message sent.
+- [PR #47](https://github.com/stemboticacontact/STEMBotica/pull/47) tracks merge, Pages release and [live browser checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50659600856).
+
 ## 2026-12-20 · SCHOOL-PROGRAMMES · Codex Cloud
 
 - `feat/school-programmes` from `e1d8fcb`, implementation `dd7f12b`. Replaced the public school page with programme information, six publication-approved workshop photos cropped to exclude identifying school details, a keyboard-accessible gallery, demo links and an editable WhatsApp enquiry draft. No backend submissions or account changes.
