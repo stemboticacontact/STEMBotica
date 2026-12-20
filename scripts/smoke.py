@@ -41,10 +41,15 @@ with sync_playwright() as p:
         faq.get_by_role("button", name="Show Fewer Questions").click()
         assert page.locator("#hardware-steps + #challenge + section #parent-outcomes-heading").count()==1
         assert challenge.locator("h2").inner_text()=="Experience STEM in Action"
+        featured = page.locator("#featured article")
+        assert "Kit guide" not in page.locator("#featured").inner_text()
+        featured_titles = featured.locator("h3").all_text_contents()
+        assert featured.locator("a svg").count() == 2 * len(featured_titles)
         page.locator("#hero").get_by_role("link",name="Explore Courses").click()
         page.wait_for_url("**/courses/**")
+        assert set(featured_titles) <= set(page.locator("main article h3").all_text_contents())
         page.get_by_role("button",name="Robotics",exact=True).click()
-        assert page.get_by_role("heading",name="Intro to Robotics").count()==1
+        assert page.get_by_role("heading",name="Introduction to Robotics").count()==1
         page.locator("article h3 a").click()
         page.wait_for_url("**/intro-to-robotics/**")
         page.get_by_role("button",name="Hardware Practical",exact=True).click()

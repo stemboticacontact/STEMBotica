@@ -66,7 +66,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-arduino-ldr",
     slug: "arduino-basics-smart-street-light",
-    title: "Arduino Basics: Build a Smart Street Light (LDR)",
+    title: "Smart Street Light with Arduino",
     shortDescription:
       "Start electronics and C++ coding from zero by building an automatic day/night street light using an Arduino Uno and LDR sensor.",
     fullSummary:
@@ -158,7 +158,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-rgb-pwm",
     slug: "rgb-led-and-pwm-mood-lamp",
-    title: "RGB LED and PWM Mood Lamp",
+    title: "Build an RGB Mood Lamp",
     shortDescription:
       "Master colour mixing, Pulse Width Modulation (PWM), and potentiometer controls to build a custom desk mood lamp.",
     fullSummary:
@@ -230,7 +230,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-iot-beginners",
     slug: "iot-for-beginners",
-    title: "IoT for Beginners",
+    title: "Introduction to IoT",
     shortDescription:
       "Connect sensors to Wi-Fi with ESP8266/ESP32 and monitor room temperature or control appliances from a phone dashboard.",
     fullSummary:
@@ -303,7 +303,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-intro-robotics",
     slug: "intro-to-robotics",
-    title: "Intro to Robotics",
+    title: "Introduction to Robotics",
     shortDescription:
       "Assemble a 2WD robot chassis, wire motor drivers and ultrasonic sensors, and program an obstacle-avoiding rover.",
     fullSummary:
@@ -375,7 +375,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-coding-python",
     slug: "coding-for-kids-with-python",
-    title: "Coding for Kids with Python",
+    title: "Python Programming for Beginners",
     shortDescription:
       "Learn Python programming from scratch by building interactive quizzes, math helpers, and mini terminal/turtle games.",
     fullSummary:
@@ -449,7 +449,7 @@ export const coursesData: CourseItem[] = [
   {
     id: "course-ai-basics",
     slug: "ai-basics-for-students",
-    title: "AI Basics for Students",
+    title: "AI Fundamentals",
     shortDescription:
       "Understand how Machine Learning, image classifiers, and responsible AI work by training your own beginner models.",
     fullSummary:

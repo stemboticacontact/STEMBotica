@@ -19,7 +19,7 @@ export const testimonialsData: TestimonialItem[] = [
     city: "Ghaziabad, UP",
     quote:
       "[PLACEHOLDER QUOTE] My son started building circuits on Tinkercad the same evening and was thrilled when his Arduino kit arrived. The step-by-step Hindi + English instructions made it easy without needing constant help.",
-    courseTag: "Arduino Basics (LDR)",
+    courseTag: "Smart Street Light with Arduino",
   },
   {
     id: "t-2",
@@ -27,8 +27,8 @@ export const testimonialsData: TestimonialItem[] = [
     role: "Student",
     city: "Meerut, UP",
     quote:
-      "[PLACEHOLDER QUOTE] I built an obstacle-avoiding robot car for our school science exhibition using the Intro to Robotics kit. Explaining the ultrasonic sensor to judges felt super easy because we built it from scratch.",
-    courseTag: "Intro to Robotics",
+      "[PLACEHOLDER QUOTE] I built an obstacle-avoiding robot car for our school science exhibition using the Introduction to Robotics kit. Explaining the ultrasonic sensor to judges felt super easy because we built it from scratch.",
+    courseTag: "Introduction to Robotics",
   },
   {
     id: "t-3",
