@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- Find Arduino under Electronics or by searching for Arduino. The Courses breadcrumb now restores your search and filters. Course cards have hardware icons and clearer lesson and course links. Sorting options appear when relevant.
+
 - Explore courses by topic, difficulty and hardware needs. Search and sorting stay in place when you return from a course. The layout adapts to the number of matches.
 
 ## 2026-12-19
