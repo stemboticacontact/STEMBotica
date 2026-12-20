@@ -57,7 +57,7 @@ export function Gallery() {
               src={imagePath(file)}
               alt={alt}
               sizes={i ? "(min-width: 1200px) 480px, 46vw" : "(min-width: 768px) 60vw, 94vw"}
-              className={i === 1 ? "object-cover object-[center_69%]" : "object-cover"}
+              className={i === 2 ? "object-cover object-[center_69%]" : "object-cover"}
             />
           </button>
         ))}

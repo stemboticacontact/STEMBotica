@@ -32,10 +32,14 @@ export const services = [
     BookOpenCheck,
   ],
   ["STEM Kits & Components", "Match project kits and reusable components to your existing equipment.", Boxes],
-  ["School ERP Solutions", "Discuss how to manage attendance, timetables and school records.", PanelsTopLeft],
+  [
+    "School ERP Solutions",
+    "Simplify school administration with integrated solutions for attendance, timetables and academic records.",
+    PanelsTopLeft,
+  ],
   [
     "Learning Management System (LMS)",
-    "Plan how teachers can share lessons, assign work and follow progress.",
+    "Manage digital lessons, assignments and student progress through a centralised learning platform.",
     MonitorPlay,
   ],
 ] as const;
@@ -91,18 +95,20 @@ export const questions = [
 export type Photo = { file: string; alt: string };
 // Use only publication-approved, school-neutral crops in public/images/schools.
 export const classroom: Photo = {
-  file: "discovery.webp",
-  alt: "Students raise their hands during a hands-on electronics demonstration",
+  file: "team-circuit.webp",
+  alt: "Three students connect jumper wires to a controller and breadboard",
 };
 export const workshop: Photo = {
   file: "demonstration.webp",
   alt: "An educator shows a small circuit board to students during a workshop",
 };
 export const gallery: Photo[] = [
-  { file: "classroom.webp", alt: "Students taking notes during a group discussion" },
-  { file: "circuit.webp", alt: "A student testing a push button on a breadboard connected to an Arduino" },
+  { file: "breadboard-build.webp", alt: "Students wiring a breadboard together" },
   { file: "simulation.webp", alt: "An educator demonstrating a virtual circuit on a laptop" },
-  { file: "breadboard.webp", alt: "A wired breadboard with a buzzer and a powered controller" },
+  { file: "circuit.webp", alt: "A student testing a push button on a breadboard connected to an Arduino" },
+  { file: "powered-project.webp", alt: "A completed electronics project with its green indicator lit" },
+  { file: "discovery.webp", alt: "Students raising their hands during a demonstration" },
+  { file: "classroom.webp", alt: "Students taking notes during a group discussion" },
 ];
 export const imagePath = (file: string) =>
   (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/images/schools/" + file;

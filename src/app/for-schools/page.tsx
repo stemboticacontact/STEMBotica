@@ -176,6 +176,26 @@ export default function Schools() {
             Select the services you’re interested in. Review your enquiry here, then send it yourself on
             WhatsApp.
           </p>
+          <div className="mt-6 border-t border-brand-secondary pt-5 lg:mt-9 lg:pt-7">
+            <h3 className={ui.cardHeading}>What Happens Next?</h3>
+            <ol className="mt-4 space-y-4">
+              {[
+                "Our team reviews your requirements.",
+                "We connect with you to understand your objectives.",
+                "We recommend a suitable programme.",
+              ].map((step, index) => (
+                <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                  <span
+                    aria-hidden
+                    className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-primary-light text-sm font-semibold text-brand-green"
+                  >
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
         <Enquiry />
       </section>
