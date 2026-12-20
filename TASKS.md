@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| COURSE-TITLES | Implemented | Six display names, search aliases and shared featured cards. See [PR #43](https://github.com/stemboticacontact/STEMBotica/pull/43) for release checks. | ui/course-titles / Codex Cloud |
 | COURSE-POLISH | Implemented | Topic order, card actions and filter restoration. Track Pages and live results in [PR #42](https://github.com/stemboticacontact/STEMBotica/pull/42). | ui/catalogue-polish / Codex Cloud |
 | COURSE-DIRECTORY | Implemented | Responsive catalogue, URL filters and sort. Track Pages and live verification in [PR #41](https://github.com/stemboticacontact/STEMBotica/pull/41). Await approval before displaying full-course details or prices. | ui/course-directory / Codex Cloud |
 | HOME-LIGHT | Implemented | Focus Experience STEM in Action on Smart Street Light and simplify the FAQ heading. See [PR #40](https://github.com/stemboticacontact/STEMBotica/pull/40) for release status. | ui/homepage-street-light / Codex Cloud |

@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · COURSE-TITLES · Codex Cloud
+
+- Based ui/course-titles on 5ce39d5. Commit 395b438 updates six display titles and supporting references, retains search aliases and reuses the catalogue card within the existing featured grid. Course IDs and routes are unchanged.
+- Passed lint, TypeScript, 13 logic tests, Pages export and internal link checks. Chromium verified all former titles in both searches, technology queries, six course pages, card parity and responsive behaviour at 320, 390, 768 and 1440 px. Search checks ran at desktop width.
+- [PR #43](https://github.com/stemboticacontact/STEMBotica/pull/43) tracks deployment and [live browser checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50585980486). No permanent workflow changes.
+
 ## 2026-12-20 · COURSE-POLISH · Codex Cloud
 
 - Based ui/catalogue-polish on e3c9bac. Commit b154623 updates topics, icons, card-only course pricing, sort visibility, desktop navigation and breadcrumb query handling. The published introductions share one date and have no approved prices.
