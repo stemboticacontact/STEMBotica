@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · SCHOOL-PHOTOS · Codex Cloud
+
+- `ui/school-photos` from `156f737`, implementation `bc7c98e`. Replaced the For Schools hero and first two gallery entries with approved WebP workshop images, removed identifying details and updated alt text. Kept the remaining gallery order, demo photograph and interface unchanged.
+- Passed lint, type check, Pages build, 18 unit tests, 35-page link scan, 13-route smoke checks, school interactions at 320/390/768/1024/1440 px and accessibility checks at 320 and 1440. Verified the new hero source and full gallery sequence.
+- [PR #48](https://github.com/stemboticacontact/STEMBotica/pull/48) records the release and [live verification](https://github.com/stemboticacontact/STEMBotica/actions/runs/50661355073).
+
 ## 2026-12-20 · SCHOOL-WORKSHOPS · Codex Cloud
 
 - `refine/school-workshops` from `da8b51c`, implementation `0b88833`. Added a hands-on hero and six distinct gallery photos from the approved collection with identifying details obscured. Updated ERP and LMS copy, enquiry next steps and optional workshop preferences.
