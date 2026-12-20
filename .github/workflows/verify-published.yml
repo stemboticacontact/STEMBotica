@@ -1,0 +1,70 @@
+name: Check published course catalogue
+on:
+  push:
+    branches: [ui/course-directory]
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - name: Install browser driver
+        run: npm install --prefix "$RUNNER_TEMP/check" --no-audit --ignore-scripts playwright-core@1.55.0
+      - name: Wait for new Pages release
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsSL "https://stemboticacontact.github.io/STEMBotica/courses/?release=$GITHUB_RUN_ID-$i" > "$RUNNER_TEMP/home" || true
+            if grep -q 'Explore Our Courses' "$RUNNER_TEMP/home"; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - name: Verify public desktop and mobile interactions in Chrome
+        run: |
+          cd "$RUNNER_TEMP/check"
+          node <<'JS'
+          const {chromium}=require("playwright-core");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const b=await chromium.launch({channel:"chrome"});
+            const url='https://stemboticacontact.github.io/STEMBotica/courses/';
+            for(const width of [1440,768,390]){
+              const p=await b.newPage({viewport:{width,height:860},reducedMotion:"reduce"});
+              const errors=[];
+              p.on("pageerror",e=>errors.push(e.message));
+              await p.goto(url+"?published="+Date.now(),{waitUntil:"networkidle"});
+              assert.equal(await p.locator('main h1').count(),1);
+              const cards=p.locator("main article");
+              const check=async n=>{
+                await p.waitForFunction(n=>document.querySelectorAll("main article").length===n,n);
+                assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+              };
+              await check(6);
+              assert.equal(await p.locator("main h1").innerText(),"Explore Our Courses");
+              const button=name=>p.getByRole("button",{name,exact:true});
+              await button("Arduino").click();
+              await check(2);
+              await button("Robotics").click();
+              await check(1);
+              await p.getByLabel("Sort by",{exact:true}).selectOption("newest");
+              await button("Filters").click();
+              await p.getByRole("combobox",{name:"Hardware"}).selectOption("optional");
+              await p.waitForURL(/hardware=optional/);
+              await cards.getByText("View Course",{exact:true}).click();
+              await p.waitForURL("**/courses/intro-to-robotics/");
+              await p.goBack({waitUntil:"networkidle"});
+              await check(1);
+              assert.equal(await p.getByLabel("Sort by",{exact:true}).inputValue(),"newest");
+              await button("Clear all filters").click();
+              await check(6);
+              await p.getByRole("searchbox",{name:"Search courses"}).fill("python");
+              await check(1);
+              await cards.getByText("Free Lesson",{exact:true}).click();
+              await p.waitForURL("**/#free-lesson");
+              await p.locator("#free-lesson").waitFor();
+              assert.deepEqual(errors,[]);
+              console.log("Passed",width);
+              await p.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
