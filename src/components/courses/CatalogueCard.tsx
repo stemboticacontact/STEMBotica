@@ -5,15 +5,12 @@ import { ArrowRight, CircuitBoard, Component, Laptop, Play } from "lucide-react"
 import type { PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { formatINR } from "@/lib/format";
+import { hardwareLabels } from "@/lib/products";
 import { siteStyles } from "@/lib/siteStyles";
 
-export const hardwareLabels = {
-  none: "No Hardware Needed",
-  optional: "Hardware Optional",
-  required: "Hardware Required",
-};
+export { hardwareLabels };
 
-const hardwareIcons = { none: Laptop, optional: Component, required: CircuitBoard };
+export const hardwareIcons = { none: Laptop, optional: Component, required: CircuitBoard };
 
 type Props = {
   catalogueQuery: string;
@@ -34,7 +31,7 @@ export function CatalogueCard({ course, catalogueQuery, horizontal, wishlistActi
     count != null && `${count} ${count === 1 ? "project" : "projects"}`,
   ].filter(Boolean);
   const action =
-    "flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-1 text-center text-xs min-[360px]:text-sm font-semibold transition-colors";
+    "flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1 text-center text-xs min-[420px]:text-sm sm:text-xs md:text-sm lg:text-xs xl:text-sm font-semibold transition-colors";
   return (
     <article
       className={`${siteStyles.card} flex flex-col overflow-hidden text-[#183D35] transition-shadow hover:shadow-md ${horizontal ? "md:grid md:grid-cols-2 md:items-center" : ""}`}
@@ -74,12 +71,12 @@ export function CatalogueCard({ course, catalogueQuery, horizontal, wishlistActi
               <p className="font-semibold">Course {formatINR(course.publishedPrice)}</p>
             )}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-[1.2fr_1fr] gap-2">
             <Link
-              href={href + "#free-lesson"}
+              href={href + "#overview"}
               className={action + " text-brand-green border border-[#aec5ba] hover:bg-[#EAF0E9]"}
             >
-              <Play size={14} aria-hidden /> Free Lesson
+              <Play size={14} aria-hidden /> Course Overview
             </Link>
             {continueAction ?? (
               <Link href={href} className={action + " bg-[#ff7b21] text-[#182c26] hover:bg-[#ff923f]"}>

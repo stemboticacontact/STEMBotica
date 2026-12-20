@@ -1,7 +1,7 @@
 export type Hardware = "none" | "optional" | "required";
 export const hardwareLabels = {
-  none: "No Kit Required",
-  optional: "Kit Optional",
+  none: "No Hardware Needed",
+  optional: "Hardware Optional",
   required: "Hardware Required",
 };
 type Status = "published" | "archived" | "draft" | "under review";

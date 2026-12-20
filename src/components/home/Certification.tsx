@@ -10,7 +10,7 @@ import { siteConfig } from "@/data/site";
 import { release } from "@/data/release";
 import { homeSection } from "./sectionStyles";
 
-function Certificate() {
+export function Certificate({ course = sample.course }: { course?: string }) {
   return (
     <div className="relative isolate overflow-hidden rounded-lg bg-[#fffdf6] p-2.5 text-center text-brand-primary shadow-xl @container sm:p-4">
       <div className="border-2 border-brand-primary p-4 outline outline-offset-2 outline-[#c57b37] sm:p-6">
@@ -37,7 +37,7 @@ function Certificate() {
         <p className="text-sm">Presented to</p>
         <p className="my-1 font-serif text-[clamp(1.6rem,7cqw,3rem)] italic">{sample.learner}</p>
         <p className="text-sm">for completing</p>
-        <p className="mt-1 font-semibold">{sample.course}</p>
+        <p className="mt-1 font-semibold">{course}</p>
         <div className="mt-7 flex flex-wrap items-end justify-between gap-3 text-left text-xs">
           <p>
             <strong className="text-[#984619]">SAMPLE</strong> · {sample.date}
@@ -78,7 +78,7 @@ export function Certification() {
           </ol>
           <p className="mb-5 text-sm text-slate-100">
             {!release.certificates &&
-              "This sample is illustrative. Certificates aren’t issued for free introductions or challenges. "}
+              "This sample is illustrative. Certificates aren’t issued for course overviews or challenges. "}
             Complete all required activities and module checks, then score at least 70% on the final assessment. You can retry. Equivalent virtual and physical practicals count equally. Buying a kit is never a condition.
           </p>
           <Button

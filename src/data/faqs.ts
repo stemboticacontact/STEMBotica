@@ -3,7 +3,7 @@ export const homeFaqsData = [
     id: "faq-1",
     question: "Which course should I start with?",
     answer:
-      "If you are new to STEM, start with a beginner-friendly course that matches your interests. Explore the learning roadmap, check the course requirements and try a free lesson before choosing your course.",
+      "If you are new to STEM, start with a beginner-friendly course that matches your interests. Explore the learning roadmap, check the course requirements and watch the course overview before choosing your course.",
   },
   {
     id: "faq-2",
@@ -13,15 +13,15 @@ export const homeFaqsData = [
   },
   {
     id: "faq-3",
-    question: "Can I try a lesson before enrolling?",
+    question: "Can I explore a course before enrolling?",
     answer:
-      "Yes. You can explore the available free introductory lessons to experience our teaching approach and understand what you will learn before enrolling.",
+      "Yes. Watch the course overview without signing in, explore the projects and curriculum, and check what you’ll need. You can also try the STEM Challenge on our homepage.",
   },
   {
     id: "faq-4",
     question: "Can I complete a course without purchasing a hardware kit?",
     answer:
-      "Yes, where virtual practicals meet the course requirements. Try the light or rover simulation without any equipment. Check the course page for projects that require physical hardware. You can use your own compatible parts or a matching kit.",
+      "Yes, where virtual practicals meet the course requirements. The light and rover projects support virtual practice. Check the course page for projects that require physical hardware. You can use your own compatible parts or a matching kit.",
   },
   {
     id: "faq-5",

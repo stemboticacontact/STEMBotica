@@ -23,10 +23,10 @@ export async function generateMetadata({
   }
   return {
     title: course.title,
-    description: course.shortDescription,
+    description: `Watch the course overview for ${course.title}. ${course.shortDescription}`,
     openGraph: {
       title: `${course.title} | STEMBotica Learn`,
-      description: course.shortDescription,
+      description: `Watch the course overview for ${course.title}. ${course.shortDescription}`,
       url: `${siteConfig.subdomainUrl}/courses/${course.slug}/`,
     },
   };

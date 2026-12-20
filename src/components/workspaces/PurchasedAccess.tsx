@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { catalogue, guides, type PublicCourse } from "@/data/catalogue";
 import { Recommendations } from "@/components/kits/KitBundleCard";
-import { useLearning } from "@/lib/useLearning";
 import { previewEnrolments, readOrders, saveOrder, type PreviewOrder } from "@/lib/preview-orders";
 
 export function PurchasedAccess({ school }: { school: boolean }) {
@@ -118,20 +117,16 @@ export function PurchasedAccess({ school }: { school: boolean }) {
 }
 
 function Learning({ course, ordered }: { course: PublicCourse; ordered: boolean }) {
-  const { percent, modules } = useLearning(course.slug);
   return (
     <div className="space-y-2">
       <h3 className="font-semibold">
         {course.title} · {course.hardwareRequirement}
       </h3>
-      <p>
-        Progress · {percent}% · {modules} module checks completed
-      </p>
       <Link
         className="inline-block py-2 font-semibold text-brand-green underline"
-        href={`/courses/${course.slug}/?practice=1`}
+        href={`/courses/${course.slug}/#overview`}
       >
-        Continue Learning
+        Course Overview
       </Link>
       {course.requiredComponents.length > 0 && (
         <details>

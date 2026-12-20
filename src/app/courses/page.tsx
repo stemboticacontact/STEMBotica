@@ -8,7 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 export const metadata: Metadata = {
   title: "Courses Catalogue",
   description:
-    "Explore project-based online courses in Robotics, IoT, Arduino, Python Coding, and AI. Filter by topic, difficulty, and project hardware requirements.",
+    "Explore project-based online courses in Robotics, IoT, Arduino, Python Coding, and AI. Watch course overviews and filter by topic, difficulty and hardware requirements.",
 };
 
 export default function CoursesPage() {
