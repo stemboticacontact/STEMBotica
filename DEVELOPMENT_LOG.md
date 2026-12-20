@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · SCHOOL-PROGRAMMES · Codex Cloud
+
+- `feat/school-programmes` from `e1d8fcb`, implementation `dd7f12b`. Replaced the public school page with programme information, six publication-approved workshop photos cropped to exclude identifying school details, a keyboard-accessible gallery, demo links and an editable WhatsApp enquiry draft. No backend submissions or account changes.
+- Passed lint, TypeScript, Pages build, 18 tests, link scan of 35 exported pages and smoke checks across 13 routes. Verified gallery, form validation, multi-selection and draft destination without sending at 320, 390, 768, 1024 and 1440 px. Axe checks on main content and open gallery at 320 and 1440 reported no violations.
+- [PR #46](https://github.com/stemboticacontact/STEMBotica/pull/46) tracks merge and Pages deployment with [live browser verification](https://github.com/stemboticacontact/STEMBotica/actions/runs/50607780681).
+
 ## 2026-12-20 · KITS-BUNDLES · Codex Cloud
 
 - `feat/stem-kits` from `e243808`, implementation `deabf8d`. Four existing kits, responsive catalogue, product details, reciprocal course links, explicit optional bundles and public QR guides. No new products or price claims. Ordering and delivery remain gated pending verified data and services.

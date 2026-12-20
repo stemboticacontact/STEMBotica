@@ -6,6 +6,10 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### School page
+
+After building, serve the export under the Pages base path. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_schools.py http://127.0.0.1:8765/STEMBotica/` with Playwright installed, adjusting the browser path and server port as needed. Repeat against the published base URL. The test decodes gallery images, checks keyboard controls, validates the form and inspects the draft link without contacting WhatsApp.
+
 ### Kit ordering and guides
 
 - Keep pricing, shipping and kit ordering disabled on static Pages. Configure approved price, availability and purchase permissions per product. Bundles additionally require authentication and paid enrolment. Configure only approved pair discounts in `offers` in `src/lib/preview-cart.ts`. Never use sandbox prices for sales.
