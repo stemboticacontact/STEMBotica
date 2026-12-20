@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-20
+
+- Explore courses by topic, difficulty and hardware needs. Search and sorting stay in place when you return from a course. The layout adapts to the number of matches.
+
 ## 2026-12-19
 
 - Featured the Smart Street Light on its own and simplified the FAQ heading.

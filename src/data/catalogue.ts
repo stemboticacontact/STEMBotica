@@ -4,6 +4,9 @@ import { kitsData } from "./kits";
 import { release, type Publication } from "./release";
 
 interface Lesson {
+  listedOn: string;
+  additionalCategories?: CourseItem["category"][];
+  fullCourse?: { duration?: string; projectCount?: number; certificateEligible?: boolean };
   publicationStatus: Publication;
   featuredOrder: number;
   featured: boolean;
@@ -47,7 +50,9 @@ const intro = {
 const lessons: Record<string, Lesson> = {
   "course-arduino-ldr": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
+    additionalCategories: ["STEM Basics"],
     featuredOrder: 1,
     learningStages: ["Foundation", "Creator"],
     compatibleKitIds: ["kit-arduino-starter"],
@@ -72,7 +77,9 @@ const lessons: Record<string, Lesson> = {
   },
   "course-intro-robotics": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
+    additionalCategories: ["Arduino"],
     featuredOrder: 2,
     learningStages: ["Explorer", "Creator"],
     compatibleKitIds: ["kit-2wd-rover"],
@@ -96,6 +103,7 @@ const lessons: Record<string, Lesson> = {
   },
   "course-coding-python": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
     featuredOrder: 3,
     compatibleKitIds: [],
@@ -111,6 +119,7 @@ const lessons: Record<string, Lesson> = {
   },
   "course-rgb-pwm": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
     featuredOrder: 4,
     learningStages: ["Explorer"],
@@ -136,6 +145,7 @@ const lessons: Record<string, Lesson> = {
   },
   "course-iot-beginners": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
     featuredOrder: 5,
     learningStages: ["Creator"],
@@ -161,6 +171,7 @@ const lessons: Record<string, Lesson> = {
   },
   "course-ai-basics": {
     ...intro,
+    listedOn: "2026-12-18",
     publicationStatus: "published",
     featuredOrder: 6,
     compatibleKitIds: [],

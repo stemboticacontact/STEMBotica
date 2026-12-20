@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| COURSE-DIRECTORY | Implemented | Responsive catalogue, URL filters and sort. Track Pages and live verification in [PR #41](https://github.com/stemboticacontact/STEMBotica/pull/41). Await approval before displaying full-course details or prices. | ui/course-directory / Codex Cloud |
 | HOME-LIGHT | Implemented | Focus Experience STEM in Action on Smart Street Light and simplify the FAQ heading. See [PR #40](https://github.com/stemboticacontact/STEMBotica/pull/40) for release status. | ui/homepage-street-light / Codex Cloud |
 | HOME-ACTION | Implemented | Compact, independent homepage demonstrations. Deployment and live verification in [PR #39](https://github.com/stemboticacontact/STEMBotica/pull/39). | ui/stem-in-action / Codex Cloud |
 | LEARN-KITS | Implemented | Three independent activities, six project classifications, four kit guides, practical routes and separate preview orders. Release checks and deployment in [PR #38](https://github.com/stemboticacontact/STEMBotica/pull/38). | feat/challenges-and-kit-guides / Codex Cloud |

@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · COURSE-DIRECTORY · Codex Cloud
+
+- Based ui/course-directory on 00b2dfa. Commit 4719bc8 adds dedicated responsive catalogue cards, published categories, URL-backed filters and sorting. All six introductions were published together in 19891a8. No full-course totals, prices or certificates were approved.
+- Passed lint, TypeScript, 13 logic tests, Pages build, internal link scan and browser checks from 320 to 1440 px including search, category intersections, sorting, reload, Back, free lessons and course navigation. Axe flagged the existing orange header wordmark contrast. Branding remains unchanged.
+- [PR #41](https://github.com/stemboticacontact/STEMBotica/pull/41) tracks deployment and [live checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50583867196). The temporary verifier is excluded from the final diff.
+
 ## 2026-12-19 · HOME-LIGHT · Codex Cloud
 
 - Based ui/homepage-street-light on 6fbb0f5. Commit 8a14b9f presents only Smart Street Light, preserves the hidden activity code and progress, and removes the FAQ eyebrow.
