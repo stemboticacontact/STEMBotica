@@ -8,7 +8,10 @@ import { release } from "@/data/release";
 import { siteStyles } from "@/lib/siteStyles";
 import { CatalogueCard, hardwareLabels } from "./CatalogueCard";
 
-const topics = (c: PublicCourse) => [c.category, ...(c.additionalCategories ?? [])];
+const categoryOrder = ["Coding", "Electronics", "Robotics", "AI", "IoT", "STEM Basics"];
+const topic = (name: string) => (name === "Arduino" ? "Electronics" : name);
+const topics = (c: PublicCourse) => [c.category, ...(c.additionalCategories ?? [])].map(topic);
+import { catalogueKeys, filterKeys } from "./catalogueKeys";
 const control = "min-h-11 rounded-xl border border-[#cedbd3] bg-white px-3 text-sm text-[#183D35]";
 const prices = { "under-1000": "Under ₹1,000", "1000-1500": "₹1,000 – ₹1,500", "over-1500": "Over ₹1,500" };
 
@@ -19,11 +22,15 @@ export function CoursesCatalogClient({ courses }: { courses: PublicCourse[] }) {
 
 export function CatalogueView({ courses, query }: { courses: PublicCourse[]; query: string }) {
   const [open, setOpen] = useState(false);
-  const categories = Array.from(new Set(courses.flatMap(topics)));
+  const available = new Set(courses.flatMap(topics));
+  const categories = categoryOrder.filter((name) => available.has(name));
+  const dated = new Set(courses.map((c) => c.listedOn).filter(Boolean)).size > 1;
   const levels = Array.from(new Set(courses.map((c) => c.level)));
   const hardware = Array.from(new Set(courses.map((c) => c.hardware)));
   const priced = release.pricing && courses.some((c) => c.publishedPrice != null);
   const params = new URLSearchParams(query);
+  if (params.get("category") === "Arduino") params.set("category", "Electronics");
+  const catalogueQuery = catalogueKeys(params);
   const multiple = courses.length > 1;
   function selected(key: string, options: string[]) {
     const value = params.get(key) ?? "";
@@ -37,14 +44,13 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
     "stage",
     courses.flatMap((c) => c.learningStages),
   );
-  const sort = selected("sort", priced ? ["newest", "asc", "desc"] : ["newest"]);
+  const sort = selected("sort", [...(dated ? ["newest"] : []), ...(priced ? ["asc", "desc"] : [])]);
   const search = multiple ? (params.get("q") ?? "") : "";
   const count = [level, kit, price].filter(Boolean).length;
   function update(key?: string, value?: string) {
     const url = new URL(window.location.href);
     if (!key) {
-      for (const name of ["category", "level", "hardware", "price", "stage", "sort", "q"])
-        url.searchParams.delete(name);
+      for (const name of filterKeys) url.searchParams.delete(name);
     } else if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
     window.history.replaceState(null, "", url);
@@ -65,7 +71,9 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
     }
     return (
       relevance(c, search) ||
-      c.additionalCategories?.some((t) => t.toLowerCase().includes(search.trim().toLowerCase()))
+      [...topics(c), ...(c.additionalCategories ?? [])].some((t) =>
+        t.toLowerCase().includes(search.trim().toLowerCase()),
+      )
     );
   });
   if (sort === "newest")
@@ -128,21 +136,23 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
                 <SlidersHorizontal size={16} aria-hidden />
                 Filters{count > 0 && ` (${count})`}
               </button>
-              <select
-                aria-label="Sort by"
-                value={sort}
-                onChange={(e) => update("sort", e.target.value)}
-                className={control}
-              >
-                <option value="">Featured</option>
-                <option value="newest">Newest</option>
-                {priced && (
-                  <>
-                    <option value="asc">Price ↑</option>
-                    <option value="desc">Price ↓</option>
-                  </>
-                )}
-              </select>
+              {(priced || dated) && (
+                <select
+                  aria-label="Sort by"
+                  value={sort}
+                  onChange={(e) => update("sort", e.target.value)}
+                  className={control}
+                >
+                  <option value="">Featured</option>
+                  {dated && <option value="newest">Newest</option>}
+                  {priced && (
+                    <>
+                      <option value="asc">Price ↑</option>
+                      <option value="desc">Price ↓</option>
+                    </>
+                  )}
+                </select>
+              )}
             </div>
           </div>
           <div hidden={!open} id="catalogue-options">
@@ -210,7 +220,12 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
           className={`grid gap-5 ${results.length === 1 ? "" : results.length === 2 ? "mx-auto max-w-4xl sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}
         >
           {results.map((c) => (
-            <CatalogueCard key={c.id} course={c} horizontal={results.length === 1} />
+            <CatalogueCard
+              catalogueQuery={catalogueQuery}
+              key={c.id}
+              course={c}
+              horizontal={results.length === 1}
+            />
           ))}
         </div>
       )}

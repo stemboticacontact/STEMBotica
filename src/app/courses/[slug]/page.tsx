@@ -3,7 +3,7 @@ import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { catalogue } from "@/data/catalogue";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { CourseBreadcrumb } from "@/components/courses/CourseBreadcrumb";
 import { Introduction } from "@/components/courses/Introduction";
 import { CourseJsonLd } from "@/components/courses/CourseJsonLd";
 
@@ -48,12 +48,7 @@ export default async function CourseDetailPage({
     <>
       <CourseJsonLd course={course} />
       <div className={`${siteStyles.container} pt-6`}>
-        <Breadcrumb
-          items={[
-            { label: "Courses", href: "/courses" },
-            { label: course.title },
-          ]}
-        />
+        <CourseBreadcrumb title={course.title} />
       </div>
       <Introduction course={course} />
     </>

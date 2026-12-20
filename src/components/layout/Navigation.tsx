@@ -80,7 +80,7 @@ export function Navigation({ close }: { close?: () => void }) {
     >
       {siteConfig.navLinks.map(({ key, href }) => {
         const active = pathname === href || pathname.startsWith(href + "/");
-        const style = `flex min-h-11 w-full items-center justify-between gap-1 rounded-xl px-2 xl:px-3 text-sm font-medium hover:bg-slate-100 ${active ? "bg-brand-primary-light text-brand-primary" : "text-slate-700"}`;
+        const style = `flex min-h-11 ${close ? "w-full" : "whitespace-nowrap"} items-center justify-between gap-1 rounded-xl px-2 xl:px-3 text-sm font-medium hover:bg-slate-100 ${active ? "bg-brand-primary-light text-brand-primary" : "text-slate-700"}`;
         if (!groups[key])
           return (
             <Link
