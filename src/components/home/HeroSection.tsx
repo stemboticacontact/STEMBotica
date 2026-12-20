@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { freeLesson } from "@/data/catalogue";
 import { hero } from "@/data/home";
 
 import Image from "next/image";
@@ -44,16 +43,14 @@ export function HeroSection() {
               {hero.explore}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
-            {freeLesson && (
-              <Button
-                href={`/courses/${freeLesson.slug}/#free-lesson`}
-                variant="ghost"
-                size="lg"
-                className="border border-white/60 bg-white !text-brand-primary hover:bg-[#ebf5ed] focus-visible:outline-white"
-              >
-                {hero.tryLesson}
-              </Button>
-            )}
+            <Button
+              href="#challenge"
+              variant="ghost"
+              size="lg"
+              className="border border-white/60 bg-white !text-brand-primary hover:bg-[#ebf5ed] focus-visible:outline-white"
+            >
+              {hero.challenge}
+            </Button>
           </div>
 
           <ul className="mt-6 grid gap-x-4 gap-y-2 text-xs text-[#edf5ef] sm:grid-cols-2 sm:text-sm">

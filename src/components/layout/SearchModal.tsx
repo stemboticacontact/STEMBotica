@@ -8,8 +8,8 @@ function results(query: string) {
   const q = query.trim().toLowerCase();
   const courses = catalogue.map((c) => ({
     label: c.title,
-    type: "Free lesson · "+c.hardwareRequirement,
-    href: `/courses/${c.slug}/${q.includes("free") ? "#free-lesson" : ""}`,
+    type: "Course · "+c.hardwareRequirement,
+    href: `/courses/${c.slug}/${q.includes("overview") ? "#overview" : ""}`,
     score: relevance(c, q),
   }));
   const kits = guides.map((k) => {
@@ -21,7 +21,7 @@ function results(query: string) {
       label: k.name,
       type: "Kit · Component guide",
       href: `/kits/${k.slug}`,
-      score: matches ? 102 : !q.includes("free") ? Math.max(0,...related.map(c=>relevance(c,q)))/2 : 0,
+      score: matches ? 102 : !q.includes("overview") ? Math.max(0,...related.map(c=>relevance(c,q)))/2 : 0,
     };
   });
   return [...courses, ...kits].filter((r) => r.score).sort((a, b) => b.score - a.score);

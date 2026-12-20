@@ -17,7 +17,7 @@ export function FeaturedCourses() {
             <p className={`${homeSection.eyebrow} text-[#B84B0B]`}>Project-Based Curriculum</p>
             <h2 className={`mt-1 ${homeSection.heading} text-slate-900`}>Featured Courses</h2>
             <p className={`${homeSection.intro} max-w-2xl text-slate-600`}>
-              Choose a project that interests you and try a free introductory lesson. No kit needed to start.
+              Choose a project that interests you and watch the course overview. No kit needed to explore.
             </p>
           </div>
           <Link

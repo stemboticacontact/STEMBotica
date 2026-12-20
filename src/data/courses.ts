@@ -1,3 +1,6 @@
+import { identities } from "./courseIdentity";
+import { samplePrices } from "./previewPrices";
+
 /**
  * PLACEHOLDER DATA — Sample courses for STEMBotica (learn.stembotica.co.in).
  * All prices, ratings, student counts, trainer details, and lesson durations
@@ -64,25 +67,20 @@ export interface CourseItem {
 
 export const coursesData: CourseItem[] = [
   {
-    id: "course-arduino-ldr",
-    slug: "arduino-basics-smart-street-light",
-    title: "Smart Street Light with Arduino",
+    ...identities["course-arduino-ldr"],
     shortDescription:
       "Start electronics and C++ coding from zero by building an automatic day/night street light using an Arduino Uno and LDR sensor.",
     fullSummary:
       "Designed for first-time builders, this guided project course takes students from understanding breadboards and LEDs to programming an Arduino Uno with Light Dependent Resistors (LDR). Students can test the introductory sensor rule in the built-in simulation and use compatible parts for hardware exercises.",
-    category: "Arduino",
-    level: "Beginner",
     duration: "4 Weeks (12 Lessons)",
     projectCount: 4,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 999,
+    priceCourseOnly: samplePrices["course-arduino-ldr"],
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 42,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#183D35] to-[#A8C6B0]",
-    thumbnailLabel: "Arduino + LDR Circuit",
     projectsBuilt: [
       "Blinking Traffic Signal Controller",
       "Push-Button Pedestrian Crossing Light",
@@ -156,25 +154,20 @@ export const coursesData: CourseItem[] = [
     ],
   },
   {
-    id: "course-rgb-pwm",
-    slug: "rgb-led-and-pwm-mood-lamp",
-    title: "Build an RGB Mood Lamp",
+    ...identities["course-rgb-pwm"],
     shortDescription:
       "Master colour mixing, Pulse Width Modulation (PWM), and potentiometer controls to build a custom desk mood lamp.",
     fullSummary:
       "Students explore how digital microcontrollers create smooth dimming and millions of colours using PWM. By combining RGB LEDs, potentiometers, and simple code loops, learners build a real desk lamp they can customize and gift or display.",
-    category: "STEM Basics",
-    level: "Beginner",
     duration: "3 Weeks (9 Lessons)",
     projectCount: 3,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 799,
+    priceCourseOnly: samplePrices["course-rgb-pwm"],
     ratingPlaceholder: 4.7,
     reviewCountPlaceholder: 29,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#F47719] to-[#F59E0B]",
-    thumbnailLabel: "PWM & Colour Mixing",
     projectsBuilt: [
       "Breathing Sunset Night Light",
       "3-Knob Custom Colour Mixer",
@@ -228,25 +221,20 @@ export const coursesData: CourseItem[] = [
     ],
   },
   {
-    id: "course-iot-beginners",
-    slug: "iot-for-beginners",
-    title: "Introduction to IoT",
+    ...identities["course-iot-beginners"],
     shortDescription:
       "Connect sensors to Wi-Fi with ESP8266/ESP32 and monitor room temperature or control appliances from a phone dashboard.",
     fullSummary:
       "Go beyond offline circuits! Students learn how smart homes work by connecting a Wi-Fi microcontroller to cloud dashboards, reading live temperature and humidity data, and triggering alerts safely.",
-    category: "IoT",
-    level: "Intermediate",
     duration: "6 Weeks (16 Lessons)",
     projectCount: 4,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 1499,
+    priceCourseOnly: samplePrices["course-iot-beginners"],
     ratingPlaceholder: 4.9,
     reviewCountPlaceholder: 36,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#102D27] to-[#246447]",
-    thumbnailLabel: "Wi-Fi Smart Home IoT",
     projectsBuilt: [
       "Wi-Fi LED Control Dashboard",
       "Live Room Temperature & Humidity Monitor",
@@ -301,25 +289,20 @@ export const coursesData: CourseItem[] = [
     ],
   },
   {
-    id: "course-intro-robotics",
-    slug: "intro-to-robotics",
-    title: "Introduction to Robotics",
+    ...identities["course-intro-robotics"],
     shortDescription:
       "Assemble a 2WD robot chassis, wire motor drivers and ultrasonic sensors, and program an obstacle-avoiding rover.",
     fullSummary:
       "Every student dreams of building a moving robot! In this hands-on course, learners understand DC gear motors, L298N motor drivers, ultrasonic distance sensing, and autonomous navigation logic to build their own Obstacle-Avoiding Robot.",
-    category: "Robotics",
-    level: "Intermediate",
     duration: "6 Weeks (15 Lessons)",
     projectCount: 3,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 1499,
+    priceCourseOnly: samplePrices["course-intro-robotics"],
     ratingPlaceholder: 4.9,
     reviewCountPlaceholder: 54,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#183D35] to-[#0F172A]",
-    thumbnailLabel: "2WD Obstacle Rover",
     projectsBuilt: [
       "Motor Direction & Speed Test Bench",
       "Ultrasonic Distance Radar Alarm",
@@ -373,25 +356,20 @@ export const coursesData: CourseItem[] = [
     ],
   },
   {
-    id: "course-coding-python",
-    slug: "coding-for-kids-with-python",
-    title: "Python Programming for Beginners",
+    ...identities["course-coding-python"],
     shortDescription:
       "Learn Python programming from scratch by building interactive quizzes, math helpers, and mini terminal/turtle games.",
     fullSummary:
       "No hardware needed! Students build strong computational thinking with Python — variables, loops, conditionals, functions, and Turtle graphics — through playful mini-projects that prepare them for school computer science and future AI courses.",
-    category: "Coding",
-    level: "Beginner",
     duration: "5 Weeks (15 Lessons)",
     projectCount: 5,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 999,
+    priceCourseOnly: samplePrices["course-coding-python"],
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 38,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#246447] to-[#A8C6B0]",
-    thumbnailLabel: "Python Mini-Projects",
     projectsBuilt: [
       "Interactive Quiz Game with Score Tracker",
       "Smart Unit & Marks Percentage Calculator",
@@ -447,25 +425,20 @@ export const coursesData: CourseItem[] = [
     ],
   },
   {
-    id: "course-ai-basics",
-    slug: "ai-basics-for-students",
-    title: "AI Fundamentals",
+    ...identities["course-ai-basics"],
     shortDescription:
       "Understand how Machine Learning, image classifiers, and responsible AI work by training your own beginner models.",
     fullSummary:
       "Demystifies Artificial Intelligence for school students. Rather than passively using AI apps, students train visual & sound classifiers, test bias and edge cases, and build a mini smart-sorting project.",
-    category: "AI",
-    level: "Advanced",
     duration: "5 Weeks (14 Lessons)",
     projectCount: 3,
     teachingLanguage: "Hinglish",
-    priceCourseOnly: 1299,
+    priceCourseOnly: samplePrices["course-ai-basics"],
     ratingPlaceholder: 4.8,
     reviewCountPlaceholder: 24,
     enrolledLabelPlaceholder: "Sample cohort [Add real count]",
     featured: true,
     thumbnailBg: "from-[#183D35] to-[#6366F1]",
-    thumbnailLabel: "Machine Learning Lab",
     projectsBuilt: [
       "Teachable Webcam Rock-Paper-Scissors Classifier",
       "Waste vs Recyclable Image Sorter",

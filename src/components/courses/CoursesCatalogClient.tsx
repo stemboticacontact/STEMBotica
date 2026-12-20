@@ -6,12 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { relevance, type PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { siteStyles } from "@/lib/siteStyles";
+import { catalogueKeys, filterKeys } from "./catalogueKeys";
 import { CatalogueCard, hardwareLabels } from "./CatalogueCard";
 
 const categoryOrder = ["Coding", "Electronics", "Robotics", "AI", "IoT", "STEM Basics"];
 const topic = (name: string) => (name === "Arduino" ? "Electronics" : name);
 const topics = (c: PublicCourse) => [c.category, ...(c.additionalCategories ?? [])].map(topic);
-import { catalogueKeys, filterKeys } from "./catalogueKeys";
 const control = "min-h-11 rounded-xl border border-[#cedbd3] bg-white px-3 text-sm text-[#183D35]";
 const prices = { "under-1000": "Under ₹1,000", "1000-1500": "₹1,000 – ₹1,500", "over-1500": "Over ₹1,500" };
 
@@ -196,7 +196,6 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
             <p role="status">
               {results.length} {results.length === 1 ? "course" : "courses"}
               {stage && ` · ${stage}`}
-              {params.has("free") && " · Free introductory lessons"}
             </p>
             {!!(count || category || search || stage || sort) && (
               <button

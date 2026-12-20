@@ -1,7 +1,7 @@
 type EventName =
   | "home_view"
   | "explore_courses"
-  | "free_lesson"
+  | "course_overview"
   | "stage_selected"
   | "recommendation"
   | "featured_view"

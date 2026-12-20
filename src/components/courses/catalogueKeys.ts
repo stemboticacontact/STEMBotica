@@ -2,7 +2,7 @@ export const filterKeys = ["category", "level", "hardware", "price", "stage", "s
 
 export function catalogueKeys(params: Pick<URLSearchParams, "get">) {
   const filters = new URLSearchParams();
-  for (const name of [...filterKeys, "free"]) {
+  for (const name of filterKeys) {
     const value = params.get(name);
     if (value !== null) filters.set(name, value);
   }

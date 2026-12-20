@@ -23,6 +23,8 @@ with sync_playwright() as p:
         challenge=page.locator("#challenge")
         assert challenge.get_by_role("tab").count() == 0
         assert challenge.get_by_role("heading", name="Can you light up the street?").count() == 1
+        page.locator("#hero").get_by_role("link",name="Try a STEM Challenge").click()
+        page.wait_for_url("**/#challenge")
         slider = challenge.get_by_role("slider")
         challenge.get_by_text("Lamp OFF", exact=True).wait_for()
         slider.press("Home")
@@ -52,8 +54,12 @@ with sync_playwright() as p:
         assert page.get_by_role("heading",name="Introduction to Robotics").count()==1
         page.locator("article h3 a").click()
         page.wait_for_url("**/intro-to-robotics/**")
-        page.get_by_role("button",name="Hardware Practical",exact=True).click()
-        page.get_by_role("link",name="Explore Compatible Kit").click()
+        assert page.locator("#overview video").count() == 1
+        assert page.locator("main form, main input, main progress").count() == 0
+        assert page.get_by_role("link",name="Course Overview",exact=True).count() > 0
+        page.locator("#curriculum summary").first.click()
+        assert page.locator("#curriculum details[open]").count() == 1
+        page.get_by_role("link",name="View Kit",exact=True).click()
         page.wait_for_url("**/kits/2wd-obstacle-rover-kit/**")
         assert not page.get_by_role("button",name="Add kit only").count()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Kit overflow {width}"
@@ -65,7 +71,7 @@ with sync_playwright() as p:
         broken = page.evaluate("Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
         assert not broken, broken
         assert not errors, errors
-        print(f"PASS {width}px: homepage, street-light experiment, FAQ, filters, course, practicals, kit, images, no JS errors")
+        print(f"PASS {width}px: homepage, street-light experiment, FAQ, filters, course, overview, curriculum, kit, images, no JS errors")
         page.close()
     page=browser.new_page()
     routes=["","courses/","kits/","about/","for-schools/","contact/","login/","cart/","checkout/","dashboard/","legal/privacy/","legal/terms/","legal/refund/"]

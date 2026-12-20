@@ -100,13 +100,13 @@ export function CourseDetailClient({
                 controls
                 playsInline
                 preload="none"
-                aria-label={course.title + " free introduction"}
+                aria-label={course.title + " overview"}
                 className="aspect-video w-full"
                 poster={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/${course.slug}-v2.webp`}
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/videos/${course.slug}.mp4`}
               />
               <figcaption className="p-4 text-sm text-white">
-                Free course introduction · Project and module overview
+                Course overview · Project and module overview
               </figcaption>
             </figure>
             <PracticalLesson course={info} track />

@@ -22,7 +22,7 @@ export function AnalyticsPlaceholders() {
       if (link.closest("#featured article")) measure("featured_click");
       if (link.closest("#learning-pathways")) measure("recommendation");
       if (link.closest("#challenge")) measure("related_course");
-      if (link.hash === "#free-lesson") measure("free_lesson");
+      if (link.hash === "#overview") measure("course_overview");
       if (/\/courses\/?$/.test(link.pathname)) measure("explore_courses");
       if (/\/kits\/?$/.test(link.pathname)) measure("kit");
       if (/\/for-schools\/?$/.test(link.pathname)) measure("school");

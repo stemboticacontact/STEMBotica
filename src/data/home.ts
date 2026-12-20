@@ -4,7 +4,7 @@ export const hero = {
   description:
     "Explore coding, electronics, robotics and AI through guided lessons, virtual simulations and hands-on projects. Learn at your own pace.",
   explore: "Explore Courses",
-  tryLesson: "Try a Free Lesson",
+  challenge: "Try a STEM Challenge",
   benefits: [
     "Learn by doing",
     "Practise through simulations",

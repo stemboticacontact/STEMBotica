@@ -11,7 +11,7 @@ import { workspaceHref, type WorkspaceId } from "@/data/workspaces";
 import { useSandbox } from "@/lib/useSandbox";
 
 const topics: Record<string, string> = {
-  "STEM Basics": "Electronics",
+  Arduino: "Electronics",
   Coding: "Python Programming",
   AI: "Artificial Intelligence",
   IoT: "Internet of Things",
@@ -23,7 +23,7 @@ const groups: Record<string, Record<string, string[][]>> = {
       ? {
           "Learn by Topic": unique(catalogue.map((c) => c.category)).map((t) => [
             topics[t] ?? t,
-            `/courses/?category=${encodeURIComponent(t)}`,
+            `/courses/?category=${encodeURIComponent(t === "Arduino" ? "Electronics" : t)}`,
           ]),
           "Learn by Experience": unique(catalogue.map((c) => c.level)).map((l) => [
             l,
@@ -33,7 +33,7 @@ const groups: Record<string, Record<string, string[][]>> = {
       : {}),
     Explore: [
       ["All Courses", "/courses"],
-      ...(catalogue.length ? [["Free Lessons", "/courses/?free=1"]] : []),
+      ["Try a STEM Challenge", "/#challenge"],
       ["Learning Roadmap", "/#learning-pathways"],
     ],
   },

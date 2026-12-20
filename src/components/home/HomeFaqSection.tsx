@@ -1,12 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { freeLesson } from "@/data/catalogue";
 import { release } from "@/data/release";
 const links: Record<string, string[] | undefined> = {
   "faq-1": ["/#learning-pathways", "Learning Roadmap"],
   "faq-2": ["/courses", "Explore Courses"],
-  "faq-3": freeLesson ? [`/courses/${freeLesson.slug}/#free-lesson`, "Try Free Lesson"] : undefined,
+  "faq-3": ["/courses", "Explore Courses"],
   "faq-4": ["/courses", "Check Course Requirements"],
   "faq-5": ["/contact", "Contact Us"],
   "faq-later": ["/contact", "Ask about availability"],
@@ -31,7 +30,7 @@ export function HomeFaqSection() {
             {faq.answer}
             {faq.id === "faq-7" &&
               !release.certificates &&
-              " Free introductory lessons and homepage challenges do not issue certificates."}
+              " Course overviews and homepage challenges do not issue certificates."}
           </p>
           {link && (
             <Link className="mt-2 inline-block font-semibold text-brand-green underline" href={link[0]}>

@@ -1,19 +1,19 @@
 import { catalogue, guides } from "@/data/catalogue";
-import { coursesData } from "@/data/courses";
+import { samplePrices } from "@/data/previewPrices";
 import type { Kit } from "@/data/kits";
 import { availableLines, insert, mayOrder, type CartItem, type Discount } from "./products";
 
 export const offers: Discount[] = [];
 export function courseLine(slug: string): Omit<CartItem, "quantity"> | undefined {
-  const c = coursesData.find((c) => c.slug === slug);
-  if (c && catalogue.some((p) => p.id === c.id))
+  const c = catalogue.find((c) => c.slug === slug);
+  if (c && samplePrices[c.id] != null)
     return {
       id: c.id,
       slug,
       title: c.title,
       itemType: "course",
       purchaseMode: "course-only",
-      unitPrice: c.priceCourseOnly,
+      unitPrice: samplePrices[c.id],
     };
 }
 export function kitLine(k: Kit, withCourse = false): Omit<CartItem, "quantity"> | undefined {
@@ -41,7 +41,8 @@ export function restoreCart(lines: (Partial<Omit<CartItem, "purchaseMode">> & { 
       Number.isSafeInteger(line.seats) &&
       line.seats > 0
     ) {
-      const course = courseLine(c.slug)!;
+      const course = courseLine(c.slug);
+      if (!course) continue;
       result = insert(
         result,
         {
@@ -55,8 +56,10 @@ export function restoreCart(lines: (Partial<Omit<CartItem, "purchaseMode">> & { 
         q,
       );
     }
-    if (c && (line.purchaseMode === "course-only" || line.purchaseMode === "course-kit"))
-      result = insert(result, courseLine(c.slug)!);
+    if (c && (line.purchaseMode === "course-only" || line.purchaseMode === "course-kit")) {
+      const course = courseLine(c.slug);
+      if (course) result = insert(result, course);
+    }
     if (line.purchaseMode === "kit-only" || line.purchaseMode === "course-kit") {
       const kit = guides.find(
         (k) => k.id === (line.purchaseMode === "course-kit" ? c?.recommendedKitIds[0] : line.id),

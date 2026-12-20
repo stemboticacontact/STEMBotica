@@ -6,7 +6,7 @@ export function PreviewAccess({ children }: { children: React.ReactNode }) {
   if (!testing)
     return (
       <div className="space-y-4">
-        <p>Online orders are closed. You can still try a free lesson or ask about compatible kits.</p>
+        <p>Online orders are closed. You can still watch a course overview or ask about compatible kits.</p>
         <Link className="block font-semibold text-brand-green underline" href="/courses">
           Explore Courses
         </Link>
