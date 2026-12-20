@@ -95,16 +95,19 @@ export const questions = [
 export type Photo = { file: string; alt: string };
 // Use only publication-approved, school-neutral crops in public/images/schools.
 export const classroom: Photo = {
-  file: "team-circuit.webp",
-  alt: "Three students connect jumper wires to a controller and breadboard",
+  file: "workshop-led.webp",
+  alt: "A student and educator examining a working LED circuit beside a laptop",
 };
 export const workshop: Photo = {
   file: "demonstration.webp",
   alt: "An educator shows a small circuit board to students during a workshop",
 };
 export const gallery: Photo[] = [
-  { file: "breadboard-build.webp", alt: "Students wiring a breadboard together" },
-  { file: "simulation.webp", alt: "An educator demonstrating a virtual circuit on a laptop" },
+  {
+    file: "testing-led.webp",
+    alt: "Testing a blue LED on a breadboard alongside Arduino boards and jumper wires",
+  },
+  { file: "arduino-session.webp", alt: "A trainer explaining the Arduino board using a projected diagram" },
   { file: "circuit.webp", alt: "A student testing a push button on a breadboard connected to an Arduino" },
   { file: "powered-project.webp", alt: "A completed electronics project with its green indicator lit" },
   { file: "discovery.webp", alt: "Students raising their hands during a demonstration" },
