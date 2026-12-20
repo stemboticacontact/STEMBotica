@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- Explore school programmes, see workshop photos and prepare a tailored demo or service enquiry for review in WhatsApp.
 - Browse STEM kits by technology, difficulty and compatible course. Explore kit details, request a quote or scan a QR code for public setup and safety guidance.
 
 - Watch the overview on each course page, explore project goals, expand curriculum topics and check compatible equipment. The homepage now links directly to the STEM Challenge. Lessons, assessments and practical work are outside the public experience.

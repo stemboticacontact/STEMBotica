@@ -34,6 +34,12 @@
 4. Keep private assets and tutorials on an authenticated learning service. Prototype materials in courses.ts, assessments.ts and practicals.ts are public repository examples only. Do not add real restricted content to the public repository or import those examples at runtime in the storefront.
 5. Activity components live in `src/components/home/challenges/`. `Challenge.tsx` renders the homepage experiment. Preserve the versioned progress records when changing which activities appear.
 
+### School programmes
+
+Maintain school services, FAQs, timeline and photo selections in `src/app/for-schools/content.ts`. Services also populate the enquiry form. Use only publication-approved WebP photos in `public/images/schools`. Check the entire published file for school names, logos, IDs, screen details and metadata before commit, including areas outside thumbnail crops. Keep private originals off GitHub.
+
+Both workshop links preselect Demo Workshop at `#school-enquiry`. Show the draft before handing off to the official WhatsApp contact. Never claim submission or send automatically. Confirm workshop arrangements and pricing individually. Keep school accounts, seat allocation and institutional checkout outside this public page.
+
 ### Kit publishing
 
 Use `additionalCategories`, `technologies`, `gallery`, `giftOptions`, `delivery`, `returns` and `faq` on kit records as applicable. Key `quantities` by exact component name and omit unconfirmed counts. Components & Accessories remain inactive. Keep project illustrations labelled until product photos are approved. Filters derive from public records.
