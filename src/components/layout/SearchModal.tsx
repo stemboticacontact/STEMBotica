@@ -14,12 +14,12 @@ function results(query: string) {
   }));
   const kits = guides.map((k) => {
     const related = matchingCourses(k.id);
-    const matches = [k.name, ...k.contents, "hardware kit", k.category+" kit", k.description,k.project,k.productType,k.outcome].some((s) =>
+    const matches = [k.name, ...(k.additionalCategories??[]), ...(k.technologies??[]), ...k.contents, "hardware kit", k.category+" kit", k.description,k.project,k.productType,k.outcome].some((s) =>
       s.toLowerCase().includes(q),
     );
     return {
       label: k.name,
-      type: "Kit · Component guide",
+      type: "STEM Kit",
       href: `/kits/${k.slug}`,
       score: matches ? 102 : !q.includes("overview") ? Math.max(0,...related.map(c=>relevance(c,q)))/2 : 0,
     };

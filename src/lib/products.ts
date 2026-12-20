@@ -15,7 +15,8 @@ export type PhysicalProduct = {
   relatedKitIds: string[];
   purchaseIndependently: boolean;
   purchaseWithCourse: boolean;
-  stockStatus: "available" | "unavailable" | "unknown";
+  stockStatus: "available" | "unavailable" | "unknown" | "coming-soon" | "customised" | "discontinued";
+  productType?: string;
   shippingAvailability: boolean;
 };
 export type CourseLinks = {
@@ -85,7 +86,8 @@ export function mayOrder(kit: PhysicalProduct, withCourse: boolean, preview = fa
   return (
     kit.publicationStatus === "published" &&
     (withCourse ? kit.purchaseWithCourse : kit.purchaseIndependently) &&
-    kit.stockStatus !== "unavailable" &&
+    kit.productType !== "Components & Accessories" &&
+    (kit.stockStatus === "available" || (preview && kit.stockStatus === "unknown")) &&
     (preview || (kit.stockStatus === "available" && kit.shippingAvailability && kit.publishedPrice != null))
   );
 }
@@ -130,6 +132,38 @@ export function totals(items: CartItem[], offers: Discount[] = []) {
     }
   }
   return { subtotal: subtotal - savings, savings, shipping: items.some((i) => i.itemType === "kit") };
+}
+// Bundles are quoted only after an explicit pairing. No cart mutation or entitlement.
+export function bundleQuote(course: CourseLinks, kit: PhysicalProduct, offers: Discount[] = []) {
+  if (
+    course.publicationStatus !== "published" ||
+    course.publishedPrice == null ||
+    kit.publishedPrice == null ||
+    !mayOrder(kit, true) ||
+    ![...course.compatibleKitIds, ...course.expansionKitIds].includes(kit.id)
+  )
+    return null;
+  const lines: CartItem[] = [
+    {
+      id: course.id,
+      itemType: "course",
+      purchaseMode: "course-only",
+      slug: "",
+      title: "",
+      quantity: 1,
+      unitPrice: course.publishedPrice,
+    },
+    {
+      id: kit.id,
+      itemType: "kit",
+      purchaseMode: "kit-only",
+      slug: kit.slug,
+      title: kit.name,
+      quantity: 1,
+      unitPrice: kit.publishedPrice,
+    },
+  ];
+  return totals(lines, offers);
 }
 export function enrolledSlugs(items: CartItem[]) {
   return new Set(items.filter((i) => i.purchaseMode === "course-only").map((i) => i.slug));

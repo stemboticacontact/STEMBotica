@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChartNoAxesColumn, Check, ChevronDown, LockKeyhole, Play } from "lucide-react";
-import { catalogue, recommended, type PublicCourse } from "@/data/catalogue";
+import { catalogue, guides, type PublicCourse } from "@/data/catalogue";
 import { outlines } from "@/data/courseOutlines";
 import { homeFaqsData } from "@/data/faqs";
 import { release } from "@/data/release";
@@ -10,6 +10,8 @@ import { formatINR } from "@/lib/format";
 import { siteStyles } from "@/lib/siteStyles";
 import { Certificate } from "../home/Certification";
 import { CatalogueCard, hardwareLabels, hardwareIcons } from "./CatalogueCard";
+import { BundlePicker } from "@/components/kits/KitControls";
+import { Dependencies } from "@/components/kits/KitBundleCard";
 import { CourseAccess, KitPurchase } from "./CourseAccess";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -23,7 +25,10 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
   const info = outlines[c.id];
   const full = c.fullCourse;
   const months = c.accessMonths ?? 12;
-  const kits = c.hardware === "none" ? [] : recommended(c);
+  const kits =
+    c.hardware === "none"
+      ? []
+      : guides.filter((k) => [...c.compatibleKitIds, ...c.expansionKitIds].includes(k.id));
   const related = (info?.related ?? []).flatMap((id) =>
     catalogue.filter((item) => item.id === id && item.id !== c.id),
   );
@@ -199,7 +204,11 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
           </section>
           {!!kits.length && (
             <section>
-              <h2 className={heading}>Recommended Course Kit</h2>
+              <h2 className={heading}>
+                {kits.length === 1 && c.recommendedKitIds.includes(kits[0].id)
+                  ? "Recommended Course Kit"
+                  : "Compatible Kits"}
+              </h2>
               <p className="mb-4 text-slate-600">
                 Use compatible parts you already own or choose a kit separately. Both learning methods are
                 included wherever available.
@@ -216,11 +225,9 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
                   <div>
                     <h3 className="font-bold">{k.name}</h3>
                     {release.pricing && k.publishedPrice != null && <p>{formatINR(k.publishedPrice)}</p>}
-                    <ul className="my-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
-                      {k.contents.map((part) => (
-                        <li key={part}>{part}</li>
-                      ))}
-                    </ul>
+                    <p className="my-3 text-sm">{k.description}</p>
+                    <Dependencies kit={k} />
+                    <BundlePicker kit={k} courseId={c.id} />
                     <div className="flex flex-wrap gap-2">
                       <Link
                         className="inline-flex min-h-11 items-center rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white hover:bg-brand-primary-dark"

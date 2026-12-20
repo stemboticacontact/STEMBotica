@@ -6,6 +6,12 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Kit ordering and guides
+
+- Keep pricing, shipping and kit ordering disabled on static Pages. Configure approved price, availability and purchase permissions per product. Bundles additionally require authentication and paid enrolment. Configure only approved pair discounts in `offers` in `src/lib/preview-cart.ts`. Never use sandbox prices for sales.
+- Integrate same-origin `GET /api/delivery/{kitId}?pin=…` returning `{serviceable: boolean}` and review pages at `/cart/kit/{kitId}` and `/checkout/kit/{kitId}` (quantity and optional gift), plus `/cart/bundle/{courseId}/{kitId}`. GET must never mutate orders. Require explicit confirmation and protected POST requests. Validate quantity, options, compatibility, price, discount, stock and delivery on the server. Grant access only for a verified paid course line, independently of shipping.
+- Check search, filters, breadcrumb restoration, gallery and course links at 320, 390, 768 and 1440 px. Decode each QR and verify the public guide loads without authentication or protected resources.
+
 ### Course access and service contract
 
 - GitHub Pages currently serves public metadata and overview videos only. In the Pages export, check the challenge link, each overview, catalogue return filters, curriculum expansion, hardware-specific sections and enquiry controls. Check that `?practice=1` and browser demo roles cannot expose learning material. Confirm exported HTML and scripts contain no assessment answers or paid resources.

@@ -34,6 +34,12 @@
 4. Keep private assets and tutorials on an authenticated learning service. Prototype materials in courses.ts, assessments.ts and practicals.ts are public repository examples only. Do not add real restricted content to the public repository or import those examples at runtime in the storefront.
 5. Activity components live in `src/components/home/challenges/`. `Challenge.tsx` renders the homepage experiment. Preserve the versioned progress records when changing which activities appear.
 
+### Kit publishing
+
+Use `additionalCategories`, `technologies`, `gallery`, `giftOptions`, `delivery`, `returns` and `faq` on kit records as applicable. Key `quantities` by exact component name and omit unconfirmed counts. Components & Accessories remain inactive. Keep project illustrations labelled until product photos are approved. Filters derive from public records.
+
+Add public orientation text by kit ID to `src/data/kitGuides.ts`. Check safety and board variants before publishing. Keep private tutorials out of these files. Downloadable QR codes use `siteConfig.subdomainUrl` and the permanent kit slug. Scan them against the deployed site before printing. Preserve these destinations after discontinuation.
+
 ## Current system and boundaries
 
 - `main` is the Next.js 15 App Router / TypeScript / Tailwind CSS static export. Course, kit, contact, and English interface content live under `src/data/`. Shared card and type sizes live in `src/lib/siteStyles.ts`.

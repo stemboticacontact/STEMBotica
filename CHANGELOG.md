@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- Browse STEM kits by technology, difficulty and compatible course. Explore kit details, request a quote or scan a QR code for public setup and safety guidance.
+
 - Watch the overview on each course page, explore project goals, expand curriculum topics and check compatible equipment. The homepage now links directly to the STEM Challenge. Lessons, assessments and practical work are outside the public experience.
 
 - Updated six course names while keeping existing links and previous names searchable. Featured Courses now uses the same hardware icons, typography and actions as the catalogue.
