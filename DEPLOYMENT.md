@@ -6,6 +6,13 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Course access and service contract
+
+- GitHub Pages currently serves public metadata and overview videos only. In the Pages export, check the challenge link, each overview, catalogue return filters, curriculum expansion, hardware-specific sections and enquiry controls. Check that `?practice=1` and browser demo roles cannot expose learning material. Confirm exported HTML and scripts contain no assessment answers or paid resources.
+- For commercial launch, provision same-origin protected services before enabling release switches. `GET /api/enrolments/{courseId}` must use an authenticated session and a private, uncached response. Supply `courseId`, `status` (enrolled), numeric `progress` from 0 to 100 and ISO `expiresAt`. A guest or missing enrolment returns 401 or 404. UI validation only determines which controls to show.
+- Implement `/learn/{courseId}/` with the same public overview as the introduction. Recheck identity, ownership and expiry on every lesson, practical, download, assessment and media request. Keep storage private. Never depend on a client flag, demo session or kit purchase. Verify expired and cross-account access is denied.
+- `/checkout/course/{id}`, `/cart/course/{id}` and `/cart/kit/{id}` are separate service destinations. GET must be safe. Confirm cart mutations with a protected POST. Authoritative pricing, availability and payment confirmation belong on the server. Never add a kit implicitly. Verify each service with test accounts before activation.
+
 The default build is `prelaunch`. Use `NEXT_PUBLIC_RELEASE_MODE=testing` only for local sandbox testing. Production needs separate approval and working services for each capability in `src/data/release.ts`. A mode change alone cannot enable payments or issue a valid certificate. Rebuild for changes to published lessons, challenge schedules and metadata. For homepage changes run `node --experimental-strip-types --test tests/*.mjs` on Node 22.6+ alongside the checks below.
 
 ## Checks before automatic merge

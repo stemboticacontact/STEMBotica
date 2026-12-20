@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| COURSE-OVERVIEW | Public UI implemented | [PR #44](https://github.com/stemboticacontact/STEMBotica/pull/44) tracks release. Await approved full lesson lists, timings, totals, certificate rules and prices. Integrate protected LMS and commerce per DEPLOYMENT.md before activation. | feat/course-overviews / Codex Cloud |
 | COURSE-TITLES | Implemented | Six display names, search aliases and shared featured cards. See [PR #43](https://github.com/stemboticacontact/STEMBotica/pull/43) for release checks. | ui/course-titles / Codex Cloud |
 | COURSE-POLISH | Implemented | Topic order, card actions and filter restoration. Track Pages and live results in [PR #42](https://github.com/stemboticacontact/STEMBotica/pull/42). | ui/catalogue-polish / Codex Cloud |
 | COURSE-DIRECTORY | Implemented | Responsive catalogue, URL filters and sort. Track Pages and live verification in [PR #41](https://github.com/stemboticacontact/STEMBotica/pull/41). Await approval before displaying full-course details or prices. | ui/course-directory / Codex Cloud |

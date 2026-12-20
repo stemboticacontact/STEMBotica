@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · COURSE-OVERVIEW · Codex Cloud
+
+- Commit 073fdae on feat/course-overviews from b1a05c0 updated the six title slides, public overview pages, challenge and course links, FAQ, search and metadata. Separated public identities from draft curricula and removed public assessment and practical entry points. No changes to slugs or IDs.
+- Passed lint, TypeScript, 15 logic tests, Pages export and a 31-page link scan. Local Chromium covered 320–1440 px, video playback, kit visibility, challenge, FAQ, search, breadcrumb filters and demo isolation. Isolated fixtures checked closed, purchasable, active, returning and expired states. Actual LMS, payments and certificate issuance remain unavailable.
+- [PR #44](https://github.com/stemboticacontact/STEMBotica/pull/44) tracks Pages deployment and [public Chrome checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50602530016). The temporary verifier is excluded from the final diff.
+
 ## 2026-12-20 · COURSE-TITLES · Codex Cloud
 
 - Based ui/course-titles on 5ce39d5. Commit 395b438 updates six display titles and supporting references, retains search aliases and reuses the catalogue card within the existing featured grid. Course IDs and routes are unchanged.

@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- Watch the overview on each course page, explore project goals, expand curriculum topics and check compatible equipment. The homepage now links directly to the STEM Challenge. Lessons, assessments and practical work are outside the public experience.
+
 - Updated six course names while keeping existing links and previous names searchable. Featured Courses now uses the same hardware icons, typography and actions as the catalogue.
 
 - Find Arduino under Electronics or by searching for Arduino. The Courses breadcrumb now restores your search and filters. Course cards have hardware icons and clearer lesson and course links. Sorting options appear when relevant.
