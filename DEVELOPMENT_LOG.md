@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · ABOUT-ROOTS · Codex Cloud
+
+- `feat/about-roots` from `3c4bef1`, implementation `ab28710`. Rebuilt the About route with five approved photos, original SVG illustrations, a five-step visual parking experiment and links to courses, school programmes, kits and Contact. Removed regional and delivery claims and the address block. Shared navigation, footer and other pages are unchanged.
+- Passed lint, TypeScript, Pages build, 18 unit tests, 35-page link scan and 13-route smoke tests. Chromium checks at 320/390/768/1024/1440 covered images, stage layout, all five buttons, slider keyboard controls, threshold equality and frequency changes. Axe checks on main content passed in Observe and Improve at 320/768/1440.
+- [PR #49](https://github.com/stemboticacontact/STEMBotica/pull/49) records deployment and [public browser verification](https://github.com/stemboticacontact/STEMBotica/actions/runs/50663458708).
+
 ## 2026-12-20 · SCHOOL-PHOTOS · Codex Cloud
 
 - `ui/school-photos` from `156f737`, implementation `bc7c98e`. Replaced the For Schools hero and first two gallery entries with approved WebP workshop images, removed identifying details and updated alt text. Kept the remaining gallery order, demo photograph and interface unchanged.
