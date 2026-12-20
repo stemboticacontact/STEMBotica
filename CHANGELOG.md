@@ -4,6 +4,7 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-20
 
+- Explore the illustrated Roots to Rockets journey and try changing obstacle distance, alert threshold and pitch in Smart Parking Alert on the About page.
 - Updated the For Schools hero and first two gallery images with higher-resolution workshop photographs.
 - See students working with electronics, browse six workshop moments and optionally include a preferred date and topic in a school demo enquiry.
 - Explore school programmes, see workshop photos and prepare a tailored demo or service enquiry for review in WhatsApp.

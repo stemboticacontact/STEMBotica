@@ -34,6 +34,10 @@
 4. Keep private assets and tutorials on an authenticated learning service. Prototype materials in courses.ts, assessments.ts and practicals.ts are public repository examples only. Do not add real restricted content to the public repository or import those examples at runtime in the storefront.
 5. Activity components live in `src/components/home/challenges/`. `Challenge.tsx` renders the homepage experiment. Preserve the versioned progress records when changing which activities appear.
 
+### About STEMBotica
+
+Keep the story, mission and learning environments in `src/app/about/page.tsx`. Use approved workshop photos with school identifiers obscured. Keep contact details in the footer and Contact page. `Journey.tsx` draws the five-stage Roots to Rockets sequence as inline SVG with a vertical mobile layout. `Parking.tsx` illustrates Smart Parking Alert using a signal-flow diagram. It models a visual buzzer warning at or below the selected distance. The sliders illustrate distance and frequency without emitting sound or needing a kit.
+
 ### School programmes
 
 Maintain school services, FAQs, timeline and photo selections in `src/app/for-schools/content.ts`. Services also populate the enquiry form. Use only publication-approved WebP photos in `public/images/schools`. Check the entire published file for school names, logos, IDs, screen details and metadata before commit, including areas outside thumbnail crops. Keep private originals off GitHub.
