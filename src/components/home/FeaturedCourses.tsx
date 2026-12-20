@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { catalogue } from "@/data/catalogue";
 import { selectFeatured, columns } from "@/data/release";
-import { CourseCard } from "@/components/courses/CourseCard";
+import { CatalogueCard } from "@/components/courses/CatalogueCard";
 
 export function FeaturedCourses() {
   const featured = selectFeatured(catalogue);
@@ -31,7 +31,7 @@ export function FeaturedCourses() {
 
         <div className={`${homeSection.grid} featured-grid ${columns(featured.length)}`}>
           {featured.map((course) => (
-            <CourseCard spotlight={featured.length === 1} key={course.id} course={course} />
+            <CatalogueCard catalogueQuery="" horizontal={featured.length === 1} key={course.id} course={course} />
           ))}
         </div>
         <Link

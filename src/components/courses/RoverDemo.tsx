@@ -3,7 +3,7 @@
 import { siteStyles } from "@/lib/siteStyles";
 import { useEffect, useState } from "react";
 
-const introduction = "In Intro to Robotics, you will build a two-wheel rover, control its motors, and use an ultrasonic sensor to detect obstacles. Try moving the obstacle closer. When the distance reaches twenty centimetres, the controller stops the motors. This example uses a simplified threshold. A real rover also needs room to brake.";
+const introduction = "In Introduction to Robotics, you will build a two-wheel rover, control its motors, and use an ultrasonic sensor to detect obstacles. Try moving the obstacle closer. When the distance reaches twenty centimetres, the controller stops the motors. This example uses a simplified threshold. A real rover also needs room to brake.";
 
 export function RoverDemo() {
   const [distance, setDistance] = useState(40);
