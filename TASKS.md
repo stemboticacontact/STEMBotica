@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| SCHOOL-WORKSHOPS | Implemented | [PR #47](https://github.com/stemboticacontact/STEMBotica/pull/47) tracks publication and live checks for the gallery, service copy and demo preferences. No further photo access needed. | refine/school-workshops / Codex Cloud |
 | SCHOOL-PROGRAMMES | Public page implemented | [PR #46](https://github.com/stemboticacontact/STEMBotica/pull/46) tracks release. Enquiries use manual WhatsApp review and sending pending a future backend. | feat/school-programmes / Codex Cloud |
 | KITS-BUNDLES | Public catalogue and guides implemented | [PR #45](https://github.com/stemboticacontact/STEMBotica/pull/45) tracks deployment and live tests. Await verified product photos, outstanding quantities, prices, inventory, delivery terms and secure commerce services before selling. | feat/stem-kits / Codex Cloud |
 | COURSE-OVERVIEW | Public UI implemented | [PR #44](https://github.com/stemboticacontact/STEMBotica/pull/44) tracks release. Await approved full lesson lists, timings, totals, certificate rules and prices. Integrate protected LMS and commerce per DEPLOYMENT.md before activation. | feat/course-overviews / Codex Cloud |
