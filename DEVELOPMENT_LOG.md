@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · COURSE-POLISH · Codex Cloud
+
+- Based ui/catalogue-polish on e3c9bac. Commit b154623 updates topics, icons, card-only course pricing, sort visibility, desktop navigation and breadcrumb query handling. The published introductions share one date and have no approved prices.
+- Passed lint, TypeScript, 13 logic tests, Pages build, internal link scan, smoke tests and browser checks from 320 to 1440 px. Verified both return paths, legacy Arduino links and button fit. Isolated fixtures covered different dates, price sorting and hidden kit costs.
+- [PR #42](https://github.com/stemboticacontact/STEMBotica/pull/42) tracks deployment and [public browser checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50584994520). No permanent workflow changes.
+
 ## 2026-12-20 · COURSE-DIRECTORY · Codex Cloud
 
 - Based ui/course-directory on 00b2dfa. Commit 4719bc8 adds dedicated responsive catalogue cards, published categories, URL-backed filters and sorting. All six introductions were published together in 19891a8. No full-course totals, prices or certificates were approved.

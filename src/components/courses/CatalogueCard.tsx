@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { recommended, type PublicCourse } from "@/data/catalogue";
+import { ArrowRight, CircuitBoard, Component, Laptop, Play } from "lucide-react";
+import type { PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { formatINR } from "@/lib/format";
 import { siteStyles } from "@/lib/siteStyles";
@@ -12,15 +13,19 @@ export const hardwareLabels = {
   required: "Hardware Required",
 };
 
+const hardwareIcons = { none: Laptop, optional: Component, required: CircuitBoard };
+
 type Props = {
+  catalogueQuery: string;
   course: PublicCourse;
   horizontal: boolean;
   wishlistAction?: ReactNode;
   continueAction?: ReactNode;
 };
 
-export function CatalogueCard({ course, horizontal, wishlistAction, continueAction }: Props) {
-  const href = `/courses/${course.slug}/`;
+export function CatalogueCard({ course, catalogueQuery, horizontal, wishlistAction, continueAction }: Props) {
+  const HardwareIcon = hardwareIcons[course.hardware];
+  const href = `/courses/${course.slug}/${catalogueQuery}`;
   const details = course.fullCourse;
   const count = details?.projectCount;
   const meta = [
@@ -29,7 +34,7 @@ export function CatalogueCard({ course, horizontal, wishlistAction, continueActi
     count != null && `${count} ${count === 1 ? "project" : "projects"}`,
   ].filter(Boolean);
   const action =
-    "flex min-h-11 items-center justify-center rounded-xl px-2 text-center text-sm font-semibold transition-colors";
+    "flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-1 text-center text-xs min-[360px]:text-sm font-semibold transition-colors";
   return (
     <article
       className={`${siteStyles.card} flex flex-col overflow-hidden text-[#183D35] transition-shadow hover:shadow-md ${horizontal ? "md:grid md:grid-cols-2 md:items-center" : ""}`}
@@ -58,34 +63,27 @@ export function CatalogueCard({ course, horizontal, wishlistAction, continueActi
         <p className={siteStyles.cardBody}>{course.shortDescription}</p>
         <div className="mt-auto pt-5">
           <div className="space-y-1 border-t border-slate-100 pt-3 text-sm">
-            <p>{hardwareLabels[course.hardware]}</p>
+            <p className="flex items-center gap-2">
+              <HardwareIcon size={16} strokeWidth={1.7} aria-hidden />
+              {hardwareLabels[course.hardware]}
+            </p>
             {release.certificates && details?.certificateEligible != null && (
               <p>{details.certificateEligible ? "Certificate available" : "No certificate"}</p>
             )}
             {release.pricing && course.publishedPrice != null && (
               <p className="font-semibold">Course {formatINR(course.publishedPrice)}</p>
             )}
-            {release.pricing &&
-              course.hardware === "optional" &&
-              recommended(course).map(
-                (k) =>
-                  k.publishedPrice != null && (
-                    <p key={k.id}>
-                      Optional {k.name} · {formatINR(k.publishedPrice)}
-                    </p>
-                  ),
-              )}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Link
               href={href + "#free-lesson"}
-              className={action + " border border-[#aec5ba] hover:bg-[#EAF0E9]"}
+              className={action + " text-brand-green border border-[#aec5ba] hover:bg-[#EAF0E9]"}
             >
-              Free Lesson
+              <Play size={14} aria-hidden /> Free Lesson
             </Link>
             {continueAction ?? (
               <Link href={href} className={action + " bg-[#ff7b21] text-[#182c26] hover:bg-[#ff923f]"}>
-                View Course
+                View Course <ArrowRight size={16} aria-hidden />
               </Link>
             )}
           </div>

@@ -4,7 +4,7 @@ import { siteStyles } from "@/lib/siteStyles";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, FolderKanban, PackageCheck } from "lucide-react";
-import { recommended, type PublicCourse } from "@/data/catalogue";
+import type { PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { formatINR } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
@@ -77,17 +77,7 @@ export function CourseCard({ course, spotlight = false }: { course: PublicCourse
         )}
         {release.certificates && course.certificateEligible && <p>Certificate eligible</p>}
         {release.pricing && course.publishedPrice != null && (
-          <p>
-            {formatINR(course.publishedPrice)}
-            {recommended(course).map(
-              (k) =>
-                k.publishedPrice != null && (
-                  <small className="block" key={k.id}>
-                    Optional kit · {formatINR(k.publishedPrice)}
-                  </small>
-                ),
-            )}
-          </p>
+          <p>{formatINR(course.publishedPrice)}</p>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
           {course.freeLessonAvailable && (
