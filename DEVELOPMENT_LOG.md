@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-20 · KITS-BUNDLES · Codex Cloud
+
+- `feat/stem-kits` from `e243808`, implementation `deabf8d`. Four existing kits, responsive catalogue, product details, reciprocal course links, explicit optional bundles and public QR guides. No new products or price claims. Ordering and delivery remain gated pending verified data and services.
+- Passed lint, type check, Pages build, 18 tests including eligibility and discounts, 35 exported pages with 81 internal destinations, browser regressions and catalogue interactions at 320/390/768/1440 px. Decoded all four QR targets and checked guide boundaries.
+- [PR #45](https://github.com/stemboticacontact/STEMBotica/pull/45) tracks merge and Pages outcome with [live verification](https://github.com/stemboticacontact/STEMBotica/actions/runs/50605024474).
+
 ## 2026-12-20 · COURSE-OVERVIEW · Codex Cloud
 
 - Commit 073fdae on feat/course-overviews from b1a05c0 updated the six title slides, public overview pages, challenge and course links, FAQ, search and metadata. Separated public identities from draft curricula and removed public assessment and practical entry points. No changes to slugs or IDs.
