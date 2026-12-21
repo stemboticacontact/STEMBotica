@@ -30,7 +30,7 @@ const hints: Record<string, string> = {
   "Orders & Payments": "Describe the issue with your order or payment…",
   "General Enquiries": "How can we help you?",
 };
-function Context({ select, preset }: { select: (topic: string) => void; preset: (value: string) => void }) {
+function Context({ select, preset, remember }: { remember: (course: string) => void; select: (topic: string) => void; preset: (value: string) => void }) {
   const params = useSearchParams();
   const key = params.get("topic") ?? "";
   const product = params.get("product");
@@ -45,10 +45,11 @@ function Context({ select, preset }: { select: (topic: string) => void; preset: 
           : key === "order" && refund
             ? "Refund"
             : "";
+    if (value && (key === "course" || key === "student")) remember(value);
     select(topic);
     preset(value ?? "");
     if (topic && location.hash === "#enquiry") document.getElementById("enquiry")?.scrollIntoView();
-  }, [key, product, refund, select, preset]);
+  }, [key, product, refund, select, preset, remember]);
   return null;
 }
 
@@ -108,6 +109,7 @@ export default function Enquiry({
   children: ReactNode;
 }) {
   const [topic, select] = useState("");
+  const [course, remember] = useState("");
   const [preset, setPreset] = useState("");
   function setTopic(next: string) {
     if (next !== topic) setPreset("");
@@ -163,7 +165,7 @@ export default function Enquiry({
   return (
     <>
       <Suspense>
-        <Context select={select} preset={setPreset} />
+        <Context remember={remember} select={select} preset={setPreset} />
       </Suspense>
       <section className="my-7" aria-label="Help categories">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -283,7 +285,9 @@ export default function Enquiry({
                 {options ? (
                   <select
                     key={preset}
-                    defaultValue={options.includes(preset) ? preset : ""}
+                    {...(options === courses
+                      ? { value: course, onChange: (event: React.ChangeEvent<HTMLSelectElement>) => remember(event.target.value) }
+                      : { defaultValue: options.includes(preset) ? preset : "" })}
                     name={key}
                     className={input}
                   >

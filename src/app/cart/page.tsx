@@ -6,7 +6,7 @@ import { CartClient } from "@/components/commerce/CartClient";
 export const metadata: Metadata = {
   robots: {index:false},
   title: "Your Cart",
-  description: "Review selected STEMBotica courses and hardware kit bundles (UI demo).",
+  description: "Review selected STEMBotica courses and hardware kit bundles.",
 };
 
 export default function CartPage() {

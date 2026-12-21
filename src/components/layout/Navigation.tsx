@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { accountLink } from "@/lib/account-links";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -147,6 +148,7 @@ const accountLabels: Record<WorkspaceId, string> = {
 };
 export function Account({ close }: { close?: () => void }) {
   const { role } = useSandbox();
+  const login = accountLink("/login", usePathname());
   const actions =
     role === "student"
       ? ["My courses", "Lessons", "Achievements"]
@@ -212,7 +214,7 @@ export function Account({ close }: { close?: () => void }) {
       </div>
     );
   return (
-    <Link className={style} href={role ? workspaceHref(role) : "/login"} onClick={close}>
+    <Link className={style} href={role ? workspaceHref(role) : login} onClick={close}>
       {role ? accountLabels[role] : en.nav.login}
     </Link>
   );
