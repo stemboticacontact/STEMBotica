@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/contact/EmailLink";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -52,6 +53,7 @@ export default function RefundPage() {
           </p>
         </section>
       </div>
+      <p className="mt-6 text-sm">Questions about refunds or kit returns? Email <EmailLink />.</p>
     </article>
   );
 }

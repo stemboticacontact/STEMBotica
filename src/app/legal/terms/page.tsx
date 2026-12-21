@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/contact/EmailLink";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -49,6 +50,7 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
+      <p className="mt-6 text-sm">Questions about these terms? Email <EmailLink />.</p>
     </article>
   );
 }
