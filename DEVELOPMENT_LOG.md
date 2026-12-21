@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-21 · ABOUT-REFINEMENTS · Codex Cloud
+
+- `refine/about-experiment` from `05bcdf1`, implementation `315bc39`. Revised About copy, approved workshop photography and simulation screenshot. Added a six-skill row, guided parking controls and reset. Preserved the mission, vision, SVG illustrations, shared header and footer.
+- Local checks passed for lint, 18 unit tests, TypeScript, Pages export, 35-page link scan and 13-route smoke coverage. Chromium covered all five stages, skipped steps, keyboard controls, threshold equality, reset values, responsive layout and links at 320/390/768/1024/1440. Axe checked the main content in Observe and Improve at 320/768/1440.
+- [PR #50](https://github.com/stemboticacontact/STEMBotica/pull/50) tracks Pages deployment and [live browser checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50763590483).
+
 ## 2026-12-20 · ABOUT-ROOTS · Codex Cloud
 
 - `feat/about-roots` from `3c4bef1`, implementation `ab28710`. Rebuilt the About route with five approved photos, original SVG illustrations, a five-step visual parking experiment and links to courses, school programmes, kits and Contact. Removed regional and delivery claims and the address block. Shared navigation, footer and other pages are unchanged.

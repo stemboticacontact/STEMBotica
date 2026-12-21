@@ -8,7 +8,7 @@
 
 ### About page
 
-Use `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_about.py http://127.0.0.1:8765/STEMBotica/` with Playwright and the served export. Adjust the browser path and base URL for local and published checks. Verify the responsive journey, image loading, page links, keyboard controls, warning threshold and frequency readout.
+Use `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_about.py http://127.0.0.1:8765/STEMBotica/` with Playwright and the served export. Adjust the browser path and base URL for local and published checks. Verify the responsive journey, image loading, page links, keyboard controls, skills layout, skipped steps, Next Step navigation, Start Again defaults, warning threshold and frequency readout.
 
 ### School page
 

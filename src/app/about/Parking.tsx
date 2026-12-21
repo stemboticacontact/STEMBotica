@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import { useRef, useState } from "react";
 
 const steps = [
   ["Observe", "Identify the difficulty of judging distance while reversing a vehicle."],
   ["Imagine", "Think of a system that warns the driver about nearby obstacles."],
   ["Build", "Connect an ultrasonic sensor, Arduino and buzzer."],
-  ["Test", "Move an object closer and observe the response."],
-  ["Improve", "Adjust the warning distance and buzzer frequency."],
+  ["Test", "Move the obstacle closer to the car. Can you find the distance at which the warning activates?"],
+  ["Improve", "Change the warning distance and buzzer pitch. How would you make the alert more useful?"],
 ];
 const ink = "#183d35",
   cream = "#fffdfa",
@@ -116,26 +118,66 @@ function Scene({ step, distance, active, pitch, limit }: { step: number; distanc
     </svg>
   );
 }
+const defaults = { distance: 85, limit: 45, pitch: 1000 };
+
 export default function Parking() {
   const [step, setStep] = useState(0);
-  const [distance, setGap] = useState(85);
-  const [limit, setLimit] = useState(45);
-  const [pitch, setPitch] = useState(1000);
+  const [distance, setGap] = useState(defaults.distance);
+  const [limit, setLimit] = useState(defaults.limit);
+  const [pitch, setPitch] = useState(defaults.pitch);
+
+  const [visited, setVisited] = useState<number[]>([]);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const last = step === steps.length - 1;
+
+  function selectStep(next: number) {
+    if (next === step) return;
+    setVisited((previous) => (previous.includes(step) ? previous : [...previous, step]));
+    setStep(next);
+  }
+
+  function advance() {
+    if (last) {
+      setVisited([]);
+      setGap(defaults.distance);
+      setLimit(defaults.limit);
+      setPitch(defaults.pitch);
+      setStep(0);
+    } else {
+      selectStep(step + 1);
+    }
+    buttons.current[last ? 0 : step + 1]?.focus();
+  }
 
   const active = step >= 3 && distance <= limit;
   return (
     <div className="mt-8 grid items-center gap-6 lg:grid-cols-[.84fr_1.16fr] lg:gap-14">
       <div>
-        <h3 className="mb-5 text-xl font-bold sm:text-2xl">Smart Parking Alert</h3>
+        <h3 className="mb-1 text-xl font-bold sm:text-2xl">Smart Parking Alert</h3>
+        <p className="mb-4 text-sm text-slate-700">Select a step to explore the project.</p>
+        <span id="visited-step" hidden>Previously visited</span>
+        <span id="new-step" hidden>Not yet visited</span>
         <div role="group" aria-label="Learning steps" className="flex flex-wrap gap-2 lg:gap-3">
           {steps.map(([name], i) => (
             <button
               key={name}
               aria-pressed={step === i}
               aria-controls="step-description"
-              onClick={() => setStep(i)}
-              className="min-h-11 cursor-pointer rounded-full border border-brand-secondary px-3.5 text-sm font-semibold hover:border-brand-green aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white"
+              ref={(button) => {
+                buttons.current[i] = button;
+              }}
+              data-state={step === i ? "active" : visited.includes(i) ? "visited" : "upcoming"}
+              aria-describedby={step === i ? undefined : visited.includes(i) ? "visited-step" : "new-step"}
+              onClick={() => selectStep(i)}
+              className="relative scroll-mt-32 data-[state=visited]:bg-brand-primary-light data-[state=visited]:border-brand-green min-h-11 cursor-pointer rounded-full border border-brand-secondary px-3.5 text-sm font-semibold hover:border-brand-green aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white"
             >
+              {step !== i && visited.includes(i) && (
+                <Check
+                  size={16}
+                  aria-hidden
+                  className="absolute -top-1 -right-1 rounded-full bg-brand-primary p-0.5 text-white"
+                />
+              )}
               {name}
             </button>
           ))}
@@ -162,13 +204,29 @@ export default function Parking() {
               unit="Hz"
               increment={100}
             />
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+              Frequency is the number of vibrations per second, measured in hertz (Hz). More vibrations mean a
+              higher pitch. The wave shows the change without playing sound.
+            </p>
           </>
         )}
+        <Button type="button" className="mt-5" onClick={advance}>
+          {last ? (
+            <>
+              Start Again <RotateCcw size={17} aria-hidden />
+            </>
+          ) : (
+            <>
+              Next Step <ArrowRight size={17} aria-hidden />
+            </>
+          )}
+        </Button>
       </div>
       <figure className="overflow-hidden rounded-3xl border border-brand-secondary/60 bg-[#eff5ee]">
         <Scene step={step} distance={distance} active={active} pitch={pitch} limit={limit} />
         <figcaption
-          aria-live="polite" aria-atomic="true"
+          aria-live="polite"
+          aria-atomic="true"
           className="flex min-h-14 flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-brand-primary px-5 py-3 text-sm font-medium text-white"
         >
           {step < 3 ? (

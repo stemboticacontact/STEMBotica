@@ -38,6 +38,8 @@
 
 Keep the story, mission and learning environments in `src/app/about/page.tsx`. Use approved workshop photos with school identifiers obscured. Keep contact details in the footer and Contact page. `Journey.tsx` draws the five-stage Roots to Rockets sequence as inline SVG with a vertical mobile layout. `Parking.tsx` illustrates Smart Parking Alert using a signal-flow diagram. It models a visual buzzer warning at or below the selected distance. The sliders illustrate distance and frequency without emitting sound or needing a kit.
 
+The About experiment allows direct step selection and sequential navigation. Only steps previously opened count as visited. Start Again clears history and resets obstacle distance to 85 cm, warning distance to 45 cm and pitch to 1000 Hz. The skills list follows the experiment. The At Home panel uses a screenshot of the site's own Smart Street Light simulation. The school panel uses the former About hero, with separate workshop photos for the new hero and kit close-up.
+
 ### School programmes
 
 Maintain school services, FAQs, timeline and photo selections in `src/app/for-schools/content.ts`. Services also populate the enquiry form. Use only publication-approved WebP photos in `public/images/schools`. Check the entire published file for school names, logos, IDs, screen details and metadata before commit, including areas outside thumbnail crops. Keep private originals off GitHub.

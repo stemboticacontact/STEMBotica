@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Telescope, Target } from "lucide-react";
+import {
+  ArrowRight,
+  Telescope,
+  Target,
+  Search,
+  Lightbulb,
+  BrainCircuit,
+  Puzzle,
+  Users,
+  Mountain,
+} from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/data/site";
@@ -11,7 +21,7 @@ import Parking from "./Parking";
 
 const title = "About STEMBotica | From Roots to Rockets";
 const description =
-  "At STEMBotica, we help learners turn curiosity into creativity, ideas into working projects and knowledge into real-world solutions.";
+  "At STEMBotica, we bring science, technology, engineering and mathematics to life through hands-on projects, interactive courses and real-world experimentation.";
 const url = siteConfig.subdomainUrl + "/about/";
 export const metadata: Metadata = {
   title,
@@ -26,9 +36,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: siteConfig.subdomainUrl + "/images/about/build.webp",
-        width: 1180,
-        height: 1300,
+        url: siteConfig.subdomainUrl + "/images/about/practical.webp",
+        width: 966,
+        height: 1210,
         alt: "Students working together on an electronics project",
       },
     ],
@@ -37,27 +47,27 @@ export const metadata: Metadata = {
 const environments = [
   [
     "At Home",
-    "Guided online courses and virtual practical activities.",
+    "Learn through guided online courses and virtual practicals, with no kit required for supported activities.",
     "Explore Courses",
     "/courses/",
-    "simulation",
-    "A virtual Arduino circuit with a push button and buzzer",
+    "virtual",
+    "STEMBotica’s Smart Street Light simulation with the lamp on at night",
   ],
   [
     "At School",
     "Structured programmes, workshops and practical sessions.",
     "For Schools",
     "/for-schools/",
-    "session",
-    "Students and an educator discussing a STEM activity",
+    "build",
+    "Students experimenting with a wired circuit in class",
   ],
   [
-    "Through STEM Kits",
+    "With STEM Kits",
     "Experiment with physical components and build working projects.",
     "Explore Kits",
     "/kits/",
-    "parts",
-    "Controllers, breadboards and jumper wires on a workshop table",
+    "components",
+    "A working circuit alongside jumper wires, controllers and breadboards",
   ],
 ] as const;
 const heading = ui.heading + " tracking-tight text-balance";
@@ -68,29 +78,39 @@ export default function AboutPage() {
     <div className="text-brand-primary">
       <section className={ui.container + " pt-5 pb-12 lg:pb-16"}>
         <Breadcrumb items={[{ label: "About" }]} />
-        <div className="grid items-center gap-9 md:grid-cols-[1.17fr_1fr] lg:gap-20">
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <div>
-            <h1 className="text-[clamp(2.6rem,5.45vw,4.9rem)] leading-[1.07] font-bold tracking-[-0.045em]">
+            <p className="mb-3 text-xs font-bold tracking-[0.15em] text-[#ac4409]">ABOUT STEMBOTICA</p>
+            <h1 className="text-[clamp(2.6rem,5vw,4.45rem)] leading-[1.07] font-bold tracking-[-0.045em]">
               From Roots <br />
               to <span className="text-[#cb510a]">Rockets</span>
             </h1>
-            <p className="my-6 max-w-lg leading-relaxed text-slate-700 lg:text-lg">{description}</p>
+            <p className="mt-4 text-lg font-semibold text-balance lg:text-xl">
+              Strong foundations. Limitless possibilities.
+            </p>
+            <div className="mt-4 mb-6 max-w-xl space-y-3 leading-relaxed text-slate-700">
+              <p>{description}</p>
+              <p>
+                From understanding the simplest concepts to creating innovative solutions, we help learners
+                grow at every step of their journey.
+              </p>
+            </div>
             <Button href="/courses/">
               Explore Our Courses <ArrowRight size={18} aria-hidden />
             </Button>
           </div>
-          <div className="relative isolate mx-auto mb-2 w-[96%] max-w-[500px]">
+          <div className="relative isolate mx-auto mb-2 w-[98%] max-w-[480px]">
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-[2rem] rounded-bl-[24%] bg-brand-accent"
+              className="absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-[2rem] rounded-bl-[18%] bg-brand-accent"
             />
             <Image
-              className="w-full rounded-[2rem] rounded-bl-[24%]"
-              src={base + "build.webp"}
-              width={1180}
-              height={1300}
-              sizes="(min-width:1280px) 540px, (min-width:768px) 45vw, 94vw"
-              alt="Students connecting a controller and breadboard beside a classroom window"
+              className="w-full rounded-[2rem] rounded-bl-[18%]"
+              src={base + "practical.webp"}
+              width={966}
+              height={1210}
+              sizes="(min-width:1280px) 480px, (min-width:768px) 45vw, 94vw"
+              alt="Students examining breadboard circuits with an educator and a laptop"
               priority
             />
           </div>
@@ -100,14 +120,16 @@ export default function AboutPage() {
         <div className={block + " grid items-center gap-8 md:grid-cols-2 lg:gap-16"}>
           <div className="md:order-last">
             <h2 className={heading}>Why STEMBotica Exists</h2>
-            <p className="mt-5 text-lg leading-relaxed font-medium">
-              Students learn about electricity, sensors, machines and technology through textbooks every day.
-              But how often do they get the opportunity to build something using that knowledge?
+            <p className="my-5 border-l-4 border-brand-accent pl-4 text-lg leading-snug font-semibold text-balance lg:text-xl">
+              What if every concept a student learned could become something they could build?
+            </p>
+            <p className="leading-relaxed text-slate-700">
+              A lesson on electricity becomes a working circuit. A few lines of code become an interactive
+              game. An understanding of sensors becomes a smart parking system.
             </p>
             <p className="mt-4 leading-relaxed text-slate-700">
-              STEMBotica exists to make practical learning a natural part of education. Through guided
-              projects, experimentation and creative problem-solving, we help learners discover how the
-              concepts they study connect with the world around them.
+              At STEMBotica, we bring these connections to life by giving learners the opportunity to
+              experiment, create, make mistakes and discover solutions for themselves.
             </p>
           </div>
           <Image
@@ -152,13 +174,39 @@ export default function AboutPage() {
         </div>
       </section>
       <section className={block} aria-label="From Roots to Rockets">
-        <h2 className={heading + " text-center"}>Every Innovation Begins with Strong Foundations</h2>
+        <h2 className={heading + " text-center"}>What We Mean by From Roots to Rockets</h2>
+        <p className="mx-auto mt-4 max-w-3xl text-center leading-relaxed text-pretty text-slate-700">
+          The roots represent the knowledge, curiosity and skills that form a strong foundation. The rocket
+          represents the confidence to explore, innovate and turn ambitious ideas into reality.
+        </p>
         <Journey />
       </section>
       <section id="challenge" className="bg-white">
         <div className={block}>
           <h2 className={heading}>Learning Through Experimentation</h2>
           <Parking />
+        </div>
+      </section>
+      <section className="bg-brand-primary-light">
+        <div className={ui.container + " py-10 text-center lg:py-12"}>
+          <h2 className={heading}>Skills That Go Beyond the Classroom</h2>
+          <ul className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+            {(
+              [
+                ["Curiosity", Search],
+                ["Creativity", Lightbulb],
+                ["Critical Thinking", BrainCircuit],
+                ["Problem Solving", Puzzle],
+                ["Collaboration", Users],
+                ["Confidence", Mountain],
+              ] as const
+            ).map(([label, Icon]) => (
+              <li key={label} className="flex flex-col items-center gap-3 text-sm font-semibold">
+                <Icon size={32} strokeWidth={1.7} className="text-brand-green" aria-hidden />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className={block}>
@@ -172,7 +220,7 @@ export default function AboutPage() {
                   alt={alt}
                   fill
                   sizes="(min-width:768px) 32vw, 94vw"
-                  className="object-cover"
+                  className={file === "build" ? "object-cover object-bottom" : "object-cover"}
                 />
               </div>
               <h3 className="mt-5 text-xl font-bold">{name}</h3>
@@ -192,14 +240,10 @@ export default function AboutPage() {
         <div className={block}>
           <h2 className={heading}>Let&apos;s Build Something Meaningful Together</h2>
           <p className="mx-auto mt-4 max-w-xl text-balance text-slate-700">
-            Whether you&apos;re a learner, parent, educator or school, there&apos;s a place for you at
-            STEMBotica.
+            Have a question, an idea or an opportunity to collaborate?
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/courses/">Explore Courses</Button>
-            <Button variant="outline" href="/contact/">
-              Get in Touch
-            </Button>
+            <Button href="/contact/">Get in Touch</Button>
           </div>
         </div>
       </section>
