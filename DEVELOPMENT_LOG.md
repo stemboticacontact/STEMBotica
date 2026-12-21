@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-21 · CONTACT-SUPPORT · Codex Cloud
+
+- `feat/contact-support` from `0cc8bb9`, implementation `596c86c`. Centralised the official email in site configuration and linked it from the footer, policies and Contact. Combined five enquiry types, direct school routing, preview, draft links, copy fallback and seven FAQs. No messages are submitted by the website.
+- Passed lint, TypeScript, 18 unit tests, production export, 35-page link scan and 13-route smoke checks. Only the official support email appeared in exported HTML. Chromium verified all six categories, field visibility, validation, decoded drafts, editing, clipboard fallback, policies and school routing at 320/390/768/1024/1440. Axe found no violations in the main content and preview at 320/768/1024/1440. No test messages were sent.
+- [PR #52](https://github.com/stemboticacontact/STEMBotica/pull/52) records deployment and [public Chrome checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50769574158).
+
 ## 2026-12-21 · WORKSHOP-PHOTOS · Codex Cloud
 
 - `refine/workshop-photos` from `4e7f1ab`, implementation `5748ff7`. Replaced the About hero and social preview with a student circuit activity and the seated educator with a standing instructor. Restored the About school panel and For Schools hero from approved originals without added blur. Removed obsolete photo assets and updated site-wide selection guidance.
