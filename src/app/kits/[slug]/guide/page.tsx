@@ -1,3 +1,4 @@
+import {supportLink} from "@/lib/support";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "@/data/catalogue";
@@ -79,7 +80,7 @@ export default async function Guide(props: Params) {
         </p>
         <Link
           className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-accent px-4 font-semibold text-slate-950"
-          href="/contact"
+          href={supportLink("kit",kit.slug)}
         >
           Contact support
         </Link>

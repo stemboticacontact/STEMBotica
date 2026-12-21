@@ -38,7 +38,7 @@ export function BrandLogo({
             inverted ? "text-white" : "text-[#183D35]"
           }`}
         >
-          STEM<span className="ml-0.5 text-[#F47719]">Botica</span>
+          STEM<span className={inverted ? "ml-0.5 text-brand-accent" : "ml-0.5 text-[#B84B0B]"}>Botica</span>
         </span>
         {showSubdomainBadge && (
           <span

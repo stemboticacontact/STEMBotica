@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/ui/ProductImage";
 import Link from "next/link";
 import type { Kit } from "@/data/kits";
 import { guides, type PublicCourse } from "@/data/catalogue";

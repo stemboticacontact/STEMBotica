@@ -81,3 +81,15 @@ button:enabled { cursor: pointer; }
   .featured-grid:has(article:nth-child(5):last-child) article { grid-column: span 2; }
   .featured-grid:has(article:nth-child(5):last-child) article:nth-child(4) { grid-column: 2 / span 2; }
 }
+
+@layer base {
+  :where(footer, .bg-brand-primary) :focus-visible {
+    outline-color: white;
+    box-shadow: 0 0 0 2px var(--color-brand-primary);
+  }
+  :is(button, input, select, textarea):disabled { cursor: not-allowed; }
+  :is(input, textarea, select):user-invalid { border-color: #b42318; }
+  @media (max-width: 40rem) {
+    main :is(input, select, textarea) { font-size: 1rem; }
+  }
+}

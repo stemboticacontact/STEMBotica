@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ProductImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, CircuitBoard, Component, Laptop, Play } from "lucide-react";
@@ -27,7 +27,7 @@ export function CatalogueCard({ course, catalogueQuery, horizontal, wishlistActi
   const count = details?.projectCount;
   const meta = [
     course.level,
-    details?.duration,
+    details?.duration && "Learning time: "+details.duration,
     count != null && `${count} ${count === 1 ? "project" : "projects"}`,
   ].filter(Boolean);
   const action =

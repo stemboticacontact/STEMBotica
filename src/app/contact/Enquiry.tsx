@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { catalogue, guides } from "@/data/catalogue";
+import { supportTopics } from "@/lib/support";
+import { Suspense, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -19,6 +22,35 @@ import {
 import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { siteStyles as ui } from "@/lib/siteStyles";
+
+const hints: Record<string, string> = {
+  "Course Enquiries": "Tell us what you would like to learn…",
+  "Student Support": "Describe where you're facing difficulty…",
+  "STEM Kits": "Tell us about the component or project you need help with…",
+  "Orders & Payments": "Describe the issue with your order or payment…",
+  "General Enquiries": "How can we help you?",
+};
+function Context({ select, preset }: { select: (topic: string) => void; preset: (value: string) => void }) {
+  const params = useSearchParams();
+  const key = params.get("topic") ?? "";
+  const product = params.get("product");
+  const refund = params.get("issue") === "refund";
+  useEffect(() => {
+    const topic = Object.hasOwn(supportTopics, key) ? supportTopics[key as keyof typeof supportTopics] : "";
+    const value =
+      key === "kit"
+        ? guides.find((k) => k.slug === product)?.name
+        : key === "course" || key === "student"
+          ? catalogue.find((c) => c.slug === product)?.title
+          : key === "order" && refund
+            ? "Refund"
+            : "";
+    select(topic);
+    preset(value ?? "");
+    if (topic && location.hash === "#enquiry") document.getElementById("enquiry")?.scrollIntoView();
+  }, [key, product, refund, select, preset]);
+  return null;
+}
 
 const topics = [
   ["Course Enquiries", "Choose a course or check requirements.", BookOpen],
@@ -75,7 +107,12 @@ export default function Enquiry({
   schoolLink: string;
   children: ReactNode;
 }) {
-  const [topic, setTopic] = useState("");
+  const [topic, select] = useState("");
+  const [preset, setPreset] = useState("");
+  function setTopic(next: string) {
+    if (next !== topic) setPreset("");
+    select(next);
+  }
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -125,6 +162,9 @@ export default function Enquiry({
   }
   return (
     <>
+      <Suspense>
+        <Context select={select} preset={setPreset} />
+      </Suspense>
       <section className="my-7" aria-label="Help categories">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map(([label, description, Icon]) => {
@@ -241,7 +281,12 @@ export default function Enquiry({
               <label key={topic + key} className={fields.length === 1 ? "sm:col-span-2" : ""}>
                 {key} <span className="font-normal text-slate-600">(optional)</span>
                 {options ? (
-                  <select name={key} className={input}>
+                  <select
+                    key={preset}
+                    defaultValue={options.includes(preset) ? preset : ""}
+                    name={key}
+                    className={input}
+                  >
                     <option value="">Select {key.toLowerCase()}</option>
                     {options.map((o) => (
                       <option key={o}>{o}</option>
@@ -256,6 +301,7 @@ export default function Enquiry({
               Message
               <textarea
                 name="Message"
+                placeholder={hints[topic] ?? "How can we help you?"}
                 className={input + " block resize-y"}
                 rows={4}
                 required

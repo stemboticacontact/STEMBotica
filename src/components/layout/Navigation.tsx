@@ -121,7 +121,7 @@ export function Navigation({ close }: { close?: () => void }) {
                         key={url}
                         href={url}
                         onClick={dismiss}
-                        className="block rounded-lg px-2 py-2.5 hover:bg-brand-primary-light"
+                        className="flex min-h-11 items-center rounded-lg px-2 py-2.5 hover:bg-brand-primary-light"
                       >
                         {label}
                       </Link>

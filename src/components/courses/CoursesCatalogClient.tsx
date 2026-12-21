@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCatalogueReturn } from "@/components/ui/useCatalogueReturn";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { relevance, type PublicCourse } from "@/data/catalogue";
@@ -21,7 +21,7 @@ export function CoursesCatalogClient({ courses }: { courses: PublicCourse[] }) {
 }
 
 export function CatalogueView({ courses, query }: { courses: PublicCourse[]; query: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, remember } = useCatalogueReturn("courses", query);
   const available = new Set(courses.flatMap(topics));
   const categories = categoryOrder.filter((name) => available.has(name));
   const dated = new Set(courses.map((c) => c.listedOn).filter(Boolean)).size > 1;
@@ -100,7 +100,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
               type="search"
               aria-label="Search courses"
               placeholder="Search courses"
-              defaultValue={search}
+              value={search}
               onChange={(e) => update("q", e.target.value)}
               className={control + " w-full pl-10 text-base lg:text-sm"}
               id="catalogue-search"
@@ -112,30 +112,33 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
-              {["", ...categories].map((topic) => (
-                <button
-                  key={topic}
-                  aria-pressed={category === topic}
-                  onClick={() => update("category", topic)}
-                  className="min-h-10 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-[#183D35] aria-pressed:border-[#183D35] aria-pressed:bg-[#183D35] aria-pressed:text-white"
-                >
-                  {topic || "All"}
-                </button>
-              ))}
+              {categories.length > 1 &&
+                ["", ...categories].map((topic) => (
+                  <button
+                    key={topic}
+                    aria-pressed={category === topic}
+                    onClick={() => update("category", topic)}
+                    className="min-h-11 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-[#183D35] aria-pressed:border-[#183D35] aria-pressed:bg-[#183D35] aria-pressed:text-white"
+                  >
+                    {topic || "All"}
+                  </button>
+                ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                aria-expanded={open}
-                aria-controls="catalogue-options"
-                onClick={() => setOpen(!open)}
-                className={
-                  control +
-                  " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-[#183D35]"
-                }
-              >
-                <SlidersHorizontal size={16} aria-hidden />
-                Filters{count > 0 && ` (${count})`}
-              </button>
+              {(levels.length > 1 || hardware.length > 1 || priced) && (
+                <button
+                  aria-expanded={open}
+                  aria-controls="catalogue-options"
+                  onClick={() => setOpen(!open)}
+                  className={
+                    control +
+                    " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-[#183D35]"
+                  }
+                >
+                  <SlidersHorizontal size={16} aria-hidden />
+                  Filters{count > 0 && ` (${count})`}
+                </button>
+              )}
               {(priced || dated) && (
                 <select
                   aria-label="Sort by"
@@ -157,26 +160,34 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
           </div>
           <div hidden={!open} id="catalogue-options">
             <div className="mt-4 flex flex-wrap gap-3">
-              <label className="grid flex-1 gap-1 text-sm">
-                Difficulty
-                <select className={control} value={level} onChange={(e) => update("level", e.target.value)}>
-                  <option value="">All levels</option>
-                  {levels.map((l) => (
-                    <option key={l}>{l}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="grid flex-1 gap-1 text-sm">
-                Hardware
-                <select className={control} value={kit} onChange={(e) => update("hardware", e.target.value)}>
-                  <option value="">All requirements</option>
-                  {hardware.map((k) => (
-                    <option key={k} value={k}>
-                      {hardwareLabels[k]}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {levels.length > 1 && (
+                <label className="grid flex-1 gap-1 text-sm">
+                  Difficulty
+                  <select className={control} value={level} onChange={(e) => update("level", e.target.value)}>
+                    <option value="">All levels</option>
+                    {levels.map((l) => (
+                      <option key={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {hardware.length > 1 && (
+                <label className="grid flex-1 gap-1 text-sm">
+                  Hardware
+                  <select
+                    className={control}
+                    value={kit}
+                    onChange={(e) => update("hardware", e.target.value)}
+                  >
+                    <option value="">All requirements</option>
+                    {hardware.map((k) => (
+                      <option key={k} value={k}>
+                        {hardwareLabels[k]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {priced && (
                 <label className="grid flex-1 gap-1 text-sm">
                   Course price
@@ -197,27 +208,33 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
               {results.length} {results.length === 1 ? "course" : "courses"}
               {stage && ` · ${stage}`}
             </p>
-            {!!(count || category || search || stage || sort) && (
-              <button
-                className="min-h-11 cursor-pointer font-semibold underline"
-                onClick={() => {
-                  update();
-                  const input = document.querySelector<HTMLInputElement>("#catalogue-search");
-                  if (input) input.value = "";
-                }}
-              >
-                Clear all filters
+            {results.length > 0 && !!(count || category || search || stage || sort) && (
+              <button className="min-h-11 cursor-pointer font-semibold underline" onClick={() => update()}>
+                Clear Filters
               </button>
             )}
           </div>
         </>
       )}
       {!results.length ? (
-        <p className="p-6 text-center">No courses match these filters.</p>
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center">
+          <h2 className="text-lg font-bold">No courses found</h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Try a shorter search or clear the filters to see all courses.
+          </p>
+          <button
+            className="mt-4 min-h-11 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white"
+            onClick={() => update()}
+          >
+            Clear Filters
+          </button>
+        </div>
       ) : (
         <div
+          onClickCapture={remember}
           className={`grid gap-5 ${results.length === 1 ? "" : results.length === 2 ? "mx-auto max-w-4xl sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}
         >
+          <h2 className="sr-only">Course results</h2>
           {results.map((c) => (
             <CatalogueCard
               catalogueQuery={catalogueQuery}
