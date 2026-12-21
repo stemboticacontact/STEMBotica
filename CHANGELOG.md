@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-21
 
+- Updated the About and For Schools photography with student projects, standing instruction and original workshop details.
+
 - The About page explains From Roots to Rockets, shows practical learning in different settings and highlights six skills. Step through Smart Parking Alert, revisit any stage or restart with the original settings.
 
 ## 2026-12-20

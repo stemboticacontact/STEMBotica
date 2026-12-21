@@ -26,6 +26,10 @@ with sync_playwright() as pw:
         assert page.locator("head link[rel=canonical]").get_attribute("href").endswith("/STEMBotica/about/")
         assert not any(x in main.inner_text().lower() for x in ("ghaziabad", "shipping", "muradnagar"))
         assert main.locator("img").count() == 5
+        assert main.locator("img").first.get_attribute("src").endswith("/about/circuit-team.webp")
+        assert page.locator('meta[property="og:image"]').first.get_attribute("content").endswith("/about/circuit-team.webp")
+        assert main.locator("img").nth(1).get_attribute("src").endswith("/about/instruction.webp")
+        assert main.locator("img").nth(3).get_attribute("src").endswith("/about/student-project.webp")
         for photo in main.locator("img").all():
             photo.scroll_into_view_if_needed()
             photo.evaluate("img=>img.decode()")

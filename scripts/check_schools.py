@@ -49,7 +49,7 @@ with sync_playwright() as playwright:
             "powered-project.webp", "discovery.webp", "classroom.webp",
         ]
         hero = main.locator("img").first
-        assert hero.get_attribute("src").endswith("/workshop-led.webp")
+        assert hero.get_attribute("src").endswith("/led-practical.webp")
         assert hero.evaluate("img => img.naturalWidth >= 1300")
         page.keyboard.press("Escape")
         assert not dialog.count()

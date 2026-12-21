@@ -93,9 +93,9 @@ export const questions = [
 ];
 
 export type Photo = { file: string; alt: string };
-// Use only publication-approved, school-neutral crops in public/images/schools.
+// Use only publication-approved workshop photos without added blur or seated trainers in public/images/schools.
 export const classroom: Photo = {
-  file: "workshop-led.webp",
+  file: "led-practical.webp",
   alt: "A student and educator examining a working LED circuit beside a laptop",
 };
 export const workshop: Photo = {
