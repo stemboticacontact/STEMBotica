@@ -6,6 +6,12 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Account screens
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.
+
+For local interface testing only, build separately with `NEXT_PUBLIC_RELEASE_MODE=testing NEXT_PUBLIC_BASE_PATH=/STEMBotica npm run build`, serve on loopback and append `--testing` to the check. Never publish the testing export. Internal states expose sample workspaces, loading and session messages. Registration and recovery exercise the six-digit input, change email, resend and confirmation designs without sending or validating real codes. These screens provide no authorisation. Confirm the provisional 12-character minimum and 30-second resend interval with the future backend. Require server-verified roles and session outcomes before enabling account actions. Only public catalogue paths are carried across account links.
+
 ### Public interface
 
 Use `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_public.py http://127.0.0.1:8765/STEMBotica/` against the export and repeat with the public base URL. Verify search, school routing, support presets, clipboard, filter reset, browser Back and breadcrumb returns. Test the sandbox cart separately in a local session only.
