@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-21
+
+- The About page explains From Roots to Rockets, shows practical learning in different settings and highlights six skills. Step through Smart Parking Alert, revisit any stage or restart with the original settings.
+
 ## 2026-12-20
 
 - Explore the illustrated Roots to Rockets journey and try changing obstacle distance, alert threshold and pitch in Smart Parking Alert on the About page.
