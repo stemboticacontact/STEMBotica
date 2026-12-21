@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { EmailLink } from "@/components/contact/EmailLink";
 import { ExternalLink, MapPin } from "lucide-react";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { siteConfig } from "@/data/site";
@@ -77,7 +78,8 @@ export function SiteFooter() {
                 <span>{siteConfig.location.addressPlaceholder}</span>
               </li>
 
-              <li><Link href="/contact" className="underline">Contact &amp; course enquiries</Link></li>
+              <li><EmailLink /></li>
+              <li><Link href="/contact" className="underline">Contact &amp; support</Link></li>
             </ul>
 
           </div>

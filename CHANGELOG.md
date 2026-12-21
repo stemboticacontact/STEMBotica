@@ -4,6 +4,8 @@ This file records public-facing website changes. See [Development log](DEVELOPME
 
 ## 2026-12-21
 
+- Contact and Support now offers topic-specific help, seven FAQs and a reviewable enquiry to copy or send through WhatsApp or email. Updated the official email in the footer and policies.
+
 - Updated the About and For Schools photography with student projects, standing instruction and original workshop details.
 
 - The About page explains From Roots to Rockets, shows practical learning in different settings and highlights six skills. Step through Smart Parking Alert, revisit any stage or restart with the original settings.

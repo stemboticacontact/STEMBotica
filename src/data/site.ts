@@ -12,8 +12,7 @@ export const siteConfig = {
       "Muradnagar, Ghaziabad, Uttar Pradesh, India",
   },
   contact: {
-    phonePlaceholder: "+91 [Add phone number]",
-    emailPlaceholder: "learn@stembotica.co.in [Verify email]",
+    email: "stembotica@gmail.com",
     whatsappUrl: "https://wa.me/919520559669",
     whatsappDisplayNumber: "+91 95205 59669",
     supportHours: "Mon–Sat, 9:30 AM – 6:30 PM IST",

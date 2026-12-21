@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/contact/EmailLink";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
 import { ShieldAlert } from "lucide-react";
@@ -58,7 +59,7 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   Parents can request access, correction, or deletion of their child&apos;s profile
-                  at any time by contacting [Add privacy contact email].
+                  at any time by contacting <EmailLink />.
                 </li>
               </ul>
             </div>

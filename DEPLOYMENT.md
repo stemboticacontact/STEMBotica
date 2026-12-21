@@ -6,6 +6,10 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Contact and Support
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_contact.py http://127.0.0.1:8765/STEMBotica/` on the served export and repeat with the published base URL. Check category fields, validation, school routing, FAQs, the clipboard fallback and policy links. Inspect decoded draft URLs only. Never send a test message.
+
 ### About page
 
 Use `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_about.py http://127.0.0.1:8765/STEMBotica/` with Playwright and the served export. Adjust the browser path and base URL for local and published checks. Verify the responsive journey, image loading, page links, keyboard controls, skills layout, skipped steps, Next Step navigation, Start Again defaults, warning threshold and frequency readout.
