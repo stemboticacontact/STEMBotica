@@ -1,9 +1,9 @@
 const stages = [
-  ["Discover", "Develop curiosity and understand fundamental concepts."],
-  ["Explore", "Experiment with tools, components and technologies."],
-  ["Create", "Apply knowledge to build working projects."],
-  ["Innovate", "Solve problems and develop original ideas."],
-  ["Achieve", "Gain the confidence to pursue ambitious possibilities."],
+  ["Discover", "Understand the basics."],
+  ["Explore", "Experiment with technology."],
+  ["Create", "Turn ideas into working projects."],
+  ["Innovate", "Find new solutions."],
+  ["Achieve", "Think bigger."],
 ];
 
 const green = "#246447",
