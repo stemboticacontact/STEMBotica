@@ -3,7 +3,7 @@ import Image from "@/components/ui/ProductImage";
 import Link from "next/link";
 import type { Kit } from "@/data/kits";
 import { guides, type PublicCourse } from "@/data/catalogue";
-import { ArrowRight } from "lucide-react";
+import { LinkIndicator } from "@/components/ui/LinkIndicator";
 import { stockLabels, componentLabel } from "@/lib/kitDisplay";
 import { mayOrder } from "@/lib/products";
 import { formatINR } from "@/lib/format";
@@ -87,7 +87,7 @@ export function KitBundleCard({
           </div>
           <div className="mt-4 flex gap-2">
             <Link className={action + " bg-brand-accent text-[#182c26] hover:bg-[#ff923f]"} href={href}>
-              View Kit <ArrowRight size={16} aria-hidden />
+              View Kit <LinkIndicator />
             </Link>
             {release.kitOrdering && release.shipping && release.pricing && mayOrder(kit, false) && (
               <a
