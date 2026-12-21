@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: siteConfig.subdomainUrl + "/images/about/practical.webp",
-        width: 966,
-        height: 1210,
+        url: siteConfig.subdomainUrl + "/images/about/circuit-team.webp",
+        width: 1200,
+        height: 1503,
         alt: "Students working together on an electronics project",
       },
     ],
@@ -58,7 +58,7 @@ const environments = [
     "Structured programmes, workshops and practical sessions.",
     "For Schools",
     "/for-schools/",
-    "build",
+    "student-project",
     "Students experimenting with a wired circuit in class",
   ],
   [
@@ -106,11 +106,11 @@ export default function AboutPage() {
             />
             <Image
               className="w-full rounded-[2rem] rounded-bl-[18%]"
-              src={base + "practical.webp"}
-              width={966}
-              height={1210}
+              src={base + "circuit-team.webp"}
+              width={1200}
+              height={1503}
               sizes="(min-width:1280px) 480px, (min-width:768px) 45vw, 94vw"
-              alt="Students examining breadboard circuits with an educator and a laptop"
+              alt="Two students wiring a circuit together on a breadboard"
               priority
             />
           </div>
@@ -133,12 +133,12 @@ export default function AboutPage() {
             </p>
           </div>
           <Image
-            src={base + "lesson.webp"}
+            src={base + "instruction.webp"}
             width={1152}
             height={785}
             sizes="(min-width:768px) 46vw, 92vw"
             className="w-full rounded-3xl"
-            alt="A student and educator reviewing the code projected above a laptop"
+            alt="A standing educator leading a workshop as students take notes"
           />
         </div>
       </section>
@@ -220,7 +220,7 @@ export default function AboutPage() {
                   alt={alt}
                   fill
                   sizes="(min-width:768px) 32vw, 94vw"
-                  className={file === "build" ? "object-cover object-bottom" : "object-cover"}
+                  className={file === "student-project" ? "object-cover object-bottom" : "object-cover"}
                 />
               </div>
               <h3 className="mt-5 text-xl font-bold">{name}</h3>
