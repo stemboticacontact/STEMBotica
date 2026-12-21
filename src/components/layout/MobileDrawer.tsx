@@ -9,7 +9,7 @@ export function MobileDrawer({ onClose }: { onClose: () => void }) {
       <div className="mt-6 space-y-5">
         <Account close={onClose} />
         <a
-          className="block text-center text-sm underline"
+          className="flex min-h-11 items-center justify-center text-center text-sm underline"
           href={siteConfig.mainSiteUrl}
           target="_blank"
           rel="noopener noreferrer"

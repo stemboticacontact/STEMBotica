@@ -33,7 +33,7 @@ export const en: LocaleDictionary = {
       "Project-based online courses in Robotics, IoT, Arduino, Coding, and AI — with hands-on projects and interactive challenges.",
     quickLinksTitle: "Explore",
     programsTitle: "Programs",
-    legalTitle: "Policies & Legal",
+    legalTitle: "Policies & Support",
     backToMainSite: "Back to main site (stembotica.co.in)",
     rights: "STEMBotica. All rights reserved.",
   },

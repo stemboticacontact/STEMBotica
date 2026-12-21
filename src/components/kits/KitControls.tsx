@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ProductImage";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -23,7 +23,7 @@ const field = "min-h-11 rounded-xl border border-brand-secondary bg-white px-3 t
 export function KitTrail({ name }: { name: string }) {
   const params = useSearchParams();
   const query = new URLSearchParams();
-  for (const key of ["q", "category", "type", "difficulty", "technology", "course", "availability", "max"]) {
+  for (const key of ["q", "category", "type", "difficulty", "technology", "course", "availability", "max", "sort"]) {
     const value = params.get(key);
     if (value) query.set(key, value);
   }

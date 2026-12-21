@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCatalogueReturn } from "@/components/ui/useCatalogueReturn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
@@ -31,10 +31,16 @@ const filters = Object.entries(options).filter(([, values]) => values.length > 1
 const control = "min-h-11 rounded-xl border border-[#cedbd3] bg-white px-3 text-sm text-brand-primary";
 
 export function Guides() {
-  return <GuideList query={useSearchParams().toString()} />;
+  const params = useSearchParams();
+  const query = new URLSearchParams();
+  for (const key of ["q", "category", ...Object.keys(options), "max", "sort"]) {
+    const value = params.get(key);
+    if (value) query.set(key, value);
+  }
+  return <GuideList query={query.toString()} />;
 }
 export function GuideList({ query }: { query: string }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, remember } = useCatalogueReturn("kits", query);
   const params = new URLSearchParams(query);
   const value = (key: string) => params.get(key) ?? "";
   const legacy = value("category");
@@ -46,6 +52,7 @@ export function GuideList({ query }: { query: string }) {
         ? value(key)
         : "";
   const limit = priced && value("max") && Number(value("max")) >= 0 ? value("max") : "";
+  const sort = value("sort") === "name" ? "name" : "";
   const count = filters.filter(([key]) => selected(key)).length + Number(!!limit);
   function update(key?: string, v?: string) {
     const url = new URL(location.href);
@@ -87,6 +94,7 @@ export function GuideList({ query }: { query: string }) {
       (!limit || (k.publishedPrice != null && k.publishedPrice <= Number(limit)))
     );
   });
+  if (sort) results.sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <div className="text-brand-primary">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -116,27 +124,40 @@ export function GuideList({ query }: { query: string }) {
                 key={t}
                 aria-pressed={category === t}
                 onClick={() => update("category", t)}
-                className="min-h-10 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-brand-primary aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white"
+                className="min-h-11 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-brand-primary aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white"
               >
                 {t || "All"}
               </button>
             ))}
           </div>
         )}
-        {(!!filters.length || priced) && (
-          <button
-            className={
-              control +
-              " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-brand-primary"
-            }
-            onClick={() => setOpen(!open)}
-            aria-controls="kit-filters"
-            aria-expanded={open}
-          >
-            <SlidersHorizontal size={16} aria-hidden />
-            Filters{count > 0 && ` (${count})`}
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {(!!filters.length || priced) && (
+            <button
+              className={
+                control +
+                " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-brand-primary"
+              }
+              onClick={() => setOpen(!open)}
+              aria-controls="kit-filters"
+              aria-expanded={open}
+            >
+              <SlidersHorizontal size={16} aria-hidden />
+              Filters{count > 0 && ` (${count})`}
+            </button>
+          )}
+          {guides.length > 1 && (
+            <select
+              aria-label="Sort by"
+              className={control}
+              value={sort}
+              onChange={(e) => update("sort", e.target.value)}
+            >
+              <option value="">Featured</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          )}
+        </div>
       </div>
       <div id="kit-filters" hidden={!open}>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -173,24 +194,40 @@ export function GuideList({ query }: { query: string }) {
         <p role="status">
           {results.length} {results.length === 1 ? "kit" : "kits"}
         </p>
-        {!!(count || legacy || value("q")) && (
+        {results.length > 0 && !!(count || sort || legacy || value("q")) && (
           <button className="min-h-11 cursor-pointer font-semibold underline" onClick={() => update()}>
-            Clear all filters
+            Clear Filters
           </button>
         )}
       </div>
       {results.length ? (
         <div
+          onClickCapture={remember}
           className={`grid gap-5 ${results.length === 1 ? "" : results.length === 2 ? "mx-auto max-w-4xl sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}
         >
+          <h2 className="sr-only">Kit results</h2>
           {results.map((k) => (
             <KitBundleCard key={k.id} kit={k} query={query} horizontal={results.length === 1} />
           ))}
         </div>
       ) : (
-        <p className="p-6 text-center">No kits match these filters.</p>
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center">
+          <h2 className="text-lg font-bold">No kits found</h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Try a shorter search or clear the filters to see all kits.
+          </p>
+          <button
+            className="mt-4 min-h-11 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white"
+            onClick={() => update()}
+          >
+            Clear Filters
+          </button>
+        </div>
       )}
-      <Link href="/for-schools" className="mt-8 inline-flex min-h-11 items-center font-semibold underline">
+      <Link
+        href="/for-schools/#school-enquiry"
+        className="mt-8 inline-flex min-h-11 items-center font-semibold underline"
+      >
         Need bulk kits for a school?
       </Link>
     </div>

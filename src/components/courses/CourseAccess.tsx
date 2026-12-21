@@ -1,5 +1,6 @@
 "use client";
 
+import {supportLink} from "@/lib/support";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -22,7 +23,7 @@ export function KitPurchase({ id, price }: Offer) {
   );
 }
 
-export function CourseAccess({ id, price, children }: Offer & { children: ReactNode }) {
+export function CourseAccess({ id, slug, price, children }: Offer & { slug:string;children: ReactNode }) {
   const [record, setRecord] = useState<unknown>(null);
   const [ready, setReady] = useState(!release.authentication);
   const access = activeAccess(record, id);
@@ -78,7 +79,7 @@ export function CourseAccess({ id, price, children }: Offer & { children: ReactN
       </a>
     </>
   ) : (
-    <Link href="/contact" className={primary}>
+    <Link href={supportLink("course",slug)} className={primary}>
       Enquire about this course <ArrowRight size={16} aria-hidden />
     </Link>
   );

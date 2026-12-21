@@ -1,5 +1,6 @@
 "use client";
 
+import {supportLink,schoolLink} from "@/lib/support";
 import Link from "next/link";
 import { EmailLink } from "@/components/contact/EmailLink";
 import { ExternalLink, MapPin } from "lucide-react";
@@ -59,11 +60,7 @@ export function SiteFooter() {
                   About STEMBotica
                 </Link>
               </li>
-              <li>
-                <Link href="/dashboard" className="hover:text-[#A8C6B0] transition-colors">
-                  My Workspace
-                </Link>
-              </li>
+
             </ul>
           </div>
 
@@ -105,11 +102,9 @@ export function SiteFooter() {
                   Refund & Kit Return Policy
                 </Link>
               </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#A8C6B0] transition-colors">
-                  Parent & School Support
-                </Link>
-              </li>
+              <li><Link href={supportLink("student")} className="hover:underline">Student Support</Link></li>
+              <li><Link href={supportLink("kit")} className="hover:underline">Kit Support</Link></li>
+              <li><Link href={schoolLink} className="hover:underline">School Enquiries</Link></li>
             </ul>
             <div className="mt-3 rounded-xl border border-[#A8C6B0]/30 bg-[#102D27]/60 p-3 text-xs text-slate-200">
               {siteConfig.brandTagline}

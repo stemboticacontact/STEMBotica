@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-21 · PUBLIC-UI · Codex Cloud
+
+- `ui/public-polish` from `eab4405`, implementation `6172a8e`. Grouped catalogue search, gated cart visibility, linked contextual enquiries, added clipboard fallback, restored catalogue position, and refined policies, focus states, contrast and recovery UI. No changes to service release approvals, authorisation, payment or dashboard logic.
+- Passed lint, unit tests, initial Pages build and link scan. Verified keyboard search, contextual enquiries, copy fallback, Back and breadcrumb returns, broken product image fallback and sandbox cart visibility locally. Corrected heading and landmark issues after accessibility scans.
+- [PR #53](https://github.com/stemboticacontact/STEMBotica/pull/53) records final regression results, deployment and [live browser checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50838040282).
+
 ## 2026-12-21 · CONTACT-SUPPORT · Codex Cloud
 
 - `feat/contact-support` from `0cc8bb9`, implementation `596c86c`. Centralised the official email in site configuration and linked it from the footer, policies and Contact. Combined five enquiry types, direct school routing, preview, draft links, copy fallback and seven FAQs. No messages are submitted by the website.

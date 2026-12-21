@@ -1,5 +1,7 @@
 "use client";
 
+import { useSandbox } from "@/lib/useSandbox";
+import { release } from "@/data/release";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, Search, ShoppingCart } from "lucide-react";
@@ -11,6 +13,11 @@ import { SearchModal } from "./SearchModal";
 import { MobileDrawer } from "./MobileDrawer";
 
 export function SiteHeader() {
+  const { testing } = useSandbox();
+  const ordering =
+    testing ||
+    (release.pricing &&
+      ((release.shipping && release.kitOrdering) || (release.authentication && release.paidEnrolment)));
   const { t, cartCount } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -27,31 +34,33 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search courses"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35] cursor-pointer"
+              aria-label="Search courses and STEM kits"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35] cursor-pointer"
             >
               <Search className="h-5 w-5" />
             </button>
 
-            <Link
-              href="/cart"
-              aria-label={`${t.nav.cart} (${cartCount} items)`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35]"
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {cartCount > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B84B0B] px-1 text-[10px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
+            {ordering && (
+              <Link
+                href="/cart"
+                aria-label={`${t.nav.cart} (${cartCount} items)`}
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35]"
+              >
+                <ShoppingCart className="h-5 w-5" />
+                {cartCount > 0 && (
+                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B84B0B] px-1 text-[10px] font-bold text-white">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+            )}
 
             <Account />
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label={t.nav.openMenu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>

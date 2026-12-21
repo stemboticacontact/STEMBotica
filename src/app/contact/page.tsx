@@ -9,7 +9,8 @@ import { catalogue, guides } from "@/data/catalogue";
 import { siteStyles as ui } from "@/lib/siteStyles";
 import Enquiry from "./Enquiry";
 
-const schoolLink = "/for-schools/#school-enquiry";
+import {schoolLink} from "@/lib/support";
+import {CopyContact} from "@/components/contact/CopyContact";
 const description = "Have a question about our courses, STEM kits or school programmes? We're here to help.";
 export const metadata = {
   title: "Contact and Support | STEMBotica",
@@ -106,16 +107,17 @@ export default function ContactPage() {
                 [MapPin, "Location", siteConfig.location.addressPlaceholder],
               ] as const
             ).map(([Icon, label, value]) => (
-              <li key={label} className="flex items-start gap-3">
+              <li key={label} className="relative flex items-start gap-2">
                 <Icon size={20} className="shrink-0" aria-hidden />
-                <div>
+                <div className="min-w-0 flex-1">
                   <strong className="block">{label}</strong>
                   {value}
                 </div>
+                {(label==="Email"||label==="WhatsApp") && <CopyContact label={label} value={label==="Email"?siteConfig.contact.email:whatsappDisplayNumber}/>}
               </li>
             ))}
           </ul>
-          <SocialLinks className="mt-6 border-t border-brand-primary/20 pt-5" />
+          <SocialLinks label="Contact social profiles" className="mt-6 border-t border-brand-primary/20 pt-5" />
         </aside>
       </Enquiry>
       <section className="mx-auto mt-12 max-w-4xl">

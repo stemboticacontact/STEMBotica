@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ProductImage";
 import Link from "next/link";
 import { CalendarDays, ChartNoAxesColumn, Check, ChevronDown, LockKeyhole, Play } from "lucide-react";
 import { catalogue, guides, type PublicCourse } from "@/data/catalogue";
@@ -74,9 +74,9 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
             </li>
             <li className="flex items-center gap-2">
               <CalendarDays size={18} aria-hidden />
-              {months}-month access
+              Access validity: {months} {months===1?"month":"months"}
             </li>
-            {full?.duration && <li>{full.duration}</li>}
+            {full?.duration && <li>Learning time: {full.duration}</li>}
             {full?.lessonCount != null && <li>{full.lessonCount} lessons</li>}
             {full?.projectCount != null && <li>{full.projectCount} projects</li>}
             {release.certificates && full?.certificateEligible != null && (
@@ -84,7 +84,7 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
             )}
           </ul>
         </header>
-        <CourseAccess id={c.id} price={c.publishedPrice}>
+        <CourseAccess slug={c.slug} id={c.id} price={c.publishedPrice}>
           <div id="overview" className="bg-brand-primary text-white">
             <h2 className="flex items-center gap-2 px-5 py-3 text-base font-semibold">
               <Play size={15} aria-hidden />

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import {refundLink} from "@/lib/support";
 import { EmailLink } from "@/components/contact/EmailLink";
 import { siteStyles } from "@/lib/siteStyles";
 import type { Metadata } from "next";
@@ -53,7 +55,7 @@ export default function RefundPage() {
           </p>
         </section>
       </div>
-      <p className="mt-6 text-sm">Questions about refunds or kit returns? Email <EmailLink />.</p>
+      <p className="mt-6 text-sm">Questions about refunds or kit returns? <Link className="underline" href={refundLink}>Ask about a refund</Link> or email <EmailLink />.</p>
     </article>
   );
 }

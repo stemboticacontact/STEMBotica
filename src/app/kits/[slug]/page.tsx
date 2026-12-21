@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import {supportLink} from "@/lib/support";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -173,7 +174,7 @@ export default async function KitDetails(props: Params) {
             <p className="mt-2">
               {kit.returns ?? "Please confirm the return terms before placing an order."}
             </p>
-            <Link href="/contact" className="inline-block py-3 font-semibold underline">
+            <Link href={supportLink("kit",kit.slug)} className="inline-block py-3 font-semibold underline">
               Contact STEMBotica
             </Link>
           </section>
