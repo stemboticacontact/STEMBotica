@@ -1,3 +1,4 @@
+import { AccountFrame } from "@/components/layout/AccountFrame";
 import {siteConfig} from "@/data/site";
 import type { Metadata } from "next";
 import "@fontsource/poppins/600.css";
@@ -48,12 +49,9 @@ export default function RootLayout({
         </a>
         <AnalyticsPlaceholders />
         <AppProvider>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
+          <AccountFrame header={<SiteHeader />} footer={<><SiteFooter /><WhatsAppButton /></>}>
             {children}
-          </main>
-          <SiteFooter />
-          <WhatsAppButton />
+          </AccountFrame>
         </AppProvider>
       </body>
     </html>

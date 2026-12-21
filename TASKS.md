@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| ACCOUNT-UI | Frontend implemented | [PR #54](https://github.com/stemboticacontact/STEMBotica/pull/54) tracks Part 8.4, Pages and live verification. Next connect approved identity, OTP, recovery and session services before enabling submissions. | feat/account-ui / Codex Cloud |
 | PUBLIC-UI | Implemented | [PR #53](https://github.com/stemboticacontact/STEMBotica/pull/53) tracks the public UI pass, Pages deployment and live checks. | ui/public-polish / Codex Cloud |
 | CONTACT-SUPPORT | Implemented | [PR #52](https://github.com/stemboticacontact/STEMBotica/pull/52) tracks Part 7, deployment and public checks. Drafts only, no backend or ticket creation. | feat/contact-support / Codex Cloud |
 | WORKSHOP-PHOTOS | Implemented | [PR #51](https://github.com/stemboticacontact/STEMBotica/pull/51) tracks updated About and For Schools images, Pages deployment and live checks. | refine/workshop-photos / Codex Cloud |

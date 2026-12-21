@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/cart", "/checkout", "/dashboard","/login"].map(route=>new URL(siteConfig.subdomainUrl).pathname+route),
+        disallow: ["/cart", "/checkout", "/dashboard","/login", "/register", "/forgot-password"].map(route=>new URL(siteConfig.subdomainUrl).pathname+route),
       },
     ],
     sitemap: siteConfig.subdomainUrl+"/sitemap.xml",

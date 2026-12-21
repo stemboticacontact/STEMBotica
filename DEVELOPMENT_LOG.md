@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-21 · ACCOUNT-UI · Codex Cloud
+
+- Part 8.4 on `feat/account-ui` from `f28b46b`, implementation `dc0891d`. Added personal and school tabs, registration, recovery, verification and session UI. Removed public sample access, limited return paths to public courses and kits, and retained course selection across Contact topics.
+- Verified lint, 18 automated tests, Pages export, type checking, link scan, smoke checks and Chromium account checks at 320, 390, 768, 1024 and 1440 px. Separate local testing export covered OTP, resend, password reset, session and sample role states. No account service, payment or dashboard changes.
+- See [PR #54](https://github.com/stemboticacontact/STEMBotica/pull/54) for merge, Pages and [live checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50892049363). Authentication and recovery remain gated pending backend integration.
+
 ## 2026-12-21 · PUBLIC-UI · Codex Cloud
 
 - `ui/public-polish` from `eab4405`, implementation `6172a8e`. Grouped catalogue search, gated cart visibility, linked contextual enquiries, added clipboard fallback, restored catalogue position, and refined policies, focus states, contrast and recovery UI. No changes to service release approvals, authorisation, payment or dashboard logic.
