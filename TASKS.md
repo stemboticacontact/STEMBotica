@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| WORKSHOP-PHOTOS | Implemented | [PR #51](https://github.com/stemboticacontact/STEMBotica/pull/51) tracks updated About and For Schools images, Pages deployment and live checks. | refine/workshop-photos / Codex Cloud |
 | ABOUT-REFINEMENTS | Implemented | [PR #50](https://github.com/stemboticacontact/STEMBotica/pull/50) tracks the About copy, photography, skills and parking controls. Confirm Pages and live checks in the PR. | refine/about-experiment / Codex Cloud |
 | ABOUT-ROOTS | Implemented | [PR #49](https://github.com/stemboticacontact/STEMBotica/pull/49) tracks the illustrated About page, parking experiment and live verification. | feat/about-roots / Codex Cloud |
 | SCHOOL-PHOTOS | Implemented | [PR #48](https://github.com/stemboticacontact/STEMBotica/pull/48) tracks the replacement hero and two gallery photos with live verification. | ui/school-photos / Codex Cloud |

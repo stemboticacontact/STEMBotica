@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-21 · WORKSHOP-PHOTOS · Codex Cloud
+
+- `refine/workshop-photos` from `4e7f1ab`, implementation `5748ff7`. Replaced the About hero and social preview with a student circuit activity and the seated educator with a standing instructor. Restored the About school panel and For Schools hero from approved originals without added blur. Removed obsolete photo assets and updated site-wide selection guidance.
+- Lint, 18 unit tests, production build, desktop and mobile visual review and retired file/reference scan passed. [PR #51](https://github.com/stemboticacontact/STEMBotica/pull/51) tracks responsive browser results, deployment and [verification of the live pages and image files](https://github.com/stemboticacontact/STEMBotica/actions/runs/50766878600).
+
 ## 2026-12-21 · ABOUT-REFINEMENTS · Codex Cloud
 
 - `refine/about-experiment` from `05bcdf1`, implementation `315bc39`. Revised About copy, approved workshop photography and simulation screenshot. Added a six-skill row, guided parking controls and reset. Preserved the mission, vision, SVG illustrations, shared header and footer.
