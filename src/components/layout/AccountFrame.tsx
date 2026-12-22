@@ -14,7 +14,9 @@ export function AccountFrame({
   footer: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const minimal = /^\/(login|register|forgot-password)\/?$/.test(usePathname());
+  const path = usePathname();
+  const minimal = /^\/(login|register|forgot-password)\/?$/.test(path);
+  if (/^\/dashboard\/student\/?$/.test(path)) return <main id="main-content">{children}</main>;
   return (
     <>
       {minimal ? (

@@ -16,13 +16,8 @@ export const workspaces = {
   student: {
     title: "Student",
     description: "Pick up your lessons, build projects, and see what you’ve achieved.",
-    access: "Access through your parent or school",
-    sections: [
-      { title: "My courses", description: "Continue your enrolled courses.", rows: [["Introduction to Robotics", "Build an obstacle-avoiding robot", "In progress"], ["Smart Street Light with Arduino", "Build a smart street light", "Not started"]] },
-      { title: "Lessons", description: "Work through your robotics lessons at your own pace.", rows: [["Meet your robot kit", "10 min · Introduction", "Completed"], ["Test the ultrasonic sensor", "20 min · Hands-on lesson", "Ready"], ["Build your rover", "35 min · Project lesson", "Ready"]], action: ["Mark complete", "Completed"] },
-      { title: "Projects", description: "Track the builds you’re working on.", rows: [["Obstacle-avoiding rover", "Sketch your wiring before assembling the rover", "Draft"], ["Traffic light circuit", "Trainer feedback is available", "Reviewed"]], action: ["Submit for review", "Submitted"] },
-      { title: "Achievements", description: "See milestones you’ve earned in your courses.", rows: [["Circuit Starter", "Completed your first circuit", "Earned"], ["Robotics Builder", "Complete and submit the rover", "In progress"]] },
-    ],
+    access: "Personal or school account",
+    sections: [] as WorkspaceSection[],
   },
   parent: {
     title: "Parent",

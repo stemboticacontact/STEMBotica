@@ -151,7 +151,7 @@ export function Account({ close }: { close?: () => void }) {
   const login = accountLink("/login", usePathname());
   const actions =
     role === "student"
-      ? ["My courses", "Lessons", "Achievements"]
+      ? ["My courses"]
       : role === "parent"
         ? ["Learners", "Progress", "Orders"]
         : role === "trainer"
