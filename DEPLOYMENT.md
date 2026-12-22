@@ -6,6 +6,12 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Student preview
+
+Run `npm ci` and `npm run preview:student` from the repository, then open [Personal](http://127.0.0.1:3055/dashboard/student/?preview=personal) or [School](http://127.0.0.1:3055/dashboard/student/?preview=school) on that computer. The Preview menu also covers single, empty, completed, expired and renewed examples. Only the dedicated loopback development command opens the preview directly. Use fictional data only. Stop it before building in the same directory.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student.py` during preview. Optional `AXE_PATH` points to axe.min.js and `STUDENT_CAPTURES` to an existing screenshot folder outside the repository. Verify the default Pages export contains no StudentPreview module or school fixtures. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student_gate.py http://127.0.0.1:8765/STEMBotica/` against the served Pages export and the published site. Both preview query values must redirect to sign-in, even with stale browser role data.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.
