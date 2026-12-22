@@ -2,6 +2,12 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-22 · STUDENT-HUB · Codex Cloud
+
+- Part 8.5A on `feat/student-hub` from `eb200ac`, implementation `33ec761`. Student dashboard, course statuses, expiry reminders and school-specific actions use isolated fixtures. [Preview instructions](DEPLOYMENT.md#student-preview). No backend, payment or lesson access changes.
+- Lint, 20 tests, TypeScript, Pages build, static link scan and Chromium at 320, 390, 768, 1024 and 1440 px. Checked navigation, personal and school scenarios, empty, completed and renewed states, keyboard controls and mobile/desktop axe scans.
+- See [PR #55](https://github.com/stemboticacontact/STEMBotica/pull/55) for deployment and [live gate checks](https://github.com/stemboticacontact/STEMBotica/actions/runs/50967057420). Public student routes must continue to redirect to login.
+
 ## 2026-12-21 · ACCOUNT-UI · Codex Cloud
 
 - Part 8.4 on `feat/account-ui` from `f28b46b`, implementation `dc0891d`. Added personal and school tabs, registration, recovery, verification and session UI. Removed public sample access, limited return paths to public courses and kits, and retained course selection across Contact topics.

@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-22
+
+- Prepared Student Dashboard and My Courses for private development review. Public sign-in remains restricted.
+
 ## 2026-12-21
 
 - Added separate personal and school sign-in options and personal registration and recovery screens. Account services remain unavailable. Contact now keeps the chosen course when changing enquiry categories.
