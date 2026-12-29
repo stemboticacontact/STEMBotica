@@ -48,6 +48,7 @@ with sync_playwright() as pw:
             expect(page.locator("#desktop-curriculum")).to_be_hidden()
             page.get_by_role("button", name="Show curriculum").click()
         else:
+            expect(page.get_by_role("button", name="Hide curriculum", include_hidden=True)).to_be_hidden()
             page.locator("summary").get_by_text("Course Curriculum").click()
             expect(page.locator("details").get_by_text("Complete the project first")).to_be_visible()
         capture("lesson-video")

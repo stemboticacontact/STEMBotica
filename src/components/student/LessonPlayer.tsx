@@ -197,7 +197,7 @@ export function LessonPlayer({
               <span>{percent}%</span>
             </p>
             <progress
-              className="block h-2 w-full accent-[#277357]"
+              className="block h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#dae6dc] [&::-webkit-progress-value]:bg-[#277357] [&::-moz-progress-bar]:bg-[#277357]"
               value={count}
               max={lessons.length}
               aria-label="Overall course progress"
@@ -231,7 +231,7 @@ export function LessonPlayer({
                 </h2>
               </div>
               <button
-                className={secondary + " hidden lg:inline-flex"}
+                className={secondary.replace("inline-flex", "hidden lg:inline-flex")}
                 aria-expanded={!collapsed}
                 aria-controls="desktop-curriculum"
                 onClick={() => collapse(!collapsed)}
