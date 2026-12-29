@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-29 · LESSON-PLAYER · Codex Cloud
+
+- Part 8.5B.1 from `3775f87`. Added course actions, a responsive player, module navigation, one-outcome practical switching, sample resources and session-local playback restoration. Native controls provide seeking, volume, fullscreen and captions. Quality selection appears when multiple sources are supplied. Student preview uses a single public overview clip per course.
+- [PR #57](https://github.com/stemboticacontact/STEMBotica/pull/57) records tests, deployment and live access verification. Real protected content, assessment scoring and backend storage remain pending.
+
 ## 2026-12-29 · STUDENT-HUB refinements · Codex Cloud
 
 - Part 8.5A follow-up from `5c3593d`. The dashboard features one course and keeps it in My Courses. Added a first-lesson state, proportionate expiry reminders, completion feedback and an eligible certificate preview action. School expiry still routes to coordinator guidance.

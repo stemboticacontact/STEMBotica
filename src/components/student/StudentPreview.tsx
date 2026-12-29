@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { LessonPlayer } from "./LessonPlayer";
+import { loadProgress } from "./lesson-progress";
+import { previewModules } from "./lesson-data";
 import { useSearchParams } from "next/navigation";
 import { StudentHub } from "./StudentHub";
 import type { Student, Course } from "./learning";
@@ -92,11 +96,43 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
   const scenario = scenarios.find((name) => name.toLowerCase() === params.get("preview")) ?? "Personal";
   const today = new Date().toISOString().slice(0, 10);
   const student = sample(scenario, today);
+  const selection = params.get("learn");
+  const course = student.courses.find((item) => item.id === selection && item.expires >= today);
+  const storageKey = (id: Course["id"]) => "stembotica.lesson-preview." + scenario + "." + id;
+  const back =
+    "/dashboard/student/?" + new URLSearchParams({ preview: scenario.toLowerCase(), section: "My courses" });
+  if (selection)
+    return course ? (
+      <LessonPlayer
+        key={storageKey(course.id)}
+        course={course}
+        back={back}
+        storageKey={storageKey(course.id)}
+      />
+    ) : (
+      <section className="mx-auto max-w-3xl space-y-4 px-4 py-10 text-brand-primary">
+        <h1 className="text-2xl font-semibold">Course unavailable</h1>
+        <p>This preview account needs active enrolment to open the lesson player.</p>
+        <Link href={back} className="font-semibold underline">
+          Back to My Courses
+        </Link>
+      </section>
+    );
+  const updated = student.courses.map((item) => {
+    const record = loadProgress(storageKey(item.id));
+    if (!record.completed.length && !record.lastLesson) return item;
+    const lessons = previewModules(item).flatMap((module) => module.lessons);
+    const current = lessons.find((lesson) => lesson.id === record.lastLesson);
+    const completed = lessons.filter(
+      (lesson, index) => index < item.completed || record.completed.includes(lesson.id),
+    ).length;
+    return { ...item, completed, lesson: current?.title ?? item.lesson, lastStudied: today };
+  });
   return (
     <>
       <StudentHub
         key={scenario}
-        student={student}
+        student={{ ...student, courses: updated }}
         today={today}
         preview={
           <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">

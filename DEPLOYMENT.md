@@ -12,6 +12,12 @@ Run `npm ci` and `npm run preview:student` from the repository, then open [Perso
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student.py` during preview. Optional `AXE_PATH` points to axe.min.js and `STUDENT_CAPTURES` to an existing screenshot folder outside the repository. Verify the default Pages export contains no StudentPreview module or school fixtures. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student_gate.py http://127.0.0.1:8765/STEMBotica/` against the served Pages export and the published site. Both preview query values must redirect to sign-in, even with stale browser role data.
 
+### Lesson player preview
+
+From the local student preview, open **Resume Learning** on the personal dashboard for the robotics video example. The curriculum also has a practical, a project and a reflection activity. Use **Ready to start** for a digital practical and **Renewed** for the hardware-only example. The player uses the existing public overview clips and fictional lessons and downloads. Position, last lesson and completion are stored in the current browser session per preview scenario and course.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_lesson.py`. Set `LESSON_CAPTURES` to an existing folder outside the repository to capture screenshots. The default production export must redirect direct lesson query URLs to sign-in. Before release to students, the backend must validate enrolment and prerequisites, serve entitled materials, and persist completion and playback progress. Keep one completion record per practical outcome.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.
