@@ -139,7 +139,7 @@ export function LessonPlayer({
                 return (
                   <li key={item.id}>
                     <button
-                      className="flex min-h-12 w-full items-center gap-2 rounded-lg p-2 text-left text-sm hover:bg-brand-primary-light aria-current:bg-brand-primary-light disabled:text-slate-600"
+                      className="flex min-h-12 w-full items-center gap-2 rounded-lg p-2 text-left text-sm hover:bg-brand-primary-light aria-[current=step]:bg-brand-primary-light disabled:text-slate-600"
                       disabled={isLocked}
                       aria-current={item.id === lesson.id ? "step" : undefined}
                       onClick={() => navigate(lessons.indexOf(item))}

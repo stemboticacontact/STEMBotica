@@ -97,9 +97,14 @@ export function previewModules(course: Course): Module[] {
     };
   });
   const split = Math.max(1, Math.min(course.lessons - 4, Math.floor(course.lessons / 2)));
+  const hasMiddleModule = course.module.startsWith("Module 3");
+  const foundationsEnd = hasMiddleModule ? Math.floor(split / 2) : split;
   return [
-    { title: "Module 1 · Foundations", lessons: lessons.slice(0, split) },
-    { title: course.module, lessons: lessons.slice(split) },
+    { title: "Module 1 · Foundations", lessons: lessons.slice(0, foundationsEnd) },
+    ...(hasMiddleModule
+      ? [{ title: "Module 2 · Preparing a test", lessons: lessons.slice(foundationsEnd, split) }]
+      : []),
+    { title: course.module.replace(/^Module 1/, "Module 2"), lessons: lessons.slice(split) },
   ];
 }
 

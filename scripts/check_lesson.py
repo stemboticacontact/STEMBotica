@@ -1,5 +1,6 @@
 """Exercise isolated lesson player fixtures in the loopback development server."""
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -89,7 +90,11 @@ with sync_playwright() as pw:
             page.goto(root+f"?preview={flavor}&learn={course}")
             if width<1024:
                 page.locator("summary").get_by_text("Course Curriculum").click()
-            page.get_by_role("button",name="Test an input Practical").click()
+            target = page.get_by_role("button",name=re.compile("^Test an input"))
+            module = page.get_by_role("button",name=re.compile("Module 2 · (Getting started|Connectivity)"))
+            if module.get_attribute("aria-expanded") == "false":
+                module.click()
+            target.click()
             expect(page.get_by_role("tab")).to_have_count(0)
             expect(page.get_by_role("link",name="Open the Python shell" if flavor.startswith("ready") else "View optional compatible kit")).to_be_visible()
         page.goto(root+"?preview=all+completed")
