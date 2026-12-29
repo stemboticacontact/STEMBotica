@@ -21,7 +21,7 @@ export function LessonVideo({
   onEnd: () => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
-  const resume = useRef(position);
+  const [startAt, setStartAt] = useState(position);
   const [quality, setQuality] = useState(0);
   const [rate, setRate] = useState(1);
   const [caption, setCaption] = useState("");
@@ -47,7 +47,7 @@ export function LessonVideo({
         className="aspect-video w-full rounded-xl bg-[#092b24]"
         aria-label="Lesson video preview"
         ref={video}
-        src={sources[quality].src}
+        src={sources[quality].src + (startAt > 0 ? "#t=" + startAt : "")}
         poster={poster}
         controls
         playsInline
@@ -55,7 +55,6 @@ export function LessonVideo({
         preload="metadata"
         onLoadedMetadata={(e) => {
           const media = e.currentTarget;
-          if (resume.current > 0 && resume.current < media.duration) media.currentTime = resume.current;
           media.playbackRate = rate;
         }}
         onTimeUpdate={(e) => onPosition(e.currentTarget.currentTime)}
@@ -110,7 +109,7 @@ export function LessonVideo({
               className="min-h-11 rounded-lg border border-slate-300 bg-white px-2"
               value={quality}
               onChange={(e) => {
-                resume.current = video.current?.currentTime ?? 0;
+                setStartAt(video.current?.currentTime ?? 0);
                 setQuality(Number(e.target.value));
               }}
             >
