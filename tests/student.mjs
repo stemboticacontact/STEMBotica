@@ -6,6 +6,10 @@ test('Access includes the expiry date and alerts only during the last 30 days',(
   const course={completed:3, lessons:10, expires:"2027-01-31"};
   assert.equal(progress(course,"2026-12-31").reminder,"");
   assert.equal(progress(course,"2027-01-01").reminder,"Expires in 30 days");
+  assert.equal(progress(course,"2027-01-23").urgent,false);
+  assert.equal(progress(course,"2027-01-24").urgent,true);
+  assert.equal(progress(course,"2027-01-31").urgent,true);
+  assert.equal(progress(course,"2027-02-01").urgent,false);
   assert.equal(progress(course,"2027-01-30").reminder,"Expires in 1 day");
   assert.equal(progress(course,"2027-01-31").reminder,"Expires today");
   assert.equal(progress(course,"2027-02-01").status,"Expired");

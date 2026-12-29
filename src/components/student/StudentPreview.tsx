@@ -10,6 +10,9 @@ const scenarios = [
   "Personal",
   "School",
   "One course",
+  "Ready to start",
+  "Expiring soon",
+  "Completed without certificate",
   "New personal",
   "New school",
   "All completed",
@@ -66,15 +69,21 @@ function sample(scenario: string, today: string): Student {
     ? []
     : scenario === "One course"
       ? [robot]
-      : scenario === "All completed"
-        ? [rgb]
-        : scenario === "Expired"
-          ? [iot]
-          : scenario === "Renewed"
-            ? [{ ...iot, expires: date(364) }]
-            : school
-              ? [lamp, coding, rgb, iot]
-              : [robot, lamp, coding, rgb, iot];
+      : scenario === "Ready to start"
+        ? [coding]
+        : scenario === "Expiring soon"
+          ? [{ ...lamp, expires: date(5) }]
+          : scenario === "Completed without certificate"
+            ? [{ ...rgb, certificate: false }]
+            : scenario === "All completed"
+              ? [rgb]
+              : scenario === "Expired"
+                ? [iot]
+                : scenario === "Renewed"
+                  ? [{ ...iot, expires: date(364) }]
+                  : school
+                    ? [lamp, coding, rgb, iot]
+                    : [robot, lamp, coding, rgb, iot];
   return school ? { name: "Aarav", school: "Willow Grove School", courses } : { name: "Ananya", courses };
 }
 

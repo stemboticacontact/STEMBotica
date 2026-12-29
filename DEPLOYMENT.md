@@ -8,7 +8,7 @@
 
 ### Student preview
 
-Run `npm ci` and `npm run preview:student` from the repository, then open [Personal](http://127.0.0.1:3055/dashboard/student/?preview=personal) or [School](http://127.0.0.1:3055/dashboard/student/?preview=school) on that computer. The Preview menu also covers single, empty, completed, expired and renewed examples. Only the dedicated loopback development command opens the preview directly. Use fictional data only. Stop it before building in the same directory.
+Run `npm ci` and `npm run preview:student` from the repository, then open [Personal](http://127.0.0.1:3055/dashboard/student/?preview=personal) or [School](http://127.0.0.1:3055/dashboard/student/?preview=school) on that computer. The Preview menu also covers single-course, ready-to-start, empty, expiring-soon, expired, renewed and completion examples with and without certificate eligibility. Only the dedicated loopback development command opens the preview directly. Use fictional data only. Stop it before building in the same directory.
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student.py` during preview. Optional `AXE_PATH` points to axe.min.js and `STUDENT_CAPTURES` to an existing screenshot folder outside the repository. Verify the default Pages export contains no StudentPreview module or school fixtures. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student_gate.py http://127.0.0.1:8765/STEMBotica/` against the served Pages export and the published site. Both preview query values must redirect to sign-in, even with stale browser role data.
 

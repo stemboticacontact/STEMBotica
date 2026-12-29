@@ -20,6 +20,7 @@ export function progress(course: Course, today: string) {
     percent: Math.floor((course.completed * 100) / course.lessons),
     complete,
     expired,
+    urgent: days >= 0 && days <= 7,
     reminder:
       expired || days > 30
         ? ""

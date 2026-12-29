@@ -48,12 +48,16 @@ with sync_playwright() as pw:
                 p.get_by_label("Expand sidebar").click()
             else:
                 click("More")
+            featured = p.locator("main section").filter(has=p.get_by_role("button",name="Resume Learning",exact=True))
+            title = featured.locator("h3").inner_text()
+            assert not p.locator("article").get_by_role("heading",name=title,exact=True).count()
             click("Resume Learning")
             p.get_by_role("link",name="View All").click()
             tabs=p.get_by_role("tab")
             expect(tabs).to_have_count(4,timeout=30000)
             expect(select).to_have_value(account.title())
             expect(p.locator("article")).to_have_count(4 if school else 5)
+            expect(p.locator("article").get_by_role("heading",name=title,exact=True)).to_have_count(1)
             assert ("Willow Grove School" in p.locator("body").inner_text()) == school
             p.get_by_text("Expires in 18 days").first.wait_for()
             check(account+"-courses")
@@ -62,20 +66,32 @@ with sync_playwright() as pw:
             expect(tabs.nth(1)).to_be_focused()
             click("Continue Learning")
             tabs.nth(2).click()
+            expect(p.get_by_text("Congratulations on completing this course!")).to_be_visible()
+            click("View Certificate")
             click("Review Course")
             tabs.last.click()
             assert not p.get_by_text("Renew Access" if school else "Contact School").count()
             click("Contact School" if school else "Renew Access")
             p.get_by_role("link",name="Dashboard",exact=True).click()
             expect(tabs).to_have_count(0,timeout=30000)
-        for state,count in [("One course",1),("New personal",0),("New school",0),("All completed",1),("Expired",0),("Renewed",1)]:
+        for state,count in [("One course",0),("Ready to start",0),("Expiring soon",0),("New personal",0),("New school",0),("All completed",1),("Completed without certificate",1),("Expired",1),("Renewed",0)]:
             select.select_option(state)
             expect(p.locator("article")).to_have_count(count)
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if state.startswith("New"):
                 assert p.get_by_text("Explore Courses").count()==int(state=="New personal")
+            if state=="Ready to start":
+                click("Start Learning")
+            if state=="Expiring soon":
+                expect(p.get_by_text("Expires in 5 days")).to_have_class("mt-2 inline-block rounded-lg bg-[#ffedd5] px-2.5 py-1.5 font-bold text-[#822b0c]")
+            if state=="One course":
+                expect(p.get_by_role("link",name="View All Courses")).to_be_visible()
+            if state=="Completed without certificate":
+                assert not p.get_by_role("button",name="View Certificate").count()
+            if state=="Expired":
+                click("Renew Access")
             if state=="Renewed":
-                expect(p.locator("article [role=progressbar]")).to_have_attribute("aria-valuenow","40")
+                expect(p.locator("main [role=progressbar]")).to_have_attribute("aria-valuenow","40")
         if width<1024:
             p.get_by_role("button",name="More").click()
         assert "topic=student" in p.get_by_role("link",name="Help & Support").get_attribute("href")
