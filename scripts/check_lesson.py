@@ -49,7 +49,7 @@ with sync_playwright() as pw:
             page.get_by_role("button", name="Show curriculum").click()
         else:
             page.locator("summary").get_by_text("Course Curriculum").click()
-            expect(page.get_by_text("Complete the project first")).to_be_visible()
+            expect(page.locator("details").get_by_text("Complete the project first")).to_be_visible()
         capture("lesson-video")
         page.get_by_role("button",name="Complete & Next").click()
         expect(title).to_have_text("Test an input")
