@@ -191,6 +191,9 @@ export function StudentHub({
     "/dashboard/student/" +
     (params.has("preview") ? "?preview=" + encodeURIComponent(params.get("preview") || "") : "");
   const list = home + (params.has("preview") ? "&" : "?") + "section=My%20courses";
+  function courseHref(course: Course) {
+    return list + "&learn=" + course.id;
+  }
   const Title = all ? "h2" : "h3";
   const navigation: Item[] = [
     { name: "Dashboard", icon: LayoutDashboard, href: home, current: !all },
@@ -282,13 +285,10 @@ export function StudentHub({
                 </div>
                 {!starting && <Meter course={current.course} percent={current.percent} hero />}
                 <AccessDate {...current} featured />
-                <button
-                  className={primary + " w-full sm:w-auto"}
-                  onClick={() => open({ title: featuredAction, course: current.course })}
-                >
+                <Link className={primary + " w-full sm:w-auto"} href={courseHref(current.course)}>
                   <Play size={16} fill="currentColor" aria-hidden />
                   {featuredAction}
-                </button>
+                </Link>
               </div>
             </section>
           )}
@@ -420,12 +420,21 @@ export function StudentHub({
                             View Certificate
                           </button>
                         )}
-                        <button
-                          className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
-                          onClick={() => open({ title: action, course })}
-                        >
-                          {action}
-                        </button>
+                        {expired ? (
+                          <button
+                            className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
+                            onClick={() => open({ title: action, course })}
+                          >
+                            {action}
+                          </button>
+                        ) : (
+                          <Link
+                            className="flex min-h-11 items-center justify-center rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
+                            href={courseHref(course)}
+                          >
+                            {action}
+                          </Link>
+                        )}
                       </div>
                     </article>
                   );

@@ -12,10 +12,10 @@ with sync_playwright() as pw:
         p.on("pageerror", lambda error:errors.append(str(error)))
         p.add_init_script("""sessionStorage.setItem('stembotica-demo-account','student');
           new MutationObserver(()=>{
-            if(document.querySelector('[aria-label="Learning summary"],[aria-label="Course status"]'))
+            if(document.querySelector('[aria-label="Learning summary"],[aria-label="Course status"],#lesson-title'))
               sessionStorage.setItem('dashboard-visible','yes');
           }).observe(document,{childList:true,subtree:true});""")
-        for query in ("?preview=personal","?preview=school&section=My%20courses"):
+        for query in ("?preview=personal","?preview=school&section=My%20courses","?preview=personal&learn=course-intro-robotics"):
             response=p.goto(base+"dashboard/student/"+query)
             assert response.ok and "Opening your workspace" in response.text()
             p.wait_for_url(base+"login/", timeout=25000)

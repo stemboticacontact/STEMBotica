@@ -22,6 +22,13 @@ def check(label):
         p.screenshot(path=Path(folder)/f"{label}-{width}.png", full_page=width==1440)
 
 
+def open_lesson(name):
+    p.get_by_role("link",name=name,exact=True).first.click()
+    expect(p.locator("#lesson-title")).to_be_visible()
+    p.go_back()
+    expect(p.get_by_role("combobox",name="Preview")).to_be_visible()
+
+
 def click(name):
     p.get_by_role("button",name=name,exact=True).first.click()
     expect(p.get_by_role("dialog")).to_be_visible()
@@ -48,10 +55,10 @@ with sync_playwright() as pw:
                 p.get_by_label("Expand sidebar").click()
             else:
                 click("More")
-            featured = p.locator("main section").filter(has=p.get_by_role("button",name="Resume Learning",exact=True))
+            featured = p.locator("main section").filter(has=p.get_by_role("link",name="Resume Learning",exact=True))
             title = featured.locator("h3").inner_text()
             assert not p.locator("article").get_by_role("heading",name=title,exact=True).count()
-            click("Resume Learning")
+            open_lesson("Resume Learning")
             p.get_by_role("link",name="View All").click()
             tabs=p.get_by_role("tab")
             expect(tabs).to_have_count(4,timeout=30000)
@@ -61,14 +68,14 @@ with sync_playwright() as pw:
             assert ("Willow Grove School" in p.locator("body").inner_text()) == school
             p.get_by_text("Expires in 18 days").first.wait_for()
             check(account+"-courses")
-            click("Start Learning")
+            open_lesson("Start Learning")
             tabs.first.press("ArrowRight")
             expect(tabs.nth(1)).to_be_focused()
-            click("Continue Learning")
+            open_lesson("Continue Learning")
             tabs.nth(2).click()
             expect(p.get_by_text("Congratulations on completing this course!")).to_be_visible()
             click("View Certificate")
-            click("Review Course")
+            open_lesson("Review Course")
             tabs.last.click()
             assert not p.get_by_text("Renew Access" if school else "Contact School").count()
             click("Contact School" if school else "Renew Access")
@@ -81,7 +88,7 @@ with sync_playwright() as pw:
             if state.startswith("New"):
                 assert p.get_by_text("Explore Courses").count()==int(state=="New personal")
             if state=="Ready to start":
-                click("Start Learning")
+                open_lesson("Start Learning")
             if state=="Expiring soon":
                 expect(p.get_by_text("Expires in 5 days")).to_have_class("mt-2 inline-block rounded-lg bg-[#ffedd5] px-2.5 py-1.5 font-bold text-[#822b0c]")
             if state=="One course":
