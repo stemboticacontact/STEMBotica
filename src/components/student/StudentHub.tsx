@@ -77,6 +77,45 @@ function Meter({ course, percent, hero = false }: { course: Course; percent: num
   );
 }
 
+function AccessDate({
+  course,
+  expired,
+  reminder,
+  urgent,
+  featured = false,
+}: {
+  course: Course;
+  expired: boolean;
+  reminder: string;
+  urgent: boolean;
+  featured?: boolean;
+}) {
+  return (
+    <div className={featured ? "text-xs text-[#d0e3da]" : "text-xs text-slate-600"}>
+      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <CalendarDays size={15} aria-hidden />
+        <span>
+          {expired ? "Expired" : "Access until"}{" "}
+          <time dateTime={course.expires}>{formatDate.format(new Date(course.expires))}</time>
+        </span>
+      </p>
+      {reminder && (
+        <p
+          className={
+            urgent
+              ? "mt-2 inline-block rounded-lg bg-[#ffedd5] px-2.5 py-1.5 font-bold text-[#822b0c]"
+              : featured
+                ? "mt-2 font-medium text-[#ffce91]"
+                : "mt-2 font-medium text-[#93400c]"
+          }
+        >
+          {reminder}
+        </p>
+      )}
+    </div>
+  );
+}
+
 type Item = {
   name: string;
   icon: LucideIcon;
@@ -138,12 +177,16 @@ export function StudentHub({
   const tabList = useRef<HTMLDivElement>(null);
   const { courses, school, name } = student;
   const rows = courses.map((course) => ({ course, ...progress(course, today) }));
-  const current = rows
-    .filter((r) => r.status === "In Progress")
-    .sort((a, b) => (b.course.lastStudied || "").localeCompare(a.course.lastStudied || ""))[0];
+  const current =
+    rows
+      .filter((r) => r.status === "In Progress")
+      .sort((a, b) => (b.course.lastStudied || "").localeCompare(a.course.lastStudied || ""))[0] ??
+    rows.find((row) => row.status === "Not started");
+  const starting = current?.status === "Not started";
+  const featuredAction = starting ? "Start Learning" : "Resume Learning";
   const shown = all
     ? rows.filter((row) => !filter || row.status === tabs[filter])
-    : rows.filter((r) => !r.expired).slice(0, 3);
+    : rows.filter((row) => row.course.id !== current?.course.id).slice(0, 3);
   const home =
     "/dashboard/student/" +
     (params.has("preview") ? "?preview=" + encodeURIComponent(params.get("preview") || "") : "");
@@ -227,7 +270,7 @@ export function StudentHub({
               <div className="space-y-5 p-5 sm:p-7 xl:p-9">
                 <div>
                   <h2 className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-[#ffb575]">
-                    Continue Learning
+                    {starting ? "Your first lesson" : "Continue Learning"}
                   </h2>
                   <h3 className="text-xl font-semibold leading-tight sm:text-2xl xl:text-[1.8rem]">
                     {identities[current.course.id].title}
@@ -237,13 +280,14 @@ export function StudentHub({
                   <p className="text-sm text-[#d0e3da]">{current.course.module}</p>
                   <p className="mt-1 text-sm font-medium sm:text-base">{current.course.lesson}</p>
                 </div>
-                <Meter course={current.course} percent={current.percent} hero />
+                {!starting && <Meter course={current.course} percent={current.percent} hero />}
+                <AccessDate {...current} featured />
                 <button
                   className={primary + " w-full sm:w-auto"}
-                  onClick={() => open({ title: "Resume Learning", course: current.course })}
+                  onClick={() => open({ title: featuredAction, course: current.course })}
                 >
                   <Play size={16} fill="currentColor" aria-hidden />
-                  Resume Learning
+                  {featuredAction}
                 </button>
               </div>
             </section>
@@ -267,134 +311,152 @@ export function StudentHub({
               ))}
             </ul>
           )}
-          <section aria-label="Course list">
-            {all ? (
-              <div
-                ref={tabList}
-                role="tablist"
-                aria-label="Course status"
-                className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-brand-primary/10 bg-white p-1 sm:inline-flex"
-              >
-                {tabs.map((tab, i) => (
-                  <button
-                    key={tab}
-                    role="tab"
-                    id={"filter-" + i}
-                    aria-selected={i === filter}
-                    aria-controls="courses"
-                    tabIndex={i === filter ? 0 : -1}
-                    className="min-h-11 rounded-xl px-2 text-sm font-medium hover:bg-brand-primary-light aria-selected:bg-brand-primary aria-selected:text-white sm:px-5"
-                    onClick={() => setFilter(i)}
-                    onKeyDown={(e) => {
-                      const next: Record<string, number> = {
-                        ArrowLeft: (i + 3) % 4,
-                        ArrowRight: (i + 1) % 4,
-                        Home: 0,
-                        End: 3,
-                      };
-                      if (!Object.hasOwn(next, e.key)) return;
-                      e.preventDefault();
-                      setFilter(next[e.key]);
-                      tabList.current?.querySelectorAll("button")[next[e.key]].focus();
-                    }}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="mb-3 flex items-center justify-between gap-1">
-                <h2 className="text-lg font-semibold sm:text-xl">
-                  {school ? "Assigned Courses" : "My Courses"}
-                </h2>
-                {rows.length > 0 && (
-                  <Link
-                    className="flex min-h-11 items-center gap-1 text-sm font-semibold hover:underline"
-                    href={list}
-                  >
-                    View All <ArrowRight size={16} aria-hidden />
-                  </Link>
-                )}
-              </div>
-            )}
-            <div
-              id="courses"
-              role={all ? "tabpanel" : undefined}
-              aria-labelledby={all ? "filter-" + filter : undefined}
-              className={shown.length === 1 ? "" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}
+          {!all && current && !shown.length && (
+            <Link
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+              href={list}
             >
-              {shown.map(({ course, percent, expired, complete, reminder }) => {
-                const action = expired
-                  ? school
-                    ? "Contact School"
-                    : "Renew Access"
-                  : complete
-                    ? "Review Course"
-                    : percent
-                      ? "Continue Learning"
-                      : "Start Learning";
-                const single = shown.length === 1;
-                return (
-                  <article
-                    key={course.id}
-                    className={
-                      panel + " flex overflow-hidden " + (single ? "flex-col md:flex-row" : "flex-col")
-                    }
-                  >
-                    <div className={"relative aspect-[2] " + (single ? "md:aspect-auto md:w-2/5" : "")}>
-                      <Thumbnail course={course} />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-                      <Title className="text-base font-semibold leading-snug">
-                        {identities[course.id].title}
-                      </Title>
-                      <div className="mt-auto">
-                        <Meter course={course} percent={percent} />
-                      </div>
-                      <div className="text-xs text-slate-600 md:min-h-10">
-                        <p className="flex items-center gap-1.5">
-                          <CalendarDays size={15} aria-hidden />
-                          {expired ? "Expired" : "Access until"}{" "}
-                          <time dateTime={course.expires}>{formatDate.format(new Date(course.expires))}</time>
-                        </p>
-                        {reminder && <p className="mt-2 font-semibold text-[#93400c]">{reminder}</p>}
-                      </div>
-                      <button
-                        className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
-                        onClick={() => open({ title: action, course })}
-                      >
-                        {action}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-              {!shown.length && (
-                <div className={panel + " col-span-full p-8 text-center"}>
-                  <GraduationCap className="mx-auto mb-3" aria-hidden size={32} />
-                  <p role="status">
-                    {!rows.length
-                      ? school
-                        ? "Courses will appear here when your school assigns them."
-                        : "Your courses will appear here after enrolment."
-                      : all
-                        ? "No courses in this view."
-                        : "Your course access has expired."}
-                  </p>
-                  {!school && !rows.length && (
-                    <Link className={primary + " mt-5"} href="/courses">
-                      Explore Courses
-                    </Link>
-                  )}
-                  {!all && !!rows.length && (
-                    <Link className={primary + " mt-5"} href={list}>
-                      View expired courses
+              View All Courses <ArrowRight size={16} aria-hidden />
+            </Link>
+          )}
+          {(all || shown.length > 0 || !current) && (
+            <section aria-label="Course list">
+              {all ? (
+                <div
+                  ref={tabList}
+                  role="tablist"
+                  aria-label="Course status"
+                  className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-brand-primary/10 bg-white p-1 sm:inline-flex"
+                >
+                  {tabs.map((tab, i) => (
+                    <button
+                      key={tab}
+                      role="tab"
+                      id={"filter-" + i}
+                      aria-selected={i === filter}
+                      aria-controls="courses"
+                      tabIndex={i === filter ? 0 : -1}
+                      className="min-h-11 rounded-xl px-2 text-sm font-medium hover:bg-brand-primary-light aria-selected:bg-brand-primary aria-selected:text-white sm:px-5"
+                      onClick={() => setFilter(i)}
+                      onKeyDown={(e) => {
+                        const next: Record<string, number> = {
+                          ArrowLeft: (i + 3) % 4,
+                          ArrowRight: (i + 1) % 4,
+                          Home: 0,
+                          End: 3,
+                        };
+                        if (!Object.hasOwn(next, e.key)) return;
+                        e.preventDefault();
+                        setFilter(next[e.key]);
+                        tabList.current?.querySelectorAll("button")[next[e.key]].focus();
+                      }}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="mb-3 flex items-center justify-between gap-1">
+                  <h2 className="text-lg font-semibold sm:text-xl">
+                    {school ? "Assigned Courses" : "My Courses"}
+                  </h2>
+                  {rows.length > 0 && (
+                    <Link
+                      className="flex min-h-11 items-center gap-1 text-sm font-semibold hover:underline"
+                      href={list}
+                    >
+                      View All <ArrowRight size={16} aria-hidden />
                     </Link>
                   )}
                 </div>
               )}
-            </div>
-          </section>
+              <div
+                id="courses"
+                role={all ? "tabpanel" : undefined}
+                aria-labelledby={all ? "filter-" + filter : undefined}
+                className={shown.length === 1 ? "" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}
+              >
+                {shown.map((row) => {
+                  const { course, percent, expired, complete } = row;
+                  const action = expired
+                    ? school
+                      ? "Contact School"
+                      : "Renew Access"
+                    : complete
+                      ? "Review Course"
+                      : percent
+                        ? "Continue Learning"
+                        : "Start Learning";
+                  const single = shown.length === 1;
+                  return (
+                    <article
+                      key={course.id}
+                      className={
+                        panel + " flex overflow-hidden " + (single ? "flex-col md:flex-row" : "flex-col")
+                      }
+                    >
+                      <div className={"relative aspect-[2] " + (single ? "md:aspect-auto md:w-2/5" : "")}>
+                        <Thumbnail course={course} />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
+                        <Title className="text-base font-semibold leading-snug">
+                          {identities[course.id].title}
+                        </Title>
+                        <div className="mt-auto">
+                          <Meter course={course} percent={percent} />
+                        </div>
+                        {complete && (
+                          <p className="flex items-center gap-2 text-sm font-medium">
+                            <CheckCircle2 size={16} aria-hidden className="shrink-0" />
+                            Congratulations on completing this course!
+                          </p>
+                        )}
+                        <AccessDate {...row} />
+                        {complete && course.certificate && (
+                          <button
+                            className="min-h-11 self-start text-sm font-semibold underline underline-offset-4"
+                            onClick={() => open({ title: "View Certificate", course })}
+                          >
+                            View Certificate
+                          </button>
+                        )}
+                        <button
+                          className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
+                          onClick={() => open({ title: action, course })}
+                        >
+                          {action}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+                {!shown.length && (
+                  <div className={panel + " col-span-full p-8 text-center"}>
+                    <GraduationCap className="mx-auto mb-3" aria-hidden size={32} />
+                    <p role="status">
+                      {!rows.length
+                        ? school
+                          ? "Courses will appear here when your school assigns them."
+                          : "Your courses will appear here after enrolment."
+                        : all
+                          ? "No courses in this view."
+                          : "Your course access has expired."}
+                    </p>
+                    {!school && !rows.length && (
+                      <Link className={primary + " mt-5"} href="/courses">
+                        Explore Courses
+                      </Link>
+                    )}
+                    {!all && !!rows.length && (
+                      <Link className={primary + " mt-5"} href={list}>
+                        View expired courses
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
         </div>
       </div>
       <nav
@@ -424,7 +486,9 @@ export function StudentHub({
               ? `Contact your coordinator at ${school} about restoring access to this course.`
               : dialog.title === "Renew Access"
                 ? "Renewal is unavailable in this preview. Renewing access keeps your existing progress."
-                : "The lesson player is not available in this preview."}
+                : dialog.title === "View Certificate"
+                  ? "This sample record is eligible for a certificate. Certificate viewing will be available once the certificate service is connected."
+                  : "The lesson player is not available in this preview."}
           </p>
         </Modal>
       )}

@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-29 · STUDENT-HUB refinements · Codex Cloud
+
+- Part 8.5A follow-up from `5c3593d`. The dashboard features one course and keeps it in My Courses. Added a first-lesson state, proportionate expiry reminders, completion feedback and an eligible certificate preview action. School expiry still routes to coordinator guidance.
+- Verification and deployment evidence are recorded in [PR #56](https://github.com/stemboticacontact/STEMBotica/pull/56). Certificate viewing still requires a connected service.
+
 ## 2026-12-22 · STUDENT-HUB · Codex Cloud
 
 - Part 8.5A on `feat/student-hub` from `eb200ac`, implementation `33ec761`. Student dashboard, course statuses, expiry reminders and school-specific actions use isolated fixtures. [Preview instructions](DEPLOYMENT.md#student-preview). No backend, payment or lesson access changes.
