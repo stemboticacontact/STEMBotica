@@ -5,9 +5,23 @@ import { useState, type KeyboardEvent } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { resources, sampleCode, type CourseResource, type PracticalMethod } from "./lesson-data";
 
-export function Practical({ methods }: { methods: PracticalMethod[] }) {
+export const practicalChecklist = [
+  "I ran the test.",
+  "I recorded the results.",
+  "I checked the results against my prediction.",
+];
+export function Practical({
+  methods,
+  checks,
+  onChecks,
+}: {
+  methods: PracticalMethod[];
+  checks: Record<string, string[]>;
+  onChecks: (method: string, values: string[]) => void;
+}) {
   const [selected, select] = useState(0);
   const method = methods[selected];
+  const checked = checks[method.id] ?? [];
   const label = (id: PracticalMethod["id"]) =>
     id === "virtual" ? "Virtual Practical" : "Hardware Practical";
   function keyboard(e: KeyboardEvent<HTMLButtonElement>) {
@@ -68,6 +82,25 @@ export function Practical({ methods }: { methods: PracticalMethod[] }) {
           <h3 className="mb-1 font-semibold">Troubleshooting</h3>
           <p>{method.troubleshooting}</p>
         </section>
+        <fieldset className="space-y-2 rounded-xl border border-brand-primary/15 p-3">
+          <legend className="px-1 font-semibold">Practical self-check</legend>
+          {practicalChecklist.map((item) => (
+            <label key={item} className="flex min-h-11 items-center gap-2">
+              <input
+                type="checkbox"
+                className="size-4 shrink-0 accent-[#183d35]"
+                checked={checked.includes(item)}
+                onChange={(event) =>
+                  onChecks(
+                    method.id,
+                    event.target.checked ? [...checked, item] : checked.filter((value) => value !== item),
+                  )
+                }
+              />
+              {item}
+            </label>
+          ))}
+        </fieldset>
         {method.platform && (
           <a
             href={method.platform.url}

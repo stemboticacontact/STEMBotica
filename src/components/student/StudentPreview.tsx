@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { courseCompletion } from "./course-completion";
 import { LessonPlayer } from "./LessonPlayer";
 import { loadProgress } from "./lesson-progress";
 import { previewModules } from "./lesson-data";
@@ -123,10 +124,16 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
     if (!record.completed.length && !record.lastLesson) return item;
     const lessons = previewModules(item).flatMap((module) => module.lessons);
     const current = lessons.find((lesson) => lesson.id === record.lastLesson);
-    const completed = lessons.filter(
-      (lesson, index) => index < item.completed || record.completed.includes(lesson.id),
-    ).length;
-    return { ...item, completed, lesson: current?.title ?? item.lesson, lastStudied: today };
+    const state = courseCompletion(item, lessons, record);
+    const completed = lessons.filter((lesson) => state.done.has(lesson.id)).length;
+    return {
+      ...item,
+      completed,
+      completionPending: !state.complete,
+      certificate: state.eligible,
+      lesson: current?.title ?? item.lesson,
+      lastStudied: today,
+    };
   });
   return (
     <>

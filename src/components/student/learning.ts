@@ -9,12 +9,13 @@ export type Course = {
   expires: string; // Inclusive access date in the service's calendar, YYYY-MM-DD.
   lastStudied?: string;
   certificate?: boolean;
+  completionPending?: boolean;
 };
 export type Student = { name: string; school?: string; courses: Course[] };
 
 export function progress(course: Course, today: string) {
   const days = (Date.parse(course.expires) - Date.parse(today)) / 86400000;
-  const complete = course.completed === course.lessons;
+  const complete = course.completed === course.lessons && !course.completionPending;
   const expired = days < 0;
   return {
     percent: Math.floor((course.completed * 100) / course.lessons),

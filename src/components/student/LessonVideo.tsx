@@ -21,9 +21,13 @@ export function LessonVideo({
   onEnd: () => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
+  const lastPosition = useRef(position);
   const [startAt, setStartAt] = useState(position);
   const [quality, setQuality] = useState(0);
   const [rate, setRate] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [caption, setCaption] = useState("");
   useEffect(() => {
     const url = URL.createObjectURL(
@@ -34,16 +38,32 @@ export function LessonVideo({
     setCaption(url);
     return () => URL.revokeObjectURL(url);
   }, []);
+  function savePosition(value: number) {
+    lastPosition.current = value;
+    onPosition(value);
+  }
   function skip(seconds: number) {
     const media = video.current;
     if (media && Number.isFinite(media.duration)) {
       media.currentTime = Math.max(0, Math.min(media.duration, media.currentTime + seconds));
-      onPosition(media.currentTime);
+      savePosition(media.currentTime);
     }
   }
   return (
     <div>
       <video
+        key={retry}
+        onLoadStart={() => {
+          setFailed(false);
+          setLoading(true);
+        }}
+        onLoadedData={() => setLoading(false)}
+        onWaiting={() => setLoading(true)}
+        onPlaying={() => setLoading(false)}
+        onError={() => {
+          setFailed(true);
+          setLoading(false);
+        }}
         className="aspect-video w-full rounded-xl bg-[#092b24]"
         aria-label="Lesson video preview"
         ref={video}
@@ -56,17 +76,41 @@ export function LessonVideo({
         onLoadedMetadata={(e) => {
           const media = e.currentTarget;
           media.playbackRate = rate;
+          setLoading(false);
         }}
-        onTimeUpdate={(e) => onPosition(e.currentTarget.currentTime)}
-        onSeeked={(e) => onPosition(e.currentTarget.currentTime)}
-        onPause={(e) => onPosition(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => savePosition(e.currentTarget.currentTime)}
+        onSeeked={(e) => savePosition(e.currentTarget.currentTime)}
+        onPause={(e) => savePosition(e.currentTarget.currentTime)}
         onEnded={() => {
-          onPosition(0);
+          savePosition(0);
           onEnd();
         }}
       >
         {caption && <track kind="captions" srcLang="en" label="English" src={caption} />}
       </video>
+      {loading && (
+        <p role="status" className="mt-2 text-sm text-slate-600">
+          Loading video…
+        </p>
+      )}
+      {failed && (
+        <div className="mt-2 rounded-xl border border-brand-primary/20 bg-brand-primary-light p-3">
+          <p role="alert" className="text-sm">
+            This video could not load. You can retry or use the curriculum to open another lesson.
+          </p>
+          <button
+            className="min-h-11 text-sm font-semibold underline"
+            onClick={() => {
+              setStartAt(lastPosition.current);
+              setFailed(false);
+              setLoading(true);
+              setRetry(retry + 1);
+            }}
+          >
+            Retry Video
+          </button>
+        </div>
+      )}
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
         <button
           className="min-h-11 rounded-lg bg-brand-primary-light px-3"

@@ -14,9 +14,10 @@ Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student.py` during pr
 
 ### Lesson player preview
 
-From the local student preview, open **Resume Learning** on the personal dashboard for the robotics video example. The curriculum also has a practical, a project and a reflection activity. Use **Ready to start** for a digital practical and **Renewed** for the hardware-only example. The player uses the existing public overview clips and fictional lessons and downloads. Position, last lesson and completion are stored in the current browser session per preview scenario and course.
+From the local student preview, open **Resume Learning** on the personal dashboard for the robotics video example. The curriculum includes a practical with equivalent methods, a project with a module assessment, a knowledge check and a final assessment. Use **Ready to start** for a required knowledge check and digital practical. Use **Renewed** for the hardware-only example. The player uses existing public overview clips and fictional lessons and downloads. The current browser session stores playback positions, last lesson, checklist and assessment results per scenario and course.
 
-Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_lesson.py`. Set `LESSON_CAPTURES` to an existing folder outside the repository to capture screenshots. The default production export must redirect direct lesson query URLs to sign-in. Before release to students, the backend must validate enrolment and prerequisites, serve entitled materials, and persist completion and playback progress. Keep one completion record per practical outcome.
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_lesson.py` and `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_assessments.py`. Set `ASSESSMENT_CAPTURES` to an existing directory outside the repo to capture desktop and mobile screenshots. Default builds must redirect direct lesson query URLs to sign-in. Before enabling real courses, validate enrolment and prerequisites on the backend, serve entitled resources and persist verified results. Certificate generation and downloads are pending Part 8.5C and backend integration.
+
 
 ### Account screens
 
