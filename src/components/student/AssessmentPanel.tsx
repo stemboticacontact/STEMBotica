@@ -27,7 +27,8 @@ export function AssessmentPanel({
   const [confirmation, confirm] = useState(false);
   const [review, setReview] = useState(!!result);
   const [warning, warn] = useState("");
-  const focus = useRef<HTMLHeadingElement>(null);
+  const questionFocus = useRef<HTMLLegendElement>(null);
+  const resultFocus = useRef<HTMLHeadingElement>(null);
   const total = assessment.questions.length;
   const question = assessment.questions[index];
   const answer = answers[index] ?? [];
@@ -41,7 +42,7 @@ export function AssessmentPanel({
     setIndex(to);
     setChecked(false);
     warn("");
-    requestAnimationFrame(() => focus.current?.focus());
+    requestAnimationFrame(() => questionFocus.current?.focus());
   }
   function choose(option: number) {
     const next =
@@ -58,7 +59,7 @@ export function AssessmentPanel({
     onSubmit(assessmentScore(assessment, answers));
     confirm(false);
     setReview(true);
-    requestAnimationFrame(() => focus.current?.focus());
+    requestAnimationFrame(() => resultFocus.current?.focus());
   }
 
   return (
@@ -78,7 +79,7 @@ export function AssessmentPanel({
       </header>
       {review && result ? (
         <>
-          <h4 ref={focus} tabIndex={-1} className="text-xl font-semibold">
+          <h4 ref={resultFocus} tabIndex={-1} className="text-xl font-semibold">
             {result.last}% · {passed ? "Passed" : "Not passed"}
           </h4>
           <p className="text-sm text-slate-700">
@@ -132,7 +133,7 @@ export function AssessmentPanel({
             Question {index + 1} of {total} · {answered} answered
           </p>
           <fieldset className="space-y-2">
-            <legend ref={focus} tabIndex={-1} className="mb-2 font-semibold">
+            <legend ref={questionFocus} tabIndex={-1} className="mb-2 font-semibold">
               {question.prompt}
             </legend>
             {question.type === "multiple" && <p className="text-xs text-slate-600">Select all that apply.</p>}
