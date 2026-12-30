@@ -38,6 +38,15 @@ export function LessonVideo({
     setCaption(url);
     return () => URL.revokeObjectURL(url);
   }, []);
+  useEffect(() => {
+    if (!loading) return;
+    const timeout = setTimeout(() => {
+      setFailed(true);
+      setLoading(false);
+    }, 12000);
+    return () => clearTimeout(timeout);
+  }, [loading, retry]);
+
   function savePosition(value: number) {
     lastPosition.current = value;
     onPosition(value);
@@ -57,9 +66,15 @@ export function LessonVideo({
           setFailed(false);
           setLoading(true);
         }}
-        onLoadedData={() => setLoading(false)}
+        onLoadedData={() => {
+          setLoading(false);
+          setFailed(false);
+        }}
         onWaiting={() => setLoading(true)}
-        onPlaying={() => setLoading(false)}
+        onPlaying={() => {
+          setLoading(false);
+          setFailed(false);
+        }}
         onError={() => {
           setFailed(true);
           setLoading(false);

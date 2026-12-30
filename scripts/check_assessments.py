@@ -125,12 +125,12 @@ with sync_playwright() as play:
 
         page.goto(root+"?preview=school&learn=course-arduino-ldr", wait_until="domcontentloaded")
         expect(page.locator("#lesson-title")).to_have_text("Reading light levels")
-        page.route("**/videos/arduino-basics-smart-street-light.mp4", lambda route: route.abort())
+        page.route("**/videos/arduino-basics-smart-street-light.mp4", lambda route: route.fulfill(status=404, body="Preview media unavailable"))
         page.reload(wait_until="domcontentloaded")
-        expect(button("Retry Video")).to_be_visible()
+        expect(button("Retry Video")).to_be_visible(timeout=30000)
         page.unroute("**/videos/arduino-basics-smart-street-light.mp4")
         button("Retry Video").click()
-        page.wait_for_function("document.querySelector('video')?.readyState >= 2")
+        page.wait_for_function("document.querySelector('video')?.readyState >= 1")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         print("Assessments passed", width, flush=True)

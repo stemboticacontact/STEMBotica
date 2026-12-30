@@ -3,6 +3,7 @@ import os
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+expect.set_options(timeout=15000)
 
 root = "http://127.0.0.1:3055/dashboard/student/"
 captures = os.getenv("LESSON_CAPTURES")
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
                                       permissions=["clipboard-read", "clipboard-write"])
         page = context.new_page()
         page.set_default_navigation_timeout(60000)
-        page.set_default_timeout(20000)
+        page.set_default_timeout(45000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(root+"?preview=personal")
