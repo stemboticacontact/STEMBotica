@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/for-schools",
     "/about",
     "/contact",
+    "/verify-certificate",
     "/legal/terms",
     "/legal/privacy",
     "/legal/refund",

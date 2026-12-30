@@ -3,6 +3,7 @@ import type { Result } from "./assessment-data";
 // Browser-only sample state. A future service must verify enrolment, outcomes and access.
 export type LessonProgress = {
   lastLesson?: string;
+  completedOn?: string;
   completed: string[];
   positions: Record<string, number>;
   assessments?: Partial<Record<"knowledge" | "module" | "final", Result>>;

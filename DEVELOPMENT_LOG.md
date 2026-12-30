@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-30 · STUDENT-SERVICES · Codex Cloud
+
+- Part 8.5C from `834d704`. Added certificate states, preview name correction before issuance, watermarked PDF samples, a public ID and QR page, personal and school settings, contextual support and calendar-month renewal previews. Preview profile prompts and renewal calculators do not change real accounts or entitlements.
+- [PR #59](https://github.com/stemboticacontact/STEMBotica/pull/59) records tests and deployment. The final certificate artwork and authoritative issuance, account, renewal and verification services remain pending.
+
 ## 2026-12-30 · ASSESSMENTS-UI · Codex Cloud
 
 - Part 8.5B.2 from `5f4060d`. Added isolated assessment fixtures, immediate knowledge feedback, confirmed submissions, retakes that preserve best scores, practical self-checks, course completion and enrolled overview. Video retry preserves the saved position. The preview supplies course-specific marks and never publishes assessment fixtures in the default static export.

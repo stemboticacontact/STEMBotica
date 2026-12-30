@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { catalogue, guides } from "@/data/catalogue";
-import { supportTopics } from "@/lib/support";
+import { studentSupportIssues, supportTopics } from "@/lib/support";
 import { Suspense, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -30,11 +30,12 @@ const hints: Record<string, string> = {
   "Orders & Payments": "Describe the issue with your order or payment…",
   "General Enquiries": "How can we help you?",
 };
-function Context({ select, preset, remember }: { remember: (course: string) => void; select: (topic: string) => void; preset: (value: string) => void }) {
+function Context({ select, preset, issuePreset, remember }: { issuePreset: (value: string) => void; remember: (course: string) => void; select: (topic: string) => void; preset: (value: string) => void }) {
   const params = useSearchParams();
   const key = params.get("topic") ?? "";
   const product = params.get("product");
-  const refund = params.get("issue") === "refund";
+  const requestedIssue = params.get("issue") ?? "";
+  const refund = requestedIssue === "refund";
   useEffect(() => {
     const topic = Object.hasOwn(supportTopics, key) ? supportTopics[key as keyof typeof supportTopics] : "";
     const value =
@@ -48,8 +49,10 @@ function Context({ select, preset, remember }: { remember: (course: string) => v
     if (value && (key === "course" || key === "student")) remember(value);
     select(topic);
     preset(value ?? "");
+    issuePreset(key === "student" && Object.hasOwn(studentSupportIssues, requestedIssue)
+      ? studentSupportIssues[requestedIssue as keyof typeof studentSupportIssues] : "");
     if (topic && location.hash === "#enquiry") document.getElementById("enquiry")?.scrollIntoView();
-  }, [key, product, refund, select, preset, remember]);
+  }, [key, product, refund, requestedIssue, issuePreset, select, preset, remember]);
   return null;
 }
 
@@ -73,7 +76,7 @@ function fieldsFor(topic: string, courses: string[], kits: string[]): Field[] {
       return [
         ["Course", courses],
         ["Lesson"],
-        ["Issue type", ["Course access", "Lesson playback", "Practical activity", "Assessment", "Other"]],
+        ["Issue type", [...Object.values(studentSupportIssues), "Other"]],
       ];
     case "STEM Kits":
       return [
@@ -111,8 +114,9 @@ export default function Enquiry({
   const [topic, select] = useState("");
   const [course, remember] = useState("");
   const [preset, setPreset] = useState("");
+  const [issuePreset, setIssuePreset] = useState("");
   function setTopic(next: string) {
-    if (next !== topic) setPreset("");
+    if (next !== topic) { setPreset(""); setIssuePreset(""); }
     select(next);
   }
   const [draft, setDraft] = useState("");
@@ -122,6 +126,7 @@ export default function Enquiry({
   const preview = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
   const fields = fieldsFor(topic, courses, kits);
+  const fieldPreset = (field: string) => field === "Issue type" ? issuePreset || preset : preset;
   const { email, whatsappUrl } = siteConfig.contact;
   const body = encodeURIComponent(draft);
   function review(event: FormEvent<HTMLFormElement>) {
@@ -165,7 +170,7 @@ export default function Enquiry({
   return (
     <>
       <Suspense>
-        <Context remember={remember} select={select} preset={setPreset} />
+        <Context remember={remember} select={select} preset={setPreset} issuePreset={setIssuePreset} />
       </Suspense>
       <section className="my-7" aria-label="Help categories">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -284,10 +289,10 @@ export default function Enquiry({
                 {key} <span className="font-normal text-slate-600">(optional)</span>
                 {options ? (
                   <select
-                    key={preset}
+                    key={fieldPreset(key)}
                     {...(options === courses
                       ? { value: course, onChange: (event: React.ChangeEvent<HTMLSelectElement>) => remember(event.target.value) }
-                      : { defaultValue: options.includes(preset) ? preset : "" })}
+                      : { defaultValue: options.includes(fieldPreset(key)) ? fieldPreset(key) : "" })}
                     name={key}
                     className={input}
                   >

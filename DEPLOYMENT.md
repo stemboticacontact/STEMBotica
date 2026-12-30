@@ -19,6 +19,12 @@ From the local student preview, open **Resume Learning** on the personal dashboa
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_lesson.py` and `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_assessments.py`. Set `ASSESSMENT_CAPTURES` to an existing directory outside the repo to capture desktop and mobile screenshots. Default builds must redirect direct lesson query URLs to sign-in. Before enabling real courses, validate enrolment and prerequisites on the backend, serve entitled resources and persist verified results. Certificate generation and downloads are pending Part 8.5C and backend integration.
 
 
+### Student services preview
+
+Use **My Certificates** and **Account Settings** from the student sidebar or the mobile **More** menu. Preview scenarios include **Certificate eligible**, **Certificate pending**, **Archived certificate** and **New personal**. Sample PDFs and QR codes come from the replaceable template in `src/components/student/certificate-template.ts`. The public `/verify-certificate/?id=…` route accepts QR and manual ID entry and exposes no learner details. Real verification requires an authoritative status service.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student_services.py`. Set `SERVICES_CAPTURES` to an existing screenshot directory outside the repository. Verify that personal and school settings and certificates redirect on the public export, and that the public verification route labels sample IDs. Account changes, verification, certificate issuance and paid renewals require backend services. The renewal quote in the preview adds 12 calendar months to the current expiry when active, or to the renewal date when expired.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.

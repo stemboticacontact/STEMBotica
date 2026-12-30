@@ -28,6 +28,10 @@ import { supportLink } from "@/lib/support";
 import { clearDemoRole } from "@/lib/demo-session";
 import { type Course, type Student, progress } from "./learning";
 
+import { StudentCertificates, type CertificateRecord } from "./StudentCertificates";
+import { StudentSettings } from "./StudentSettings";
+import { renewalExpiry } from "./renewal";
+
 const tabs = ["All Courses", "In Progress", "Completed", "Expired"];
 const panel = "rounded-2xl border border-[#183d35]/10 bg-white shadow-[0_3px_12px_#183d3506]";
 const primary =
@@ -122,37 +126,38 @@ type Item = {
   href?: string;
   action?: () => void;
   current?: boolean;
-  soon?: boolean;
 };
 function NavItem({
   item,
   compact = false,
   mobile = false,
+  onSelect,
 }: {
   item: Item;
   compact?: boolean;
   mobile?: boolean;
+  onSelect?: () => void;
 }) {
   const Icon = item.icon;
-  const style = `flex min-h-12 items-center rounded-xl text-sm font-medium ${mobile ? "flex-col justify-center gap-1 px-1 text-xs" : compact ? "justify-center" : "gap-3 px-3"} ${item.current ? "bg-brand-primary text-white" : item.soon ? "cursor-not-allowed text-slate-500" : "text-brand-primary hover:bg-brand-primary-light"}`;
+  const style = `flex min-h-12 items-center rounded-xl text-sm font-medium ${mobile ? "flex-col justify-center gap-1 px-1 text-xs" : compact ? "justify-center" : "gap-3 px-3"} ${item.current ? "bg-brand-primary text-white" : "text-brand-primary hover:bg-brand-primary-light"}`;
   const body = (
     <>
       <Icon aria-hidden size={20} className="shrink-0" />
       <span className={compact ? "sr-only" : ""}>{item.name}</span>
-      {item.soon && <span className={compact ? "sr-only" : "ml-auto text-xs"}>Soon</span>}
     </>
   );
   return item.href ? (
     <Link
       className={style}
       href={item.href}
+      onClick={onSelect}
       aria-current={item.current ? "page" : undefined}
       title={item.name}
     >
       {body}
     </Link>
   ) : (
-    <button title={item.name} className={style} disabled={item.soon} onClick={item.action}>
+    <button title={item.name} className={style} onClick={item.action}>
       {body}
     </button>
   );
@@ -162,14 +167,20 @@ export function StudentHub({
   student,
   today,
   preview,
+  certificates,
+  certificateNameKey,
 }: {
   student: Student;
   today: string;
   preview?: ReactNode;
+  certificates: CertificateRecord[];
+  certificateNameKey: string;
 }) {
   const router = useRouter();
   const params = useSearchParams();
-  const all = params.get("section") === "My courses";
+  const section = params.get("section");
+  const all = section === "My courses";
+  const service = section === "My certificates" || section === "Account settings";
   const [collapsed, collapse] = useState(false);
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState(0);
@@ -194,27 +205,40 @@ export function StudentHub({
   function courseHref(course: Course) {
     return list + "&learn=" + course.id;
   }
+  const sectionHref = (name: string) =>
+    home + (params.has("preview") ? "&" : "?") + "section=" + encodeURIComponent(name);
+  function signOut() {
+    clearDemoRole();
+    router.replace("/login");
+  }
   const Title = all ? "h2" : "h3";
   const navigation: Item[] = [
-    { name: "Dashboard", icon: LayoutDashboard, href: home, current: !all },
+    { name: "Dashboard", icon: LayoutDashboard, href: home, current: !all && !service },
     { name: "My Courses", icon: BookOpen, href: list, current: all },
-    { name: "My Certificates", icon: Award, soon: true },
+    {
+      name: "My Certificates",
+      icon: Award,
+      href: sectionHref("My certificates"),
+      current: section === "My certificates",
+    },
     { name: "Help & Support", icon: CircleHelp, href: supportLink("student") },
-    { name: "Account Settings", icon: Settings, soon: true },
+    {
+      name: "Account Settings",
+      icon: Settings,
+      href: sectionHref("Account settings"),
+      current: section === "Account settings",
+    },
     { name: "Back to website", icon: Globe, href: "/" },
     {
       name: "Sign out",
       icon: LogOut,
-      action: () => {
-        clearDemoRole();
-        router.replace("/login");
-      },
+      action: signOut,
     },
   ];
   const stats: [string, number, LucideIcon][] = [
     ["Enrolled Courses", rows.filter((r) => !r.expired).length, BookOpen],
     ["Completed Courses", rows.filter((r) => r.complete).length, CheckCircle2],
-    ["Certificates Earned", rows.filter((r) => r.course.certificate).length, Award],
+    ["Certificates Earned", certificates.filter((record) => record.state === "issued").length, Award],
   ];
   const nav = (items: Item[]) =>
     items.map((item) => <NavItem key={item.name} item={item} compact={collapsed} />);
@@ -254,7 +278,13 @@ export function StudentHub({
           <header className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h1 className="text-[1.55rem] font-bold tracking-tight sm:text-3xl">
-                {all ? "My Courses" : `Welcome${courses.length ? " back" : ""}, ${name}!`}
+                {service
+                  ? section === "My certificates"
+                    ? "My Certificates"
+                    : "Account Settings"
+                  : all
+                    ? "My Courses"
+                    : `Welcome${courses.length ? " back" : ""}, ${name}!`}
               </h1>
               {school && (
                 <p className="mt-1 flex items-center gap-2 text-sm text-slate-600">
@@ -265,206 +295,232 @@ export function StudentHub({
             </div>
             {preview}
           </header>
-          {!all && current && (
-            <section className="grid overflow-hidden rounded-3xl bg-brand-primary text-white md:grid-cols-[1.2fr_1fr]">
-              <div className="relative aspect-[2.2] md:order-last md:aspect-auto">
-                <Thumbnail course={current.course} />
-              </div>
-              <div className="space-y-5 p-5 sm:p-7 xl:p-9">
-                <div>
-                  <h2 className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-[#ffb575]">
-                    {starting ? "Your first lesson" : "Continue Learning"}
-                  </h2>
-                  <h3 className="text-xl font-semibold leading-tight sm:text-2xl xl:text-[1.8rem]">
-                    {identities[current.course.id].title}
-                  </h3>
-                </div>
-                <div>
-                  <p className="text-sm text-[#d0e3da]">{current.course.module}</p>
-                  <p className="mt-1 text-sm font-medium sm:text-base">{current.course.lesson}</p>
-                </div>
-                {!starting && <Meter course={current.course} percent={current.percent} hero />}
-                <AccessDate {...current} featured />
-                <Link className={primary + " w-full sm:w-auto"} href={courseHref(current.course)}>
-                  <Play size={16} fill="currentColor" aria-hidden />
-                  {featuredAction}
-                </Link>
-              </div>
-            </section>
-          )}
-          {!all && (
-            <ul
-              aria-label="Learning summary"
-              className={panel + " grid grid-cols-3 divide-x divide-brand-primary/10 py-4 sm:py-5"}
-            >
-              {stats.map(([label, value, Icon]) => (
-                <li
-                  key={label}
-                  className="flex flex-col items-center justify-center gap-1 px-1 text-center sm:flex-row sm:gap-3 sm:text-left"
-                >
-                  <Icon size={22} aria-hidden className="hidden text-[#287454] sm:block" />
-                  <div className="flex flex-col-reverse">
-                    <span className="text-[11px] leading-4 text-slate-600 sm:text-sm">{label}</span>
-                    <span className="text-xl font-semibold sm:text-2xl">{value}</span>
+          {service ? (
+            section === "My certificates" ? (
+              <StudentCertificates
+                key={params.get("view")}
+                records={certificates}
+                school={school}
+                selected={params.get("view") ?? undefined}
+                nameKey={certificateNameKey}
+              />
+            ) : (
+              <StudentSettings student={student} signOut={signOut} />
+            )
+          ) : (
+            <>
+              {!all && current && (
+                <section className="grid overflow-hidden rounded-3xl bg-brand-primary text-white md:grid-cols-[1.2fr_1fr]">
+                  <div className="relative aspect-[2.2] md:order-last md:aspect-auto">
+                    <Thumbnail course={current.course} />
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          {!all && current && !shown.length && (
-            <Link
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
-              href={list}
-            >
-              View All Courses <ArrowRight size={16} aria-hidden />
-            </Link>
-          )}
-          {(all || shown.length > 0 || !current) && (
-            <section aria-label="Course list">
-              {all ? (
-                <div
-                  ref={tabList}
-                  role="tablist"
-                  aria-label="Course status"
-                  className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-brand-primary/10 bg-white p-1 sm:inline-flex"
-                >
-                  {tabs.map((tab, i) => (
-                    <button
-                      key={tab}
-                      role="tab"
-                      id={"filter-" + i}
-                      aria-selected={i === filter}
-                      aria-controls="courses"
-                      tabIndex={i === filter ? 0 : -1}
-                      className="min-h-11 rounded-xl px-2 text-sm font-medium hover:bg-brand-primary-light aria-selected:bg-brand-primary aria-selected:text-white sm:px-5"
-                      onClick={() => setFilter(i)}
-                      onKeyDown={(e) => {
-                        const next: Record<string, number> = {
-                          ArrowLeft: (i + 3) % 4,
-                          ArrowRight: (i + 1) % 4,
-                          Home: 0,
-                          End: 3,
-                        };
-                        if (!Object.hasOwn(next, e.key)) return;
-                        e.preventDefault();
-                        setFilter(next[e.key]);
-                        tabList.current?.querySelectorAll("button")[next[e.key]].focus();
-                      }}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="mb-3 flex items-center justify-between gap-1">
-                  <h2 className="text-lg font-semibold sm:text-xl">
-                    {school ? "Assigned Courses" : "My Courses"}
-                  </h2>
-                  {rows.length > 0 && (
-                    <Link
-                      className="flex min-h-11 items-center gap-1 text-sm font-semibold hover:underline"
-                      href={list}
-                    >
-                      View All <ArrowRight size={16} aria-hidden />
+                  <div className="space-y-5 p-5 sm:p-7 xl:p-9">
+                    <div>
+                      <h2 className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-[#ffb575]">
+                        {starting ? "Your first lesson" : "Continue Learning"}
+                      </h2>
+                      <h3 className="text-xl font-semibold leading-tight sm:text-2xl xl:text-[1.8rem]">
+                        {identities[current.course.id].title}
+                      </h3>
+                    </div>
+                    <div>
+                      <p className="text-sm text-[#d0e3da]">{current.course.module}</p>
+                      <p className="mt-1 text-sm font-medium sm:text-base">{current.course.lesson}</p>
+                    </div>
+                    {!starting && <Meter course={current.course} percent={current.percent} hero />}
+                    <AccessDate {...current} featured />
+                    <Link className={primary + " w-full sm:w-auto"} href={courseHref(current.course)}>
+                      <Play size={16} fill="currentColor" aria-hidden />
+                      {featuredAction}
                     </Link>
-                  )}
-                </div>
+                  </div>
+                </section>
               )}
-              <div
-                id="courses"
-                role={all ? "tabpanel" : undefined}
-                aria-labelledby={all ? "filter-" + filter : undefined}
-                className={shown.length === 1 ? "" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}
-              >
-                {shown.map((row) => {
-                  const { course, percent, expired, complete } = row;
-                  const action = expired
-                    ? school
-                      ? "Contact School"
-                      : "Renew Access"
-                    : complete
-                      ? "Review Course"
-                      : percent
-                        ? "Continue Learning"
-                        : "Start Learning";
-                  const single = shown.length === 1;
-                  return (
-                    <article
-                      key={course.id}
-                      className={
-                        panel + " flex overflow-hidden " + (single ? "flex-col md:flex-row" : "flex-col")
-                      }
+              {!all && (
+                <ul
+                  aria-label="Learning summary"
+                  className={panel + " grid grid-cols-3 divide-x divide-brand-primary/10 py-4 sm:py-5"}
+                >
+                  {stats.map(([label, value, Icon]) => (
+                    <li
+                      key={label}
+                      className="flex flex-col items-center justify-center gap-1 px-1 text-center sm:flex-row sm:gap-3 sm:text-left"
                     >
-                      <div className={"relative aspect-[2] " + (single ? "md:aspect-auto md:w-2/5" : "")}>
-                        <Thumbnail course={course} />
+                      <Icon size={22} aria-hidden className="hidden text-[#287454] sm:block" />
+                      <div className="flex flex-col-reverse">
+                        <span className="text-[11px] leading-4 text-slate-600 sm:text-sm">{label}</span>
+                        <span className="text-xl font-semibold sm:text-2xl">{value}</span>
                       </div>
-                      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-                        <Title className="text-base font-semibold leading-snug">
-                          {identities[course.id].title}
-                        </Title>
-                        <div className="mt-auto">
-                          <Meter course={course} percent={percent} />
-                        </div>
-                        {complete && (
-                          <p className="flex items-center gap-2 text-sm font-medium">
-                            <CheckCircle2 size={16} aria-hidden className="shrink-0" />
-                            Congratulations on completing this course!
-                          </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!all && current && !shown.length && (
+                <Link
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+                  href={list}
+                >
+                  View All Courses <ArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              {(all || shown.length > 0 || !current) && (
+                <section aria-label="Course list">
+                  {all ? (
+                    <div
+                      ref={tabList}
+                      role="tablist"
+                      aria-label="Course status"
+                      className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-brand-primary/10 bg-white p-1 sm:inline-flex"
+                    >
+                      {tabs.map((tab, i) => (
+                        <button
+                          key={tab}
+                          role="tab"
+                          id={"filter-" + i}
+                          aria-selected={i === filter}
+                          aria-controls="courses"
+                          tabIndex={i === filter ? 0 : -1}
+                          className="min-h-11 rounded-xl px-2 text-sm font-medium hover:bg-brand-primary-light aria-selected:bg-brand-primary aria-selected:text-white sm:px-5"
+                          onClick={() => setFilter(i)}
+                          onKeyDown={(e) => {
+                            const next: Record<string, number> = {
+                              ArrowLeft: (i + 3) % 4,
+                              ArrowRight: (i + 1) % 4,
+                              Home: 0,
+                              End: 3,
+                            };
+                            if (!Object.hasOwn(next, e.key)) return;
+                            e.preventDefault();
+                            setFilter(next[e.key]);
+                            tabList.current?.querySelectorAll("button")[next[e.key]].focus();
+                          }}
+                        >
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mb-3 flex items-center justify-between gap-1">
+                      <h2 className="text-lg font-semibold sm:text-xl">
+                        {school ? "Assigned Courses" : "My Courses"}
+                      </h2>
+                      {rows.length > 0 && (
+                        <Link
+                          className="flex min-h-11 items-center gap-1 text-sm font-semibold hover:underline"
+                          href={list}
+                        >
+                          View All <ArrowRight size={16} aria-hidden />
+                        </Link>
+                      )}
+                    </div>
+                  )}
+                  <div
+                    id="courses"
+                    role={all ? "tabpanel" : undefined}
+                    aria-labelledby={all ? "filter-" + filter : undefined}
+                    className={shown.length === 1 ? "" : "grid gap-5 md:grid-cols-2 xl:grid-cols-3"}
+                  >
+                    {shown.map((row) => {
+                      const { course, percent, expired, complete } = row;
+                      const action = expired
+                        ? school
+                          ? "Contact School"
+                          : "Renew Access"
+                        : complete
+                          ? "Review Course"
+                          : percent
+                            ? "Continue Learning"
+                            : "Start Learning";
+                      const single = shown.length === 1;
+                      return (
+                        <article
+                          key={course.id}
+                          className={
+                            panel + " flex overflow-hidden " + (single ? "flex-col md:flex-row" : "flex-col")
+                          }
+                        >
+                          <div className={"relative aspect-[2] " + (single ? "md:aspect-auto md:w-2/5" : "")}>
+                            <Thumbnail course={course} />
+                          </div>
+                          <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
+                            <Title className="text-base font-semibold leading-snug">
+                              {identities[course.id].title}
+                            </Title>
+                            <div className="mt-auto">
+                              <Meter course={course} percent={percent} />
+                            </div>
+                            {complete && (
+                              <p className="flex items-center gap-2 text-sm font-medium">
+                                <CheckCircle2 size={16} aria-hidden className="shrink-0" />
+                                Congratulations on completing this course!
+                              </p>
+                            )}
+                            <AccessDate {...row} />
+                            {complete && course.certificate && (
+                              <Link
+                                className="flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4"
+                                href={sectionHref("My certificates") + "&view=" + course.id}
+                              >
+                                View Certificate
+                              </Link>
+                            )}
+                            {expired ? (
+                              <button
+                                className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
+                                onClick={() => open({ title: action, course })}
+                              >
+                                {action}
+                              </button>
+                            ) : (
+                              <Link
+                                className="flex min-h-11 items-center justify-center rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
+                                href={courseHref(course)}
+                              >
+                                {action}
+                              </Link>
+                            )}
+                            {all && !expired && (
+                              <button
+                                className="min-h-11 self-start text-sm font-semibold underline underline-offset-4"
+                                onClick={() =>
+                                  open({ title: school ? "Contact School" : "Renew Access", course })
+                                }
+                              >
+                                {school ? "Contact School" : "Renew Access"}
+                              </button>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                    {!shown.length && (
+                      <div className={panel + " col-span-full p-8 text-center"}>
+                        <GraduationCap className="mx-auto mb-3" aria-hidden size={32} />
+                        <p role="status">
+                          {!rows.length
+                            ? school
+                              ? "Courses will appear here when your school assigns them."
+                              : "Your courses will appear here after enrolment."
+                            : all
+                              ? "No courses in this view."
+                              : "Your course access has expired."}
+                        </p>
+                        {!school && !rows.length && (
+                          <Link className={primary + " mt-5"} href="/courses">
+                            Explore Courses
+                          </Link>
                         )}
-                        <AccessDate {...row} />
-                        {complete && course.certificate && (
-                          <button
-                            className="min-h-11 self-start text-sm font-semibold underline underline-offset-4"
-                            onClick={() => open({ title: "View Certificate", course })}
-                          >
-                            View Certificate
-                          </button>
-                        )}
-                        {expired ? (
-                          <button
-                            className="min-h-11 rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
-                            onClick={() => open({ title: action, course })}
-                          >
-                            {action}
-                          </button>
-                        ) : (
-                          <Link
-                            className="flex min-h-11 items-center justify-center rounded-xl bg-brand-primary-light px-2 text-sm font-semibold hover:bg-[#d7e7d9]"
-                            href={courseHref(course)}
-                          >
-                            {action}
+                        {!all && !!rows.length && (
+                          <Link className={primary + " mt-5"} href={list}>
+                            View expired courses
                           </Link>
                         )}
                       </div>
-                    </article>
-                  );
-                })}
-                {!shown.length && (
-                  <div className={panel + " col-span-full p-8 text-center"}>
-                    <GraduationCap className="mx-auto mb-3" aria-hidden size={32} />
-                    <p role="status">
-                      {!rows.length
-                        ? school
-                          ? "Courses will appear here when your school assigns them."
-                          : "Your courses will appear here after enrolment."
-                        : all
-                          ? "No courses in this view."
-                          : "Your course access has expired."}
-                    </p>
-                    {!school && !rows.length && (
-                      <Link className={primary + " mt-5"} href="/courses">
-                        Explore Courses
-                      </Link>
-                    )}
-                    {!all && !!rows.length && (
-                      <Link className={primary + " mt-5"} href={list}>
-                        View expired courses
-                      </Link>
                     )}
                   </div>
-                )}
-              </div>
-            </section>
+                </section>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -482,7 +538,7 @@ export function StudentHub({
         <Modal label="More options" close={() => setMenu(false)}>
           <nav className="grid" aria-label="More learning options">
             {navigation.slice(2).map((item) => (
-              <NavItem key={item.name} item={item} />
+              <NavItem key={item.name} item={item} onSelect={() => setMenu(false)} />
             ))}
           </nav>
         </Modal>
@@ -494,11 +550,17 @@ export function StudentHub({
             {dialog.title === "Contact School"
               ? `Contact your coordinator at ${school} about restoring access to this course.`
               : dialog.title === "Renew Access"
-                ? "Renewal is unavailable in this preview. Renewing access keeps your existing progress."
-                : dialog.title === "View Certificate"
-                  ? "This sample record is eligible for a certificate. Certificate viewing will be available once the certificate service is connected."
-                  : "The lesson player is not available in this preview."}
+                ? `A renewal today would extend access through ${formatDate.format(new Date(renewalExpiry(dialog.course.expires, today)))}. Renewals preserve your progress, assessment results and earned certificates. Renewal and payment require the account service.`
+                : "The lesson player is not available in this preview."}
           </p>
+          {dialog.title === "Renew Access" && (
+            <Link
+              className="mt-3 flex min-h-11 items-center text-sm font-semibold underline"
+              href={supportLink("student", identities[dialog.course.id].slug, "account")}
+            >
+              Get renewal assistance
+            </Link>
+          )}
         </Modal>
       )}
     </div>

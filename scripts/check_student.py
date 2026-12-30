@@ -74,7 +74,11 @@ with sync_playwright() as pw:
             open_lesson("Continue Learning")
             tabs.nth(2).click()
             expect(p.get_by_text("Congratulations on completing this course!")).to_be_visible()
-            click("View Certificate")
+            p.get_by_role("link",name="View Certificate").click()
+            expect(p.get_by_role("dialog")).to_be_visible()
+            p.keyboard.press("Escape")
+            p.go_back()
+            expect(tabs).to_have_count(4)
             open_lesson("Review Course")
             tabs.last.click()
             assert not p.get_by_text("Renew Access" if school else "Contact School").count()
@@ -94,7 +98,7 @@ with sync_playwright() as pw:
             if state=="One course":
                 expect(p.get_by_role("link",name="View All Courses")).to_be_visible()
             if state=="Completed without certificate":
-                assert not p.get_by_role("button",name="View Certificate").count()
+                assert not p.get_by_role("link",name="View Certificate").count()
             if state=="Expired":
                 click("Renew Access")
             if state=="Renewed":

@@ -45,10 +45,12 @@ export function LessonPlayer({
   course,
   back,
   storageKey,
+  certificateHref,
 }: {
   course: Course;
   back: string;
   storageKey: string;
+  certificateHref: string;
 }) {
   const info = identities[course.id];
   const modules = previewModules(course);
@@ -109,6 +111,9 @@ export function LessonPlayer({
 
   function remember(change: Partial<typeof record>, render = true) {
     const updated = { ...liveRecord.current, ...change };
+    if (render && !updated.completedOn && courseCompletion(course, lessons, updated).complete) {
+      updated.completedOn = new Date().toISOString().slice(0, 10);
+    }
     liveRecord.current = updated;
     saveProgress(storageKey, updated);
     if (render) setRecord(updated);
@@ -257,6 +262,7 @@ export function LessonPlayer({
               state={completion}
               course={course}
               record={record}
+              certificateHref={certificateHref}
               showOverview
               overviewHref={"/courses/" + info.slug + "/#overview"}
             />
@@ -394,7 +400,15 @@ export function LessonPlayer({
                 Autoplay next lesson
               </label>
               <Link
-                href={supportLink("student", info.slug)}
+                href={supportLink(
+                  "student",
+                  info.slug,
+                  lesson.kind === "practical"
+                    ? "practical"
+                    : lesson.kind === "assessment"
+                      ? "assessment"
+                      : "lesson",
+                )}
                 className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
               >
                 Student Support
@@ -413,6 +427,7 @@ export function LessonPlayer({
               state={completion}
               course={course}
               record={record}
+              certificateHref={certificateHref}
               showOverview={false}
               overviewHref=""
             />

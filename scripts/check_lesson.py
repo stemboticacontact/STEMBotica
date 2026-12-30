@@ -87,7 +87,7 @@ with sync_playwright() as pw:
         page.get_by_role("button",name="Confirm Submission").click()
         page.get_by_role("button",name="Continue",exact=True).click()
         expect(title).to_have_text("Check your understanding")
-        expect(page.get_by_role("link",name="Student Support")).to_have_attribute("href","/contact/?topic=student&product=intro-to-robotics#enquiry")
+        expect(page.get_by_role("link",name="Student Support")).to_have_attribute("href","/contact/?topic=student&product=intro-to-robotics&issue=assessment#enquiry")
         page.get_by_role("link",name="Back to My Courses").click()
         expect(page.get_by_role("heading",name="My Courses")).to_be_visible()
         page.goto(root+"?preview=ready+to+start")
