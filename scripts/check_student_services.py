@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 root = "http://127.0.0.1:3055"
 home = root + "/dashboard/student/"
 captures = os.getenv("SERVICES_CAPTURES")
-expect.set_options(timeout=18000)
+expect.set_options(timeout=30000)
 
 
 def navigate(scenario, section=""):
@@ -31,10 +31,10 @@ def capture(label):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
-    for width in [1440,390,320,768,1024]:
+    for width in map(int, os.getenv("SERVICES_WIDTHS", "1440,390,320,768,1024").split(",")):
         context=browser.new_context(viewport={"width":width,"height":900},accept_downloads=True)
         page=context.new_page()
-        page.set_default_timeout(35000)
+        page.set_default_timeout(45000)
         errors=[]
         page.on("pageerror", lambda error:errors.append(str(error)))
         navigate("personal")

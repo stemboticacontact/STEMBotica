@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Award, Download, Eye, ShieldCheck } from "lucide-react";
 import { supportLink } from "@/lib/support";
 import { Modal } from "../ui/Modal";
@@ -40,10 +41,9 @@ function SampleArt({ record }: { record: CertificateRecord }) {
   }, [record]);
   if (failed) return <p role="status">The sample preview is unavailable. Close and reopen to retry.</p>;
   if (!image) return <p role="status">Preparing sample…</p>;
-  // The artwork is generated in the browser and contains a watermarked sample only.
-  // eslint-disable-next-line @next/next/no-img-element
   return (
-    <img
+    <Image
+      unoptimized
       src={image}
       width={1200}
       height={800}
