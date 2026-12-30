@@ -2,6 +2,11 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## 2026-12-30
+
+- Added a public certificate ID and QR landing page. Live verification awaits the certificate service.
+- Contact and Support now accepts contextual student enquiries for technical, certificate, account and kit issues.
+
 ## 2026-12-22
 
 - Prepared Student Dashboard and My Courses for private development review. Public sign-in remains restricted.

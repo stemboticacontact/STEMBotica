@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { courseCompletion } from "./course-completion";
+import { renewalExpiry } from "./renewal";
+import type { CertificateRecord } from "./StudentCertificates";
+import { identities } from "@/data/courseIdentity";
 import { LessonPlayer } from "./LessonPlayer";
 import { loadProgress } from "./lesson-progress";
 import { previewModules } from "./lesson-data";
@@ -21,6 +24,9 @@ const scenarios = [
   "New personal",
   "New school",
   "All completed",
+  "Certificate eligible",
+  "Certificate pending",
+  "Archived certificate",
   "Expired",
   "Renewed",
 ] as const;
@@ -51,7 +57,7 @@ function sample(scenario: string, today: string): Student {
     lessons: 16,
     module: "Module 1 · Getting started",
     lesson: "Your first Python program",
-    expires: date(364),
+    expires: renewalExpiry(today, today),
   };
   const rgb: Course = {
     id: "course-rgb-pwm",
@@ -80,15 +86,19 @@ function sample(scenario: string, today: string): Student {
           ? [{ ...lamp, expires: date(5) }]
           : scenario === "Completed without certificate"
             ? [{ ...rgb, certificate: false }]
-            : scenario === "All completed"
+            : scenario === "All completed" ||
+                scenario === "Certificate pending" ||
+                scenario === "Certificate eligible"
               ? [rgb]
-              : scenario === "Expired"
-                ? [iot]
-                : scenario === "Renewed"
-                  ? [{ ...iot, expires: date(364) }]
-                  : school
-                    ? [lamp, coding, rgb, iot]
-                    : [robot, lamp, coding, rgb, iot];
+              : scenario === "Archived certificate"
+                ? [{ ...rgb, expires: date(-7) }]
+                : scenario === "Expired"
+                  ? [iot]
+                  : scenario === "Renewed"
+                    ? [{ ...iot, expires: renewalExpiry(iot.expires, today) }]
+                    : school
+                      ? [lamp, coding, rgb, iot]
+                      : [robot, lamp, coding, rgb, iot];
   return school ? { name: "Aarav", school: "Willow Grove School", courses } : { name: "Ananya", courses };
 }
 
@@ -109,6 +119,14 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
         course={course}
         back={back}
         storageKey={storageKey(course.id)}
+        certificateHref={
+          "/dashboard/student/?" +
+          new URLSearchParams({
+            preview: scenario.toLowerCase(),
+            section: "My certificates",
+            view: course.id,
+          })
+        }
       />
     ) : (
       <section className="mx-auto max-w-3xl space-y-4 px-4 py-10 text-brand-primary">
@@ -135,12 +153,39 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
       lastStudied: today,
     };
   });
+  const certificates: CertificateRecord[] = updated.flatMap((course) => {
+    if (!course.certificate) return [];
+    const info = identities[course.id];
+    const fixtureIssued =
+      course.id === "course-rgb-pwm" &&
+      scenario !== "Certificate eligible" &&
+      scenario !== "Certificate pending";
+    const state = scenario === "Certificate pending" ? "pending" : fixtureIssued ? "issued" : "eligible";
+    const completedOn = fixtureIssued
+      ? "2026-10-12"
+      : (loadProgress(storageKey(course.id)).completedOn ?? today);
+    return [
+      {
+        courseId: course.id,
+        slug: info.slug,
+        course: info.title,
+        state,
+        student: student.name + (student.school ? " Sharma" : " Rao"),
+        id: "SB-DEMO-" + (student.school ? "S" : "P") + "-" + course.id.replace(/^course-/, "").toUpperCase(),
+        date: new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
+          new Date(completedOn),
+        ),
+      },
+    ];
+  });
   return (
     <>
       <StudentHub
         key={scenario}
         student={{ ...student, courses: updated }}
         today={today}
+        certificates={certificates}
+        certificateNameKey={"stembotica.sample-names." + (student.school ? "school" : "personal")}
         preview={
           <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
             Preview
@@ -150,6 +195,7 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
               onChange={(e) => {
                 const url = new URL(location.href);
                 url.searchParams.set("preview", e.target.value.toLowerCase());
+                url.searchParams.delete("view");
                 window.history.replaceState(null, "", url);
               }}
             >
