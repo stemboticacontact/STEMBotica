@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2026-12-30 · ASSESSMENTS-UI · Codex Cloud
+
+- Part 8.5B.2 from `5f4060d`. Added isolated assessment fixtures, immediate knowledge feedback, confirmed submissions, retakes that preserve best scores, practical self-checks, course completion and enrolled overview. Video retry preserves the saved position. The preview supplies course-specific marks and never publishes assessment fixtures in the default static export.
+- [PR #58](https://github.com/stemboticacontact/STEMBotica/pull/58) records test and deployment evidence. Server-verified scoring, course access, progress and certification remain pending.
+
 ## 2026-12-29 · LESSON-PLAYER · Codex Cloud
 
 - Part 8.5B.1 from `3775f87`. Added course actions, a responsive player, module navigation, one-outcome practical switching, sample resources and session-local playback restoration. Native controls provide seeking, volume, fullscreen and captions. Quality selection appears when multiple sources are supplied. Student preview uses a single public overview clip per course.

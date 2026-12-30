@@ -22,7 +22,12 @@ import type { Course } from "./learning";
 import { type Lesson, previewModules, previewVideo } from "./lesson-data";
 import { loadProgress, saveProgress } from "./lesson-progress";
 import { LessonVideo } from "./LessonVideo";
-import { LessonResources, Practical } from "./LessonContent";
+import { LessonResources, Practical, practicalChecklist } from "./LessonContent";
+
+import { AssessmentPanel } from "./AssessmentPanel";
+import { assessmentResult, courseCompletion } from "./course-completion";
+import { recordResult, type Assessment } from "./assessment-data";
+import { CourseCompletion } from "./CourseCompletion";
 
 const kinds = {
   video: { label: "Video", icon: PlayCircle },
@@ -62,6 +67,7 @@ export function LessonPlayer({
     );
     return initial >= 0 ? initial : Math.min(course.completed, lessons.length - 1);
   });
+  const [showOverview, setShowOverview] = useState(false);
   const [autoNext, setAutoNext] = useState(false);
   const [playNext, setPlayNext] = useState(false);
   const [collapsed, collapse] = useState(false);
@@ -70,10 +76,31 @@ export function LessonPlayer({
   const lesson = lessons[active];
   const activeModule = modules.find((module) => module.lessons.some((item) => item.id === lesson.id))!;
   const [expanded, expand] = useState<string[]>([activeModule.title]);
-  const completed = new Set([
-    ...lessons.slice(0, course.completed).map((item) => item.id),
-    ...record.completed,
-  ]);
+  const completion = courseCompletion(course, lessons, record);
+  const completed = completion.done;
+  const { plan } = completion;
+  const knowledgeLesson = lessons.find((item) => item.kind === "video" && item.title === course.lesson);
+  const assessment =
+    lesson.kind === "assessment"
+      ? plan.final
+      : lesson.kind === "project"
+        ? plan.module
+        : lesson.id === knowledgeLesson?.id
+          ? plan.knowledge
+          : undefined;
+  const assessmentRequired = assessment && (assessment.id !== "knowledge" || plan.knowledgeRequired);
+  const result = assessment && assessmentResult(course, record, assessment);
+  const needPass = assessmentRequired && (result?.best ?? -1) < assessment.passingMark;
+  const checks = Object.fromEntries(
+    (lesson.methods ?? []).map((method) => [
+      method.id,
+      record.practicalChecks?.[lesson.id + "-" + method.id] ?? [],
+    ]),
+  );
+  const needChecklist =
+    lesson.methods &&
+    !Object.values(checks).some((values) => practicalChecklist.every((item) => values.includes(item)));
+  const canComplete = completed.has(lesson.id) || (!needPass && !needChecklist);
   const count = lessons.filter((item) => completed.has(item.id)).length;
   const percent = Math.floor((100 * count) / lessons.length);
   const locked = (item: Lesson, done: Set<string>) => !!item.requires?.some((id) => !done.has(id));
@@ -91,6 +118,8 @@ export function LessonPlayer({
     if (!target || locked(target, done)) return;
     remember({ lastLesson: target.id });
     setActive(index);
+    announce("");
+    setShowOverview(false);
     setPlayNext(autoplay);
     const destinationModule = modules.find((item) => item.lessons.some((entry) => entry.id === target.id))!;
     expand((previous) =>
@@ -98,10 +127,18 @@ export function LessonPlayer({
     );
     requestAnimationFrame(() => heading.current?.focus());
   }
-  function finish(autoplay = false) {
+  function submitAssessment(item: Assessment, score: number) {
+    const nextResult = recordResult(assessmentResult(course, liveRecord.current, item), score);
+    const assessments = { ...liveRecord.current.assessments, [item.id]: nextResult };
+    const done = new Set(completed);
+    if (item.id === "final" && nextResult.best >= item.passingMark) done.add(lesson.id);
+    remember({ assessments, completed: [...done], lastLesson: lesson.id });
+  }
+  function finish() {
+    if (!canComplete) return;
     const done = new Set([...completed, lesson.id]);
     remember({ completed: [...done], lastLesson: lesson.id });
-    if (next && !locked(next, done)) navigate(active + 1, done, autoplay);
+    if (next && !locked(next, done)) navigate(active + 1, done);
     else announce("Lesson marked complete.");
   }
 
@@ -179,13 +216,14 @@ export function LessonPlayer({
             <ArrowLeft size={16} aria-hidden />
             Back to My Courses
           </Link>
-          <Link
-            href={"/courses/" + info.slug + "/#overview"}
+          <button
+            aria-expanded={showOverview}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+            onClick={() => setShowOverview(!showOverview)}
           >
-            Course Overview
-            <ArrowRight size={16} aria-hidden />
-          </Link>
+            {showOverview ? "Hide Course Overview" : "Course Overview"}
+            <ChevronDown size={16} aria-hidden />
+          </button>
         </div>
         <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_16rem]">
           <h1 className="text-2xl font-bold sm:text-3xl">{info.title}</h1>
@@ -214,6 +252,15 @@ export function LessonPlayer({
         }
       >
         <div className="min-w-0 space-y-5">
+          {showOverview && (
+            <CourseCompletion
+              state={completion}
+              course={course}
+              record={record}
+              showOverview
+              overviewHref={"/courses/" + info.slug + "/#overview"}
+            />
+          )}
           <section className={panel + " space-y-5"} aria-labelledby="lesson-title">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -256,7 +303,12 @@ export function LessonPlayer({
                     remember({ positions: { ...liveRecord.current.positions, [lesson.id]: position } }, false)
                   }
                   onEnd={() => {
-                    if (autoNext && next) finish(next.kind === "video");
+                    if (!autoNext || !next) return;
+                    if (needPass && !completed.has(lesson.id)) {
+                      announce("Pass the knowledge check before autoplay can continue.");
+                      return;
+                    }
+                    navigate(active + 1, completed, next.kind === "video");
                   }}
                 />
                 <p className="text-xs text-slate-600">
@@ -264,7 +316,21 @@ export function LessonPlayer({
                 </p>
               </>
             )}
-            {lesson.methods && <Practical key={lesson.id} methods={lesson.methods} />}
+            {lesson.methods && (
+              <Practical
+                key={lesson.id}
+                methods={lesson.methods}
+                checks={checks}
+                onChecks={(method, values) =>
+                  remember({
+                    practicalChecks: {
+                      ...liveRecord.current.practicalChecks,
+                      [lesson.id + "-" + method]: values,
+                    },
+                  })
+                }
+              />
+            )}
             {lesson.kind === "project" && (
               <div className="space-y-3 text-sm leading-relaxed">
                 <p>
@@ -274,14 +340,25 @@ export function LessonPlayer({
                 <p>Use the worksheet below to document what changed and what stayed the same.</p>
               </div>
             )}
-            {lesson.kind === "assessment" && (
-              <div className="space-y-3 text-sm leading-relaxed">
-                <p>
-                  Explain how you would decide whether an unexpected result comes from an input, a setup error
-                  or the output.
-                </p>
-                <p>This is a reflection prompt. Assessments and scoring are outside this preview.</p>
-              </div>
+            {assessment && (
+              <AssessmentPanel
+                key={lesson.id + "-" + assessment.id}
+                assessment={assessment}
+                result={result}
+                onSubmit={(score) => submitAssessment(assessment, score)}
+                onContinue={
+                  assessment.id === "final"
+                    ? () => document.getElementById("completion-title")?.scrollIntoView({ block: "start" })
+                    : finish
+                }
+              />
+            )}
+            {!canComplete && !completed.has(lesson.id) && lesson.kind !== "assessment" && (
+              <p className="text-sm text-slate-600">
+                {needChecklist
+                  ? "Check off one practical method to mark this lesson complete."
+                  : "Pass the assessment to mark this lesson complete."}
+              </p>
             )}
             <div className="flex flex-wrap items-center gap-2 border-t border-[#183d35]/10 pt-4">
               <button className={secondary} disabled={active === 0} onClick={() => navigate(active - 1)}>
@@ -296,13 +373,13 @@ export function LessonPlayer({
                 Next Lesson
                 <ArrowRight size={15} aria-hidden />
               </button>
-              {(!completed.has(lesson.id) || next) && (
-                <button className={primary} onClick={() => finish()}>
-                  {next
-                    ? "Complete & Next"
-                    : lesson.kind === "assessment"
-                      ? "Mark Reviewed"
-                      : "Complete Lesson"}
+              {lesson.kind !== "assessment" && (!completed.has(lesson.id) || next) && (
+                <button
+                  className={primary + " disabled:opacity-45"}
+                  disabled={!canComplete}
+                  onClick={() => finish()}
+                >
+                  {next ? "Complete & Next" : "Complete Lesson"}
                 </button>
               )}
             </div>
@@ -331,6 +408,15 @@ export function LessonPlayer({
             <summary className="cursor-pointer font-semibold">Course Curriculum</summary>
             <div className="mt-4">{curriculum("mobile")}</div>
           </details>
+          {!showOverview && (lesson.kind === "assessment" || completion.complete) && (
+            <CourseCompletion
+              state={completion}
+              course={course}
+              record={record}
+              showOverview={false}
+              overviewHref=""
+            />
+          )}
           <LessonResources
             key={lesson.id}
             showCode={lesson.kind === "project" || lesson.kind === "practical"}

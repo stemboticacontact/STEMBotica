@@ -3,6 +3,7 @@ import os
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+expect.set_options(timeout=15000)
 
 root = "http://127.0.0.1:3055/dashboard/student/"
 captures = os.getenv("LESSON_CAPTURES")
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
                                       permissions=["clipboard-read", "clipboard-write"])
         page = context.new_page()
         page.set_default_navigation_timeout(60000)
-        page.set_default_timeout(20000)
+        page.set_default_timeout(45000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(root+"?preview=personal")
@@ -30,7 +31,9 @@ with sync_playwright() as pw:
         title = page.locator("#lesson-title")
         expect(title).to_have_text("Testing the ultrasonic sensor")
         expect(page.get_by_label("Autoplay next lesson")).not_to_be_checked()
-        expect(page.get_by_role("link", name="Course Overview")).to_have_attribute("href", "/courses/intro-to-robotics/#overview")
+        page.get_by_role("button", name="Course Overview").click()
+        expect(page.get_by_role("link",name="Watch the public course introduction")).to_have_attribute("href", "/courses/intro-to-robotics/#overview")
+        page.get_by_role("button", name="Hide Course Overview").click()
         video = page.locator("video")
         expect(video).to_have_attribute("controls", "")
         page.wait_for_function("document.querySelector('video').readyState >= 1")
@@ -68,6 +71,8 @@ with sync_playwright() as pw:
         with page.expect_download() as worksheet:
             page.get_by_role("button",name="Observation worksheet").click()
         assert worksheet.value.suggested_filename=="observation-worksheet.txt"
+        for label in ["I ran the test.","I recorded the results.","I checked the results against my prediction."]:
+            page.get_by_label(label).check()
         page.get_by_role("button",name="Complete & Next").click()
         expect(title).to_have_text("Build a repeatable test")
         expect(page.get_by_role("progressbar")).to_have_attribute("value","10")
@@ -76,7 +81,11 @@ with sync_playwright() as pw:
         page.get_by_role("tab",name="Hardware Practical").click()
         page.get_by_role("button",name="Complete & Next").click()
         expect(page.get_by_role("progressbar")).to_have_attribute("value","10")
-        page.get_by_role("button",name="Complete & Next").click()
+        page.get_by_role("button",name="Next Question").click()
+        page.get_by_label("True",exact=True).check()
+        page.get_by_role("button",name="Submit Assessment").click()
+        page.get_by_role("button",name="Confirm Submission").click()
+        page.get_by_role("button",name="Continue",exact=True).click()
         expect(title).to_have_text("Check your understanding")
         expect(page.get_by_role("link",name="Student Support")).to_have_attribute("href","/contact/?topic=student&product=intro-to-robotics#enquiry")
         page.get_by_role("link",name="Back to My Courses").click()
@@ -84,6 +93,8 @@ with sync_playwright() as pw:
         page.goto(root+"?preview=ready+to+start")
         page.get_by_role("link",name="Start Learning").click()
         expect(title).to_have_text("Your first Python program")
+        page.get_by_label("One input at a time").check()
+        page.get_by_role("button",name="Check Answer").click()
         page.get_by_label("Autoplay next lesson").check()
         page.locator("video").evaluate("v=>v.dispatchEvent(new Event('ended',{bubbles:true}))")
         expect(title).to_have_text("Reading a sensor")

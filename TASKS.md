@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| ASSESSMENTS-UI | Frontend implemented | Personal and school previews exercise assessments, completion criteria and certificate eligibility. Connect verified scoring and persistence before student release. Part 8.5C handles certificate generation and downloads. [PR #58](https://github.com/stemboticacontact/STEMBotica/pull/58) | feat/student-assessments / Codex Cloud |
 | LESSON-PLAYER | Frontend implemented | Part 8.5B.1 uses gated samples. Connect verified enrolments, curriculum, media variants and progress before release to learners. [PR #57](https://github.com/stemboticacontact/STEMBotica/pull/57) | feat/student-lesson-player / Codex Cloud |
 | STUDENT-HUB | Frontend implemented | [PR #55](https://github.com/stemboticacontact/STEMBotica/pull/55) tracks Part 8.5A. [PR #56](https://github.com/stemboticacontact/STEMBotica/pull/56) tracks the dashboard refinements and live access checks. Connect verified enrolments, progress and school data before production access. Lesson player, certificates, settings and renewals remain separate. | feat/student-hub / Codex Cloud |
 | ACCOUNT-UI | Frontend implemented | [PR #54](https://github.com/stemboticacontact/STEMBotica/pull/54) tracks Part 8.4, Pages and live verification. Next connect approved identity, OTP, recovery and session services before enabling submissions. | feat/account-ui / Codex Cloud |
