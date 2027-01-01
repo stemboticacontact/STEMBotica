@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowLeft,
+  Award,
+  BookOpen,
   ClipboardList,
   LayoutDashboard,
   LogOut,
@@ -28,6 +30,10 @@ import {
   StudentDirectory,
 } from "./Directories";
 import Onboarding from "./Onboarding";
+import CourseStudio from "./studio/CourseStudio";
+import Certificates, { type CertificateChange } from "./studio/Certificates";
+import { studioCourses } from "./studio/fixtures";
+import type { LearningRecord } from "./studio/model";
 import { courses, previewRecords } from "./fixtures";
 import {
   assignmentProblem,
@@ -55,6 +61,8 @@ const navigation = [
   ["Schools", "schools", SchoolIcon],
   ["Bulk Onboarding", "onboarding", Upload],
   ["Enrolments", "enrolments", ClipboardList],
+  ["Course Management", "courses", BookOpen],
+  ["Certificates", "certificates", Award],
   ["School Administrator Access", "school-access", ShieldCheck],
 ] as const;
 
@@ -85,6 +93,11 @@ export default function PlatformAdmin({ role }: { role: AdminRole }) {
 function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const [records, setRecords] = useState(() => previewRecords(today, empty));
+  const [studio, setStudio] = useState(() => studioCourses(empty));
+  const [learning, setLearning] = useState<Record<string, LearningRecord>>({});
+  const [certificateChanges, setCertificateChanges] = useState<
+    Record<string, CertificateChange>
+  >({});
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [action, setAction] = useState<Action>();
@@ -677,6 +690,45 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                 });
                 return added;
               }}
+            />
+          )}
+          {view === "courses" && (
+            <CourseStudio
+              key={params.get("course") ?? ""}
+              recordId={params.get("course") ?? ""}
+              data={studio}
+              role={role}
+              href={href}
+              update={(course) => {
+                if (studio.some((item) => item.id === course.id)) {
+                  setStudio((previous) =>
+                    previous.map((item) =>
+                      item.id === course.id ? course : item,
+                    ),
+                  );
+                } else {
+                  setStudio((previous) => [...previous, course]);
+                  router.push(href("courses", { course: course.id }));
+                }
+              }}
+              learning={learning}
+              saveLearning={(key, record) =>
+                setLearning((previous) => ({ ...previous, [key]: record }))
+              }
+            />
+          )}
+          {view === "certificates" && (
+            <Certificates
+              records={records}
+              role={role}
+              today={today}
+              changes={certificateChanges}
+              save={(key, change) =>
+                setCertificateChanges((previous) => ({
+                  ...previous,
+                  [key]: change,
+                }))
+              }
             />
           )}
           {view === "enrolments" && (

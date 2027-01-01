@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · COURSE-ADMIN · Codex Cloud
+
+- Part 8.7B from `88140ae`. Added the course directory, versioned curriculum editor, public and enrolled previews, lesson-specific practicals and assessments, and certificate administration. Preview publication and certificate operations remain isolated. The existing certificate template renders watermarked individual and bulk sample PDFs.
+- [PR #63](https://github.com/stemboticacontact/STEMBotica/pull/63) records tests and deployment evidence. Real media storage, publication, student results, certificate issuance and final certificate artwork are pending.
+
 ## 2027-01-01 · PLATFORM-ADMIN · Codex Cloud
 
 - Part 8.7A from `7cd28ab`. Added the shared Super Admin and Platform Admin development workspace, student and school records, operational request previews, Excel onboarding, multiple course assignments and 12-month renewals. Renewing preserves course history. Role-specific controls reserve school administrator access and archival for Super Admin.

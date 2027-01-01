@@ -43,6 +43,14 @@ Both roles can review records, correct profiles, prepare reset requests, suspend
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_admin.py` with the preview running. Set `PLATFORM_ADMIN_CAPTURES` to an existing screenshot directory outside the repository. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_admin_gate.py http://127.0.0.1:8765/STEMBotica/` against a served Pages build and the live base URL. Public builds must exclude fixture modules and route both roles to sign-in. Before release, enforce role and school permissions, duplicate detection, idempotent import and renewal transactions, and audited credential issuance on the backend.
 
+### Course and certificate administration preview
+
+Run `npm run preview:student`. Open [Super Admin course management](http://127.0.0.1:3055/dashboard/super-admin/?view=courses) or [Platform Admin course management](http://127.0.0.1:3055/dashboard/platform-admin/?view=courses) on the computer running the command. Use **Certificates** in the same workspace. All actions use fictional data and reset when the development workspace reloads. Samples use existing public videos, generated text resources and watermarked PDFs. The simulated upload control does not select or send files.
+
+Platform Admin can edit drafts, submit them for review and correct names on issued samples. Super Admin also approves, publishes, archives, restores drafts, issues, reissues and revokes. Each published snapshot retains its lesson IDs. Preview progress is keyed by course and version. Reordering and drafting a revision preserve lesson IDs. Duplicating a course gives it independent identifiers and remaps prerequisites. Certificate administration uses the assignment's existing completion and eligibility record. Editing a draft never changes learner assignments or certificates.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_course_administration.py` against the development preview. Set `COURSE_ADMIN_CAPTURES` to an existing directory outside the repository for screenshots. Run `scripts/check_platform_admin_gate.py` against the Pages export and live base URL to verify course and certificate views remain gated. Backend implementation must verify version ownership, persisted progress, assessment scoring, certificate eligibility, issued identity and publication permissions. Protect real content storage and never bundle private lessons, answer keys, resources or certificate records in static Pages.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.
