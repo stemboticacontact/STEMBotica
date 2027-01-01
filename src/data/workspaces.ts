@@ -43,14 +43,9 @@ export const workspaces = {
   },
   "school-admin": {
     title: "School Admin",
-    description: "Manage your school’s learners, teachers, and STEM programmes.",
-    access: "Invited school account",
-    sections: [
-      { title: "Students", description: "Check enrollment across your school programmes.", rows: [["Robotics", "24 enrolled · Batch R01", "Active"], ["Arduino", "18 enrolled · Batch A02", "Active"]] },
-      { title: "Teachers", description: "Review teacher access for your school.", rows: [["Ananya Sharma", "Robotics programme coordinator", "Active"], ["Rohan Singh", "Arduino programme coordinator", "Invited"]], action: ["Revoke access", "Revoked"] },
-      { title: "Programmes", description: "See programmes and upcoming school sessions.", rows: [["Robotics club", "Weekly", "Running"], ["Arduino workshop", "Next term", "Planned"]] },
-      { title: "Reports", description: "View participation and progress across your school.", rows: [["Robotics club", "18 of 24 learners completed the sensor lesson", "Available"], ["Arduino workshop", "Report becomes available after the first session", "Pending"]] },
-    ],
+    description: "Monitor your school’s student enrolments, progress and access.",
+    access: "One centrally managed administrator account per school",
+    sections: [],
   },
   "platform-admin": {
     title: "Platform Admin",

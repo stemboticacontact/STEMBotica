@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · SCHOOL-ADMIN · Codex Cloud
+
+- Part 8.6A from `ae264e4`. Replaced the legacy school administrator preview with a school-scoped dashboard, sortable student directory, per-course filters and individual records with independent enrolment dates. Profile and reset actions show the centrally managed request path. Other destinations identify the Part 8.6B scope.
+- [PR #60](https://github.com/stemboticacontact/STEMBotica/pull/60) records tests and deployment. Real school authorisation, managed accounts and requests require a backend.
+
 ## 2026-12-30 · STUDENT-SERVICES · Codex Cloud
 
 - Part 8.5C from `834d704`. Added certificate states, preview name correction before issuance, watermarked PDF samples, a public ID and QR page, personal and school settings, contextual support and calendar-month renewal previews. Preview profile prompts and renewal calculators do not change real accounts or entitlements.

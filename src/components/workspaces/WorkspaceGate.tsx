@@ -12,11 +12,18 @@ const StudentPreview =
     ? dynamic(() => import("../student/StudentPreview"), { ssr: false })
     : null;
 
+const SchoolAdmin =
+  process.env.NEXT_PUBLIC_RELEASE_MODE === "testing"
+    ? dynamic(() => import("../school-admin/SchoolAdmin"), { ssr: false })
+    : null;
+
 export function WorkspaceGate({ role }: { role?: WorkspaceId }) {
   const router = useRouter();
   const [showWorkspace, setShowWorkspace] = useState(false);
 
-  const direct = process.env.NEXT_PUBLIC_STUDENT_PREVIEW === "true" && role === "student" && !!StudentPreview;
+  const direct =
+    process.env.NEXT_PUBLIC_STUDENT_PREVIEW === "true" &&
+    ((role === "student" && !!StudentPreview) || (role === "school-admin" && !!SchoolAdmin));
   useEffect(() => {
     if (direct) return;
     function checkSession() {
@@ -37,6 +44,8 @@ export function WorkspaceGate({ role }: { role?: WorkspaceId }) {
 
   if (StudentPreview && role === "student" && (direct || showWorkspace))
     return <StudentPreview direct={direct} />;
+  if (SchoolAdmin && role === "school-admin" && (direct || showWorkspace))
+    return <SchoolAdmin direct={direct} />;
   return showWorkspace && role ? (
     <WorkspacePreview role={role} />
   ) : (

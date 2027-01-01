@@ -26,6 +26,16 @@ with sync_playwright() as pw:
         print("Student gate passed",width,flush=True)
         p.close()
     page=browser.new_page()
+    page.add_init_script("sessionStorage.setItem('stembotica-demo-account','school-admin')")
+    for suffix in ("", "?view=students&student=willow-01", "?view=courses"):
+        response=page.goto(base+"dashboard/school-admin/"+suffix)
+        assert response.ok and "Willow Grove School" not in response.text()
+        page.wait_for_url(base+"login/", timeout=25000)
+        expect(page.get_by_role("tab",name="School Account")).to_be_visible()
+        assert not page.get_by_label("School administrator workspace").count()
+    page.close()
+    print("Public school administrator gate passed",flush=True)
+    page=browser.new_page()
     assert page.goto(base+"verify-certificate/?id=SB-DEMO-P-RGB-PWM").ok
     expect(page.get_by_role("status").filter(has_text="cannot verify a credential")).to_be_visible()
     page.get_by_label("Certificate ID").fill("SB-UNKNOWN-0001")
