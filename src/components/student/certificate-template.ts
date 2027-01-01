@@ -59,17 +59,23 @@ export async function certificateArtwork(data: CertificateTemplateData) {
 }
 
 export async function downloadCertificate(canvas: HTMLCanvasElement, id: string) {
+  return downloadCertificatePages([canvas], id + "-sample.pdf");
+}
+
+export async function downloadCertificatePages(canvases: HTMLCanvasElement[], filename: string) {
   const { PDFDocument } = await import("pdf-lib");
   const doc = await PDFDocument.create();
   doc.setTitle("STEMBotica certificate preview sample");
-  const page = doc.addPage([720, 480]);
-  const image = await doc.embedJpg(canvas.toDataURL("image/jpeg", 0.95));
-  page.drawImage(image, { x: 0, y: 0, width: 720, height: 480 });
+  for (const canvas of canvases) {
+    const page = doc.addPage([720, 480]);
+    const image = await doc.embedJpg(canvas.toDataURL("image/jpeg", 0.95));
+    page.drawImage(image, { x: 0, y: 0, width: 720, height: 480 });
+  }
   const pdf = await doc.save();
   const url = URL.createObjectURL(new Blob([new Uint8Array(pdf)], { type: "application/pdf" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = id + "-sample.pdf";
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

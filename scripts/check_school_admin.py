@@ -71,7 +71,7 @@ with sync_playwright() as pw:
         shot("student-record")
         for action in ["Request Password Reset","Request Profile Correction"]:
             page.get_by_role("button",name=action).click()
-            expect(page.get_by_role("dialog").get_by_text("STEMBotica manages this request centrally",exact=False)).to_be_visible()
+            expect(page.get_by_role("dialog").get_by_label("Request draft")).to_be_visible()
             assert not page.get_by_role("dialog").locator("input").count()
             page.keyboard.press("Escape")
         nav("Assigned Courses")
@@ -100,7 +100,7 @@ with sync_playwright() as pw:
         for label in ["Reports","Certificates","Access & Renewals","Help & Support","Account Settings"]:
             nav(label)
             expect(page.get_by_role("heading",name=label,exact=True)).to_be_visible()
-            expect(page.get_by_text("Part 8.6B",exact=False)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if width<1024:
             page.get_by_role("button",name="Menu",exact=True).click()
         page.get_by_role("button",name="Sign out").click()

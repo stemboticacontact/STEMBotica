@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · SCHOOL-SERVICES · Codex Cloud
+
+- Part 8.6B from `909d0f7`. Added scoped academic reports and CSV exports, shared completion and eligibility, individual and bulk sample PDF downloads, renewal date previews, an Excel onboarding template, school settings and editable Contact drafts. The Contact URL carries no private record data.
+- Browser tests cover reports, downloads, scope, requests and responsive widths from 320 to 1440 px. [PR #61](https://github.com/stemboticacontact/STEMBotica/pull/61) records production checks, deployment and live verification. Authoritative school data, password changes, enrolment changes, certificate issuance and payments remain backend work.
+
 ## 2027-01-01 · SCHOOL-ADMIN · Codex Cloud
 
 - Part 8.6A from `ae264e4`. Replaced the legacy school administrator preview with a school-scoped dashboard, sortable student directory, per-course filters and individual records with independent enrolment dates. Profile and reset actions show the centrally managed request path. Other destinations identify the Part 8.6B scope.

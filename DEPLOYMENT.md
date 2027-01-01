@@ -31,6 +31,10 @@ Run `npm run preview:student` and open [School Dashboard](http://127.0.0.1:3055/
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_school_admin.py`. Set `SCHOOL_ADMIN_CAPTURES` to an existing directory outside the repository for screenshots. The default Pages export redirects all administrator URLs to sign-in and excludes the roster fixture bundle. Production access requires a backend that derives school scope from the authenticated administrator, limits it to one account per school and authorizes every read.
 
+Part 8.6B adds Reports, Certificates, Access & Renewals, Help & Support and Account Settings to this preview. Reports download the currently filtered data as Excel-compatible CSV. Student onboarding downloads an Excel workbook for the school coordinator to complete. Certificate downloads contain watermarked samples. Renewal, profile and reset actions prepare editable drafts. The same-tab handoff to Contact uses a one-time session draft and a fixed URL without learner details. Preview with fictional data and stop before sending a message.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_school_services.py`. Set `SCHOOL_SERVICES_CAPTURES` to an existing directory outside the repository for desktop and mobile screenshots. Keep reporting, certificate files, roster exports and all account mutations gated until the backend verifies role and school on each request.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.

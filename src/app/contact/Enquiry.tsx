@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { catalogue, guides } from "@/data/catalogue";
+import { takeSchoolDraft } from "@/lib/school-support-draft";
 import { studentSupportIssues, supportTopics } from "@/lib/support";
 import { Suspense, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -30,12 +31,19 @@ const hints: Record<string, string> = {
   "Orders & Payments": "Describe the issue with your order or payment…",
   "General Enquiries": "How can we help you?",
 };
-function Context({ select, preset, issuePreset, remember }: { issuePreset: (value: string) => void; remember: (course: string) => void; select: (topic: string) => void; preset: (value: string) => void }) {
+function Context({ select, preset, issuePreset, remember, prepareMessage }: { prepareMessage: (value:string)=>void; issuePreset: (value: string) => void; remember: (course: string) => void; select: (topic: string) => void; preset: (value: string) => void }) {
   const params = useSearchParams();
   const key = params.get("topic") ?? "";
   const product = params.get("product");
   const requestedIssue = params.get("issue") ?? "";
   const refund = requestedIssue === "refund";
+  const schoolDraft = params.get("draft") === "school";
+  useEffect(()=>{
+    if (schoolDraft && key==="student") {
+      const text=takeSchoolDraft();
+      if(text) prepareMessage(text);
+    }
+  },[schoolDraft,key,prepareMessage]);
   useEffect(() => {
     const topic = Object.hasOwn(supportTopics, key) ? supportTopics[key as keyof typeof supportTopics] : "";
     const value =
@@ -119,6 +127,7 @@ export default function Enquiry({
     if (next !== topic) { setPreset(""); setIssuePreset(""); }
     select(next);
   }
+  const [preparedMessage, prepareMessage] = useState("");
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -170,7 +179,7 @@ export default function Enquiry({
   return (
     <>
       <Suspense>
-        <Context remember={remember} select={select} preset={setPreset} issuePreset={setIssuePreset} />
+        <Context remember={remember} select={select} preset={setPreset} issuePreset={setIssuePreset} prepareMessage={prepareMessage} />
       </Suspense>
       <section className="my-7" aria-label="Help categories">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -309,6 +318,8 @@ export default function Enquiry({
             <label className="sm:col-span-2">
               Message
               <textarea
+                key={preparedMessage}
+                defaultValue={preparedMessage}
                 name="Message"
                 placeholder={hints[topic] ?? "How can we help you?"}
                 className={input + " block resize-y"}
