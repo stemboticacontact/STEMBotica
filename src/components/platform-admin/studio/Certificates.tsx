@@ -44,12 +44,14 @@ export default function Certificates({
   role,
   today,
   changes,
+  canCorrect,
   save,
 }: {
   records: Records;
   role: AdminRole;
   today: string;
   changes: Record<string, CertificateChange>;
+  canCorrect: boolean;
   save: (key: string, next: CertificateChange) => void;
 }) {
   const [query, search] = useState("");
@@ -143,7 +145,7 @@ export default function Certificates({
   function commit() {
     if (!operation || !reason.trim() || !name.trim()) return;
     const { kind, row } = operation;
-    if (kind !== "Correct" && !superAdmin) return;
+    if (kind === "Correct" ? !canCorrect : !superAdmin) return;
     const current = { ...row.current };
     if (kind === "Issue" || kind === "Reissue")
       current.id =
@@ -288,6 +290,7 @@ export default function Certificates({
                     </button>
                     <button
                       className={secondary}
+                      disabled={!canCorrect}
                       onClick={() => review("Correct", row)}
                     >
                       Correct name

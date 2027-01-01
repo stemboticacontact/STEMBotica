@@ -5,6 +5,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowLeft,
+  BarChart3,
+  CreditCard,
+  History,
+  LifeBuoy,
+  Package,
+  ReceiptText,
+  Settings2,
+  Tags,
   Award,
   BookOpen,
   ClipboardList,
@@ -34,6 +42,25 @@ import CourseStudio from "./studio/CourseStudio";
 import Certificates, { type CertificateChange } from "./studio/Certificates";
 import { studioCourses } from "./studio/fixtures";
 import type { LearningRecord } from "./studio/model";
+import Inventory from "./operations/Inventory";
+import Orders from "./operations/Orders";
+import Pricing from "./operations/Pricing";
+import Reports from "./operations/Reports";
+import {
+  ActivityLog,
+  PlatformSettings,
+  Staff,
+  Support,
+} from "./operations/Controls";
+import { initialSettings, operationsFixtures } from "./operations/fixtures";
+import {
+  permitted,
+  readOperator,
+  writeOperator,
+  type AuditAction,
+  type Offer,
+  type LogAction,
+} from "./operations/model";
 import { courses, previewRecords } from "./fixtures";
 import {
   assignmentProblem,
@@ -63,8 +90,23 @@ const navigation = [
   ["Enrolments", "enrolments", ClipboardList],
   ["Course Management", "courses", BookOpen],
   ["Certificates", "certificates", Award],
+  ["Inventory", "inventory", Package],
+  ["Orders", "orders", ReceiptText],
+  ["Payments", "payments", CreditCard],
+  ["Pricing and Discounts", "pricing", Tags],
+  ["Reports", "reports", BarChart3],
+  ["Support", "support", LifeBuoy],
+  ["Staff and Permissions", "staff", ShieldCheck],
+  ["Activity Log", "activity", History],
+  ["Platform Settings", "settings", Settings2],
   ["School Administrator Access", "school-access", ShieldCheck],
 ] as const;
+
+// Preview data survives role navigation in this tab only. The production gate excludes this module.
+const activity: Record<"sample" | "empty", AuditAction[]> = {
+  sample: [],
+  empty: [],
+};
 
 function appendAssignments(
   records: Records,
@@ -98,6 +140,15 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
   const [certificateChanges, setCertificateChanges] = useState<
     Record<string, CertificateChange>
   >({});
+  const [commerce, setCommerce] = useState(() =>
+    operationsFixtures(today, empty),
+  );
+  const [operator, setOperator] = useState(() => readOperator(empty));
+  const [settings, setSettings] = useState(initialSettings);
+  const [prices, setPrices] = useState<Record<string, number>>({});
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const scenario = empty ? "empty" : "sample";
+  const [events, setEvents] = useState(() => activity[scenario]);
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [action, setAction] = useState<Action>();
@@ -106,11 +157,28 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
   const router = useRouter();
   const restricted = canManageRestricted(role);
   const roleTitle = restricted ? "Super Admin" : "Platform Admin";
-  const links = navigation.filter(
-    (item) => restricted || item[1] !== "school-access",
-  );
+  const accounts = permitted(role, operator, "Account management");
+  const publishing = permitted(role, operator, "Publishing");
+  const pricing = permitted(role, operator, "Pricing");
+  const refunds = permitted(role, operator, "Refunds");
+  const reporting = permitted(role, operator, "Reporting");
+  const available = (view: string) =>
+    view === "pricing"
+      ? pricing
+      : view === "staff" || view === "settings" || view === "school-access"
+        ? restricted
+        : view === "reports" || view === "activity"
+          ? reporting
+          : view === "onboarding"
+            ? accounts
+            : true;
+  const links = navigation.filter((item) => available(item[1]));
   const chosen =
-    links.find((item) => item[1] === params.get("view")) ?? links[0];
+    navigation.find(
+      (item) =>
+        item[1] === params.get("view") &&
+        (item[1] !== "school-access" || restricted),
+    ) ?? navigation[0];
   const view = chosen[1];
   const root = "/dashboard/" + role;
   const href = (destination: string, extras: Record<string, string> = {}) =>
@@ -135,7 +203,24 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
         ? "Administration Dashboard"
         : chosen[0];
 
+  const log: LogAction = (action, record, reason) => {
+    const entry = {
+      id: crypto.randomUUID(),
+      actor: roleTitle,
+      action,
+      record,
+      timestamp: new Date().toISOString(),
+      reason: reason?.trim().slice(0, 240) || undefined,
+    };
+    activity[scenario] = [entry, ...activity[scenario]];
+    setEvents(activity[scenario]);
+  };
+
   function open(next: Action) {
+    if (!accounts) {
+      notify("Account management permission is required for that action.");
+      return;
+    }
     notify("");
     setAction(next);
   }
@@ -143,6 +228,23 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
     clearDemoRole();
     router.replace("/login");
   };
+  if (!restricted && operator.status !== "Active")
+    return (
+      <div className="mx-auto max-w-3xl space-y-4 px-4 py-10 text-brand-primary">
+        <h1 className="text-2xl font-bold">
+          Platform Admin preview unavailable
+        </h1>
+        <p className={caption}>
+          The sample staff account is {operator.status.toLowerCase()}.
+        </p>
+        <Link
+          href={"/dashboard/super-admin/" + (empty ? "?scenario=empty" : "")}
+          className={secondary}
+        >
+          Return to Super Admin preview
+        </Link>
+      </div>
+    );
   const nav = (compact: boolean) => (
     <nav aria-label="Administration" className="grid gap-1">
       {links.map(([label, destination, Icon]) => (
@@ -644,7 +746,119 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
               )}
             </section>
           )}
-          {view === "onboarding" && (
+          {!available(view) && (
+            <Empty>
+              Your preview role does not have permission for this view.
+            </Empty>
+          )}
+          {view === "inventory" && (
+            <Inventory
+              products={commerce.products}
+              today={today}
+              pricing={pricing}
+              log={log}
+              save={(product) =>
+                setCommerce((previous) => ({
+                  ...previous,
+                  products: previous.products.some(
+                    (item) => item.sku === product.sku,
+                  )
+                    ? previous.products.map((item) =>
+                        item.sku === product.sku ? product : item,
+                      )
+                    : [...previous.products, product],
+                }))
+              }
+            />
+          )}
+          {(view === "orders" || view === "payments") && (
+            <Orders
+              key={view}
+              orders={commerce.orders}
+              payments={view === "payments"}
+              refunds={refunds}
+              log={log}
+              save={(order) =>
+                setCommerce((previous) => ({
+                  ...previous,
+                  orders: previous.orders.map((item) =>
+                    item.id === order.id ? order : item,
+                  ),
+                }))
+              }
+            />
+          )}
+          {view === "pricing" && pricing && (
+            <Pricing
+              today={today}
+              records={records}
+              products={commerce.products}
+              prices={prices}
+              offers={offers}
+              log={log}
+              savePrice={(key, price) => {
+                if (key.startsWith("product/")) {
+                  setCommerce((previous) => ({
+                    ...previous,
+                    products: previous.products.map((item) =>
+                      "product/" + item.sku === key ? { ...item, price } : item,
+                    ),
+                  }));
+                } else {
+                  setPrices((previous) => ({ ...previous, [key]: price }));
+                }
+              }}
+              saveOffer={(offer) =>
+                setOffers((previous) =>
+                  previous.some((item) => item.id === offer.id)
+                    ? previous.map((item) =>
+                        item.id === offer.id ? offer : item,
+                      )
+                    : [...previous, offer],
+                )
+              }
+            />
+          )}
+          {view === "reports" && reporting && (
+            <Reports
+              today={today}
+              records={records}
+              products={commerce.products}
+              orders={commerce.orders}
+              certificates={certificateChanges}
+              log={log}
+            />
+          )}
+          {view === "support" && (
+            <Support href={href} accounts={accounts} log={log} />
+          )}
+          {view === "staff" && restricted && (
+            <Staff
+              operator={operator}
+              save={(next) => {
+                setOperator(next);
+                writeOperator(next, empty);
+                log(
+                  operator.label
+                    ? "Staff permissions updated"
+                    : "Staff account created",
+                  "Platform Admin",
+                  next.status,
+                );
+              }}
+            />
+          )}
+          {view === "activity" && reporting && <ActivityLog entries={events} />}
+          {view === "settings" && restricted && (
+            <PlatformSettings
+              settings={settings}
+              save={(next) => {
+                setSettings(next);
+                log("Platform settings updated", "Preview configuration");
+              }}
+            />
+          )}
+          {view === "onboarding" && accounts && (
             <Onboarding
               records={records}
               importRows={(rows) => {
@@ -688,6 +902,12 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                     records.assignments,
                   ),
                 });
+                if (added.length)
+                  log(
+                    "Learners imported",
+                    rows[0].schoolId.toUpperCase(),
+                    added.length + " sample learners",
+                  );
                 return added;
               }}
             />
@@ -698,9 +918,19 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
               recordId={params.get("course") ?? ""}
               data={studio}
               role={role}
+              publishing={publishing}
               href={href}
               update={(course) => {
-                if (studio.some((item) => item.id === course.id)) {
+                const existing = studio.find((item) => item.id === course.id);
+                if (existing) {
+                  if (existing.stage !== course.stage)
+                    log(
+                      course.stage === "Published"
+                        ? "Course published"
+                        : "Publication state changed",
+                      course.id,
+                      existing.stage + " → " + course.stage,
+                    );
                   setStudio((previous) =>
                     previous.map((item) =>
                       item.id === course.id ? course : item,
@@ -708,6 +938,7 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                   );
                 } else {
                   setStudio((previous) => [...previous, course]);
+                  log("Course draft created", course.id);
                   router.push(href("courses", { course: course.id }));
                 }
               }}
@@ -723,12 +954,26 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
               role={role}
               today={today}
               changes={certificateChanges}
-              save={(key, change) =>
+              canCorrect={accounts}
+              save={(key, change) => {
                 setCertificateChanges((previous) => ({
                   ...previous,
                   [key]: change,
-                }))
-              }
+                }));
+                const entry = change.history.at(-1);
+                if (entry)
+                  log(
+                    "Certificate " +
+                      {
+                        Issue: "issued",
+                        Correct: "corrected",
+                        Reissue: "reissued",
+                        Revoke: "revoked",
+                      }[entry.operation],
+                    change.current.id,
+                    entry.reason,
+                  );
+              }}
             />
           )}
           {view === "enrolments" && (
@@ -755,14 +1000,18 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
           )}
         </div>
       </div>
-      {action && (
+      {action && accounts && (
         <Actions
           action={action}
           records={records}
           today={today}
           role={role}
           close={() => setAction(undefined)}
-          notify={notify}
+          notify={(message) => {
+            if (action.kind === "reset")
+              log("Password reset prepared", action.student.id);
+            notify(message);
+          }}
           saveStudent={(updated) => {
             setRecords({
               ...records,
@@ -771,6 +1020,15 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                 updated,
               ],
             });
+            log(
+              action.kind === "status"
+                ? "Student status updated"
+                : action.kind === "student" && !action.student
+                  ? "Student account created"
+                  : "Student profile updated",
+              updated.id,
+              action.kind === "status" ? updated.status : undefined,
+            );
             notify("Student record updated in preview.");
           }}
           saveSchool={(updated) => {
@@ -781,6 +1039,14 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                 updated,
               ],
             });
+            log(
+              action.kind === "school-admin"
+                ? "School administrator updated"
+                : action.kind === "school" && !action.school
+                  ? "School created"
+                  : "School profile updated",
+              updated.id.toUpperCase(),
+            );
             notify("School record updated in preview.");
           }}
           assign={(students, courseIds) => {
@@ -793,6 +1059,11 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                 today,
               ),
             });
+            log(
+              "Enrolments assigned",
+              students.length === 1 ? students[0].id : "Bulk assignment",
+              courseIds.length + " courses · " + students.length + " learners",
+            );
             notify("Course assignments added in preview.");
           }}
           renew={(row) => {
@@ -802,6 +1073,7 @@ function Administration({ role, empty }: { role: AdminRole; empty: boolean }) {
                 item.id === row.id ? renewAssignment(item, today) : item,
               ),
             });
+            log("Access renewed", row.id);
             notify("Access renewed in preview.");
           }}
         />

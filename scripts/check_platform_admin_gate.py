@@ -14,7 +14,7 @@ with sync_playwright() as playwright:
                 if (document.querySelector('[aria-label="Platform administration workspace"]'))
                   sessionStorage.setItem('administration-visible','yes');
               }}).observe(document,{{childList:true,subtree:true}});""")
-            for suffix in ("", "?view=students&student=willow-01", "?view=school-access", "?view=onboarding&scenario=empty", "?view=courses&course=course-arduino-ldr", "?view=certificates"):
+            for suffix in ("", "?view=students&student=willow-01", "?view=school-access", "?view=onboarding&scenario=empty", "?view=courses&course=course-arduino-ldr", "?view=certificates", "?view=inventory", "?view=staff", "?view=pricing", "?view=settings"):
                 response = page.goto(BASE + "dashboard/" + role + "/" + suffix)
                 assert response.ok and "Opening your workspace" in response.text()
                 assert "Willow Grove School" not in response.text()
