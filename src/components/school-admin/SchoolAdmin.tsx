@@ -248,9 +248,12 @@ function Directory({
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {choices.map(([key, label, options]) => (
-            <label className="grid gap-1 text-sm font-semibold" key={key}>
-              {label}
+            <div className="grid gap-1" key={key}>
+              <label className="text-sm font-semibold" htmlFor={"school-filter-" + key}>
+                {label}
+              </label>
               <select
+                id={"school-filter-" + key}
                 className={field}
                 value={filters[key]}
                 onChange={(event) => setFilters({ ...filters, [key]: event.target.value })}
@@ -260,7 +263,7 @@ function Directory({
                   <option key={option}>{option}</option>
                 ))}
               </select>
-            </label>
+            </div>
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
