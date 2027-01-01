@@ -25,6 +25,12 @@ Use **My Certificates** and **Account Settings** from the student sidebar or the
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_student_services.py`. Set `SERVICES_CAPTURES` to an existing screenshot directory outside the repository. Verify that personal and school settings and certificates redirect on the public export, and that the public verification route labels sample IDs. Account changes, verification, certificate issuance and paid renewals require backend services. The renewal quote in the preview adds 12 calendar months to the current expiry when active, or to the renewal date when expired.
 
+### School administrator preview
+
+Run `npm run preview:student` and open [School Dashboard](http://127.0.0.1:3055/dashboard/school-admin/) on that machine. The loopback-only **Preview account** selector switches between two fictional schools with enrolments and an empty school. The open account determines school scope. Record and course URL parameters are checked against that roster.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_school_admin.py`. Set `SCHOOL_ADMIN_CAPTURES` to an existing directory outside the repository for screenshots. The default Pages export redirects all administrator URLs to sign-in and excludes the roster fixture bundle. Production access requires a backend that derives school scope from the authenticated administrator, limits it to one account per school and authorizes every read.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.
