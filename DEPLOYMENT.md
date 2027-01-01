@@ -35,6 +35,14 @@ Part 8.6B adds Reports, Certificates, Access & Renewals, Help & Support and Acco
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_school_services.py`. Set `SCHOOL_SERVICES_CAPTURES` to an existing directory outside the repository for desktop and mobile screenshots. Keep reporting, certificate files, roster exports and all account mutations gated until the backend verifies role and school on each request.
 
+### Platform administration preview
+
+Run `npm ci` and `npm run preview:student`, then open [Super Admin](http://127.0.0.1:3055/dashboard/super-admin/) or [Platform Admin](http://127.0.0.1:3055/dashboard/platform-admin/) on that computer. **Empty workspace** opens the blank fixture. The preview keeps changes in memory. Use fictional data and never upload a real student workbook.
+
+Both roles can review records, correct profiles, prepare reset requests, suspend or reactivate operational accounts, onboard school students, assign courses and preview renewals. School creation, school administrator access and student archival are reserved for Super Admin. Bulk onboarding uses the existing school registration workbook. Enter semicolon-separated course titles or IDs and review all rows before confirmation. The sample initial distribution CSV shows fictional usernames and setup placeholders without passwords.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_admin.py` with the preview running. Set `PLATFORM_ADMIN_CAPTURES` to an existing screenshot directory outside the repository. Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_admin_gate.py http://127.0.0.1:8765/STEMBotica/` against a served Pages build and the live base URL. Public builds must exclude fixture modules and route both roles to sign-in. Before release, enforce role and school permissions, duplicate detection, idempotent import and renewal transactions, and audited credential issuance on the backend.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.

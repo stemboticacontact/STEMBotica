@@ -16,7 +16,7 @@ export function AccountFrame({
 }) {
   const path = usePathname();
   const minimal = /^\/(login|register|forgot-password)\/?$/.test(path);
-  if (/^\/dashboard\/(student|school-admin)\/?$/.test(path)) return <main id="main-content">{children}</main>;
+  if (/^\/dashboard\/(student|school-admin|super-admin|platform-admin)\/?$/.test(path)) return <main id="main-content">{children}</main>;
   return (
     <>
       {minimal ? (

@@ -17,13 +17,21 @@ const SchoolAdmin =
     ? dynamic(() => import("../school-admin/SchoolAdmin"), { ssr: false })
     : null;
 
+const PlatformAdmin =
+  process.env.NEXT_PUBLIC_STUDENT_PREVIEW === "true"
+    ? dynamic(() => import("../platform-admin/PlatformAdmin"), { ssr: false })
+    : null;
+
 export function WorkspaceGate({ role }: { role?: WorkspaceId }) {
   const router = useRouter();
   const [showWorkspace, setShowWorkspace] = useState(false);
 
+  const administration = role === "platform-admin" || role === "super-admin";
   const direct =
     process.env.NEXT_PUBLIC_STUDENT_PREVIEW === "true" &&
-    ((role === "student" && !!StudentPreview) || (role === "school-admin" && !!SchoolAdmin));
+    ((role === "student" && !!StudentPreview) ||
+      (role === "school-admin" && !!SchoolAdmin) ||
+      (administration && !!PlatformAdmin));
   useEffect(() => {
     if (direct) return;
     function checkSession() {
@@ -33,19 +41,22 @@ export function WorkspaceGate({ role }: { role?: WorkspaceId }) {
       } catch {
         /* Storage is unavailable. */
       }
-      setShowWorkspace(Boolean(role && current === role));
-      if (!current) router.replace("/login");
+      setShowWorkspace(Boolean(role && current === role && !administration));
+      if (!current || (administration && current === role))
+        router.replace("/login");
       else if (current !== role) router.replace(workspaceHref(current));
     }
     checkSession();
     window.addEventListener("pageshow", checkSession);
     return () => window.removeEventListener("pageshow", checkSession);
-  }, [direct, role, router]);
+  }, [administration, direct, role, router]);
 
   if (StudentPreview && role === "student" && (direct || showWorkspace))
     return <StudentPreview direct={direct} />;
   if (SchoolAdmin && role === "school-admin" && (direct || showWorkspace))
     return <SchoolAdmin direct={direct} />;
+  if (PlatformAdmin && administration && direct)
+    return <PlatformAdmin role={role} />;
   return showWorkspace && role ? (
     <WorkspacePreview role={role} />
   ) : (

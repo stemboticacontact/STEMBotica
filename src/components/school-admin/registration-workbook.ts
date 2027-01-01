@@ -1,10 +1,22 @@
+export const registrationHeaders = [
+  "School ID",
+  "Student full name",
+  "Class",
+  "Section",
+  "Roll number (optional)",
+  "Requested courses",
+];
+
 // Minimal Open XML workbook. Inline string cells keep identifiers such as roll "007" as text.
 export async function registrationWorkbook(schoolId: string) {
   const { strToU8, zipSync } = await import("fflate");
   const escape = (text: string) =>
-    text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    text
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
   const rows = [
-    ["School ID", "Student full name", "Class", "Section", "Roll number (optional)", "Requested courses"],
+    registrationHeaders,
     [schoolId.toUpperCase(), "", "", "", "", ""],
   ];
   const sheet = rows
@@ -28,9 +40,12 @@ export async function registrationWorkbook(schoolId: string) {
     )
     .join("");
   const metadata = '<?xml version="1.0" encoding="UTF-8"?>';
-  const workbookNs = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
-  const relationshipNs = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-  const packageNs = "http://schemas.openxmlformats.org/package/2006/relationships";
+  const workbookNs =
+    "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+  const relationshipNs =
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const packageNs =
+    "http://schemas.openxmlformats.org/package/2006/relationships";
   const files: Record<string, string> = {
     "[Content_Types].xml":
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
@@ -60,6 +75,11 @@ export async function registrationWorkbook(schoolId: string) {
       "</sheetData></worksheet>",
   };
   return zipSync(
-    Object.fromEntries(Object.entries(files).map(([filename, xml]) => [filename, strToU8(metadata + xml)])),
+    Object.fromEntries(
+      Object.entries(files).map(([filename, xml]) => [
+        filename,
+        strToU8(metadata + xml),
+      ]),
+    ),
   );
 }

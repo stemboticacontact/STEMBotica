@@ -49,25 +49,15 @@ export const workspaces = {
   },
   "platform-admin": {
     title: "Platform Admin",
-    description: "Coordinate enrollments, batches, trainer assignments, and announcements.",
+    description: "Manage student records and operational enrolments.",
     access: "Invited operations account",
-    sections: [
-      { title: "Enrollments", description: "Review enrollment requests and activate eligible learners.", rows: [["Aarav · Introduction to Robotics", "Batch R01 · Individual enrollment", "Active"], ["Diya · Introduction to Robotics", "Batch R01 · Enrollment reviewed", "Ready"]], action: ["Activate enrollment", "Active"] },
-      { title: "Batches", description: "Track class capacity and upcoming sessions.", rows: [["Robotics · Batch R01", "12 of 16 seats filled · Saturday", "Open"], ["Arduino · Batch A02", "16 of 16 seats filled · Saturday", "Full"]] },
-      { title: "Trainer assignments", description: "Review trainer coverage for each batch.", rows: [["Megha · Robotics R01", "Saturday · 10:00 AM", "Confirmed"], ["Kabir · Arduino A02", "Saturday · 2:00 PM", "Proposed"]], action: ["Confirm assignment", "Confirmed"] },
-      { title: "Announcements", description: "Manage messages for enrolled learners.", rows: [["Robotics kit checklist", "Audience · Batch R01", "Draft"], ["Workshop timetable", "Audience · Batch A02", "Published"]], action: ["Publish announcement", "Published"] },
-    ],
+    sections: [],
   },
   "super-admin": {
     title: "Super Admin",
-    description: "Review platform activity, staff access, permissions, and approvals.",
+    description: "Oversee platform operations and institutional access.",
     access: "Invited owner account with additional verification",
-    sections: [
-      { title: "Staff", description: "Manage access for STEMBotica staff accounts.", rows: [["Megha · Trainer", "Robotics batches", "Active"], ["Kabir · Trainer", "Arduino batches", "Invited"]], action: ["Deactivate staff", "Inactive"] },
-      { title: "Permissions", description: "Review examples of permissions granted to each team.", rows: [["Platform Admin", "Manage enrollments and batches", "Granted"], ["Trainer", "Review projects in assigned batches", "Granted"], ["School Admin", "View records for their own school", "Granted"]] },
-      { title: "Approvals", description: "Review requests that need owner approval.", rows: [["Publish Smart Street Light with Arduino", "Curriculum review complete", "Pending"], ["Enable School Admin account", "School partnership confirmed", "Pending"]], action: ["Approve request", "Approved"] },
-      { title: "Audit activity", description: "Review a sample history of platform changes.", rows: [["Trainer assigned", "Platform Admin · Robotics R01", "Recorded"], ["School account invited", "Super Admin · Sample school", "Recorded"], ["Enrollment activated", "Platform Admin · Batch A02", "Recorded"]] },
-    ],
+    sections: [],
   },
 } satisfies Record<string, Workspace>;
 

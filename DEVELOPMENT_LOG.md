@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · PLATFORM-ADMIN · Codex Cloud
+
+- Part 8.7A from `7cd28ab`. Added the shared Super Admin and Platform Admin development workspace, student and school records, operational request previews, Excel onboarding, multiple course assignments and 12-month renewals. Renewing preserves course history. Role-specific controls reserve school administrator access and archival for Super Admin.
+- [PR #62](https://github.com/stemboticacontact/STEMBotica/pull/62) records testing, deployment and live verification. Production remains gated. Real account operations, data persistence and credential issuance require a backend.
+
 ## 2027-01-01 · SCHOOL-SERVICES · Codex Cloud
 
 - Part 8.6B from `909d0f7`. Added scoped academic reports and CSV exports, shared completion and eligibility, individual and bulk sample PDF downloads, renewal date previews, an Excel onboarding template, school settings and editable Contact drafts. The Contact URL carries no private record data.
