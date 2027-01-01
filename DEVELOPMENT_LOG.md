@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · PLATFORM-OPERATIONS · Codex Cloud
+
+- Part 8.7C from `9246bff`. Added fictional kit inventory, order and payment review, pricing and dated offers, filtered CSV reports, Contact drafts, staff permissions, activity and platform settings. Payment, fulfilment and enrolment state stay independent. Activities log record references and reasons where relevant.
+- [PR #64](https://github.com/stemboticacontact/STEMBotica/pull/64) records browser tests, production deployment and live gate verification. Real account verification, payments, stock, shipments, pricing changes and audit persistence await backend integration.
+
 ## 2027-01-01 · COURSE-ADMIN · Codex Cloud
 
 - Part 8.7B from `88140ae`. Added the course directory, versioned curriculum editor, public and enrolled previews, lesson-specific practicals and assessments, and certificate administration. Preview publication and certificate operations remain isolated. The existing certificate template renders watermarked individual and bulk sample PDFs.

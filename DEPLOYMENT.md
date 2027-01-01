@@ -51,6 +51,14 @@ Platform Admin can edit drafts, submit them for review and correct names on issu
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_course_administration.py` against the development preview. Set `COURSE_ADMIN_CAPTURES` to an existing directory outside the repository for screenshots. Run `scripts/check_platform_admin_gate.py` against the Pages export and live base URL to verify course and certificate views remain gated. Backend implementation must verify version ownership, persisted progress, assessment scoring, certificate eligibility, issued identity and publication permissions. Protect real content storage and never bundle private lessons, answer keys, resources or certificate records in static Pages.
 
+### Commerce and platform operations preview
+
+Run `npm run preview:student`. Open [Super Admin inventory](http://127.0.0.1:3055/dashboard/super-admin/?view=inventory) or [Platform Admin inventory](http://127.0.0.1:3055/dashboard/platform-admin/?view=inventory) on the computer running the command. The sidebar includes Orders, Payments, Reports and Support. Super Admin also manages permissions, pricing and platform settings. Open **Staff and Permissions**, then switch roles in the same tab to verify assigned controls. The empty workspace has a vacant Platform Admin slot for sample staff onboarding.
+
+Operations and audit entries use fictional data and reset on reload. Only the preview role's status and permission flags transfer in browser session storage. Digital access and kit tracking remain independent. Refunds reserve a sample balance and do not change payment state, orders or entitlements. Sales and pricing configuration never change public prices or release controls. Course access remains 12 months. Keep order references and private data out of Contact URLs. The existing Contact form accepts a one-time same-tab sample draft.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_operations.py` against the preview. Set `OPERATIONS_CAPTURES` to an existing directory outside the repository. Run `scripts/check_platform_admin_gate.py` against the Pages export and live base URL, and confirm no operations fixtures appear in the public JavaScript bundle. Before real use, implement server-side permissions and staff verification, payment and shipment reconciliation, protected institutional rates, audit persistence and privacy controls.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.

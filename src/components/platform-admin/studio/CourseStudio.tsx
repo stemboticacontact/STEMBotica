@@ -34,6 +34,7 @@ export default function CourseStudio({
   data,
   recordId,
   role,
+  publishing,
   href,
   update,
   learning,
@@ -42,6 +43,7 @@ export default function CourseStudio({
   data: CourseDraft[];
   recordId: string;
   role: AdminRole;
+  publishing: boolean;
   href: Destination;
   update: (course: CourseDraft) => void;
   learning: Record<string, LearningRecord>;
@@ -172,7 +174,7 @@ export default function CourseStudio({
     setIssues([]);
   };
   function publish(destination: Stage) {
-    if (!course) return;
+    if (!course || !publishing) return;
     const next = transition(course, destination, role);
     if (!next) {
       setIssues(validateCourse(course.working.content));
@@ -192,7 +194,11 @@ export default function CourseStudio({
       setTab("Course details");
   }
   const button = (state: Stage, label: string) => (
-    <button className={secondary} onClick={() => publish(state)}>
+    <button
+      className={secondary}
+      disabled={!publishing}
+      onClick={() => publish(state)}
+    >
       {label}
     </button>
   );
@@ -275,6 +281,11 @@ export default function CourseStudio({
               <li key={i}>{issue}</li>
             ))}
           </ul>
+        )}
+        {!publishing && (
+          <p className={caption}>
+            Publishing permission is required to change course status.
+          </p>
         )}
         {course.stage === "Ready to Publish" && !superAdmin && (
           <p className={caption}>
