@@ -3,6 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { checkoutPreview } from "@/lib/checkout-preview";
 import { BrandLogo } from "./BrandLogo";
 
 export function AccountFrame({
@@ -15,7 +16,8 @@ export function AccountFrame({
   children: React.ReactNode;
 }) {
   const path = usePathname();
-  const minimal = /^\/(login|register|forgot-password)\/?$/.test(path);
+  const checkout = checkoutPreview && /^\/checkout\/?$/.test(path);
+  const minimal = checkout || /^\/(login|register|forgot-password)\/?$/.test(path);
   if (/^\/dashboard\/(student|school-admin|super-admin|platform-admin)\/?$/.test(path)) return <main id="main-content">{children}</main>;
   return (
     <>
@@ -24,10 +26,10 @@ export function AccountFrame({
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-1 px-3 py-3 sm:px-6">
             <BrandLogo showSubdomainBadge={false} />
             <Link
-              href="/"
+              href={checkout ? "/cart" : "/"}
               className="flex min-h-11 items-center gap-1 text-xs font-semibold text-brand-primary hover:underline sm:text-sm"
             >
-              <ArrowLeft size={16} aria-hidden /> Back to home
+              <ArrowLeft size={16} aria-hidden /> {checkout ? "Back to cart" : "Back to home"}
             </Link>
           </div>
         </header>

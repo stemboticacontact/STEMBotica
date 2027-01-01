@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function CheckoutPage() {
   return (
-    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
+    <section className={`${siteStyles.container} py-6 sm:py-9`}>
       <Breadcrumb items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
       <h1 className={`${siteStyles.pageTitle} mb-6 text-slate-900`}>
-        Checkout (UI Preview)
+        Checkout
       </h1>
       <CheckoutClient />
     </section>

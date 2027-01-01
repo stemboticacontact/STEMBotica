@@ -1,177 +1,248 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { en } from "@/data/locales/en";
 import type { LocaleDictionary } from "@/data/locales/types";
-
-import { insert, totals, type CartItem } from "@/lib/products";
-import { restoreCart, filterCart, offers } from "@/lib/preview-cart";
+import { guides } from "@/data/catalogue";
+import { insert, type CartItem } from "@/lib/products";
+import {
+  courseLine,
+  kitLine,
+  restoreCart,
+  filterCart,
+  offers,
+} from "@/lib/preview-cart";
 import { readOrders, previewEnrolments } from "@/lib/preview-orders";
+import {
+  checkoutPreview,
+  previewAccess,
+  previewCoupons,
+  previewQuoteLine,
+  previewTax,
+  scenarios,
+  type PurchaseScenario,
+} from "@/lib/checkout-preview";
+import { checkoutQuote, type QuoteLine } from "@/lib/checkout-rules";
+
 export type { CartItem };
+type CartAddition = Omit<CartItem, "quantity">;
 
 interface AppContextValue {
   t: LocaleDictionary;
   cart: CartItem[];
   cartCount: number;
-  cartSubtotal: number;
+  cartReady: boolean;
+  lines: QuoteLine[];
   appliedCoupon: string | null;
-  discountPercent: number;
-  addToCart: (item: Omit<CartItem, "quantity">) => void;
+  scenario: PurchaseScenario;
+  setScenario: (scenario: PurchaseScenario) => void;
+  accessFor: (slug: string) => "active" | "expired" | undefined;
+  addToCart: (item: CartAddition) => void;
+  addPurchase: (items: CartAddition[]) => void;
   removeFromCart: (id: string, purchaseMode: CartItem["purchaseMode"]) => void;
-  updateQuantity: (id: string, purchaseMode: CartItem["purchaseMode"], qty: number) => void;
-  clearCart: () => void;
-  applyCouponCode: (code: string) => { valid: boolean; message: string; percent: number };
+  updateQuantity: (
+    id: string,
+    purchaseMode: CartItem["purchaseMode"],
+    qty: number,
+  ) => void;
+  acceptPrices: () => void;
+  applyCouponCode: (code: string) => {
+    valid: boolean;
+    message: string;
+    percent: number;
+  };
   clearCoupon: () => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
 }
-
 const AppContext = createContext<AppContextValue | undefined>(undefined);
+const cartKey = "stembotica_learn_cart_v1";
+const quoteKey = "stembotica.preview.checkout-v1";
 
-const CART_STORAGE_KEY = "stembotica_learn_cart_v1";
-
-/**
- * Mock coupon / school batch codes for UI demonstration only.
- * // TODO: Replace with server-validated promo & school batch code lookup later.
- */
-const MOCK_COUPONS: Record<string, { percent: number; label: string }> = {
-  STEM10: { percent: 10, label: "STEMBotica Partner (10% off)" },
-  SCHOOL20: { percent: 20, label: "Partner School Batch Code (20% off)" },
-  STEM15: { percent: 15, label: "Welcome STEM Discount (15% off)" },
-};
+function cataloguePrice(item: CartItem) {
+  if (item.purchaseMode === "school-package") return item.unitPrice;
+  if (item.itemType === "course") return courseLine(item.slug)?.unitPrice;
+  const kit = guides.find((entry) => entry.id === item.id);
+  return kit ? (kitLine(kit) ?? kitLine(kit, true))?.unitPrice : undefined;
+}
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
-  const [discountPercent, setDiscountPercent] = useState<number>(0);
+  const [scenario, setScenario] = useState<PurchaseScenario>("standard");
+  const [legacyAccess, setLegacyAccess] = useState<ReadonlySet<string>>(
+    new Set(),
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const accessFor = (slug: string) =>
+    previewAccess(slug, scenario, legacyAccess);
+  const lines = cart.map((item) =>
+    previewQuoteLine(item, cataloguePrice(item), scenario, legacyAccess),
+  );
 
   useEffect(() => {
+    if (!checkoutPreview) return;
     try {
-      const savedCart = window.localStorage.getItem(CART_STORAGE_KEY);
-      if (savedCart) {
-        const parsed = JSON.parse(savedCart);
-        if (Array.isArray(parsed)) {
-          setCart(restoreCart(parsed));
-        }
-      }
+      const saved = JSON.parse(localStorage.getItem(cartKey) ?? "[]");
+      if (Array.isArray(saved)) setCart(restoreCart(saved, true));
+      const quote = JSON.parse(localStorage.getItem(quoteKey) ?? "null");
+      if (quote && scenarios.some(([id]) => id === quote.scenario))
+        setScenario(quote.scenario);
+      if (
+        quote &&
+        previewCoupons.some(
+          (item) => item.code === quote.coupon && item.approved,
+        )
+      )
+        setAppliedCoupon(quote.coupon);
     } catch {
-      // Ignore storage errors in restricted browsers
-    } finally {
-      setHydrated(true);
+      /* Storage is optional. */
     }
+    try {
+      setLegacyAccess(previewEnrolments(readOrders()));
+    } catch {
+      /* Older preview orders are optional. */
+    }
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!checkoutPreview || !hydrated) return;
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      // Billing, recipient, payer and payment values never enter browser storage.
+      localStorage.setItem(
+        quoteKey,
+        JSON.stringify({ scenario, coupon: appliedCoupon }),
+      );
     } catch {
-      // Ignore storage errors
+      /* Navigation still retains in-memory selections. */
     }
-  }, [cart, hydrated]);
+  }, [cart, appliedCoupon, scenario, hydrated]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    window.setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 3200);
-  };
-
-  const addToCart = (newItem: Omit<CartItem, "quantity">) => {
-    if (newItem.purchaseMode === "course-only") {
-      try {
-        if (previewEnrolments(readOrders()).has(newItem.slug)) {
-          showToast("Already enrolled in this preview course.");
-          return;
-        }
-      } catch {
-        showToast("Unable to check preview orders.");
-        return;
-      }
-    }
-    setCart((prev) => filterCart(insert(prev, newItem)));
-    showToast(
-      cart.some((item) => item.id === newItem.id)
-        ? "Already in cart. Adjust kit quantities in your cart."
-        : `Added “${newItem.title}” to cart`,
+    window.setTimeout(
+      () => setToastMessage((prev) => (prev === msg ? null : prev)),
+      3200,
     );
   };
 
-  const removeFromCart = (id: string, purchaseMode: CartItem["purchaseMode"]) => {
-    setCart((prev) =>
-      filterCart(prev.filter((item) => !(item.id === id && item.purchaseMode === purchaseMode))),
+  const addPurchase = (items: CartAddition[]) => {
+    if (!checkoutPreview || !hydrated || !items.length) return;
+    const allowed = items.filter(
+      (item) => item.itemType !== "course" || !accessFor(item.slug),
     );
-  };
-
-  const updateQuantity = (id: string, purchaseMode: CartItem["purchaseMode"], qty: number) => {
-    if (purchaseMode === "course-only" && qty > 1) return;
-    if (qty <= 0) {
-      removeFromCart(id, purchaseMode);
+    if (!allowed.length) {
+      showToast(
+        accessFor(items[0].slug) === "expired"
+          ? "Use renewal assistance for this course."
+          : "Already enrolled in this preview course.",
+      );
       return;
     }
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === id && item.purchaseMode === purchaseMode ? { ...item, quantity: qty } : item,
+    setCart((previous) =>
+      filterCart(allowed.reduce((next, item) => insert(next, item), previous)),
+    );
+    const added = allowed.filter(
+      (item) => !cart.some((current) => current.id === item.id),
+    );
+    showToast(
+      added.length === 1
+        ? `Added “${added[0].title}” to cart`
+        : added.length > 1
+          ? "Course and kit selections added to cart."
+          : "Already in cart. Adjust kit quantities in your cart.",
+    );
+  };
+
+  const removeFromCart: AppContextValue["removeFromCart"] = (
+    id,
+    purchaseMode,
+  ) =>
+    setCart((previous) =>
+      filterCart(
+        previous.filter(
+          (item) => item.id !== id || item.purchaseMode !== purchaseMode,
+        ),
+      ),
+    );
+
+  const updateQuantity: AppContextValue["updateQuantity"] = (
+    id,
+    purchaseMode,
+    qty,
+  ) => {
+    if (
+      purchaseMode !== "kit-only" ||
+      !Number.isInteger(qty) ||
+      qty < 1 ||
+      qty > 99
+    )
+      return;
+    const line = lines.find(
+      ({ item }) => item.id === id && item.purchaseMode === purchaseMode,
+    );
+    if (!line || qty > Math.max(1, line.stock)) return;
+    setCart((previous) =>
+      previous.map((item) =>
+        item.id === id && item.purchaseMode === purchaseMode
+          ? { ...item, quantity: qty }
+          : item,
       ),
     );
   };
 
-  const clearCart = () => {
-    setCart([]);
-    setAppliedCoupon(null);
-    setDiscountPercent(0);
-  };
+  function acceptPrices() {
+    setCart((previous) =>
+      previous.map((item) => {
+        const line = lines.find((entry) => entry.item.id === item.id);
+        return line ? { ...item, unitPrice: line.unitPrice / 100 } : item;
+      }),
+    );
+  }
 
-  const applyCouponCode = (rawCode: string) => {
-    const normalized = rawCode.trim().toUpperCase();
-    if (!normalized) {
-      return { valid: false, message: "Please enter a coupon or school batch code.", percent: 0 };
-    }
-    const match = MOCK_COUPONS[normalized];
-    if (!match) {
-      return {
-        valid: false,
-        message: `Code "${normalized}" is not valid. Try sample code SCHOOL20 or STEM10.`,
-        percent: 0,
-      };
-    }
-    setAppliedCoupon(normalized);
-    setDiscountPercent(match.percent);
+  function applyCouponCode(raw: string) {
+    const code = raw.trim().toUpperCase();
+    const discount = checkoutQuote(
+      lines,
+      offers,
+      previewCoupons,
+      code,
+      undefined,
+      new Date().toISOString().slice(0, 10),
+      previewTax,
+    ).coupon;
+    if (discount.amount) setAppliedCoupon(code);
+    const coupon = previewCoupons.find((item) => item.code === code);
     return {
-      valid: true,
-      message: `Applied ${normalized}: ${match.label}`,
-      percent: match.percent,
+      valid: discount.amount > 0,
+      message: discount.message,
+      percent:
+        discount.amount && coupon?.type === "percent" ? coupon.amount : 0,
     };
-  };
-
-  const clearCoupon = () => {
-    setAppliedCoupon(null);
-    setDiscountPercent(0);
-  };
-
-  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
-
-  const cartSubtotal = useMemo(() => totals(cart, offers).subtotal, [cart]);
-
-  const t = en;
+  }
 
   return (
     <AppContext.Provider
       value={{
-        t,
+        t: en,
         cart,
-        cartCount,
-        cartSubtotal,
+        cartCount: cart.reduce((sum, item) => sum + item.quantity, 0),
+        cartReady: hydrated,
+        lines,
         appliedCoupon,
-        discountPercent,
-        addToCart,
+        scenario,
+        setScenario,
+        accessFor,
+        addPurchase,
+        addToCart: (item) => addPurchase([item]),
         removeFromCart,
         updateQuantity,
-        clearCart,
+        acceptPrices,
         applyCouponCode,
-        clearCoupon,
+        clearCoupon: () => setAppliedCoupon(null),
         toastMessage,
         showToast,
       }}
@@ -181,7 +252,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-lg sm:bottom-6"
+          className="fixed bottom-20 left-1/2 z-50 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-2xl bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-lg sm:bottom-6"
         >
           {toastMessage}
         </div>
@@ -191,9 +262,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useApp() {
-  const ctx = useContext(AppContext);
-  if (!ctx) {
-    throw new Error("useApp must be used inside AppProvider");
-  }
-  return ctx;
+  const value = useContext(AppContext);
+  if (!value) throw new Error("useApp must be used inside AppProvider");
+  return value;
 }

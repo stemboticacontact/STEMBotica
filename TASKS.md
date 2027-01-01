@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| PURCHASE-CHECKOUT | Frontend implemented | [PR #65](https://github.com/stemboticacontact/STEMBotica/pull/65) covers Part 8.8A, including the personal account handoff, cart validation and checkout preview. Backend pricing, stock, authentication and hosted payment sessions remain pending. Part 8.8B covers results, confirmation, tracking and renewal checkout. | feat/checkout-preview / Codex Cloud |
 | PLATFORM-OPERATIONS | Frontend implemented | [PR #64](https://github.com/stemboticacontact/STEMBotica/pull/64) covers Part 8.7C inventory, orders, payments, pricing, reports, support, permissions, activity and settings. Connect verified staff access, commerce workflows and audit persistence before enabling real operations. | feat/platform-operations / Codex Cloud |
 | COURSE-ADMIN | Frontend implemented | [PR #63](https://github.com/stemboticacontact/STEMBotica/pull/63) covers Part 8.7B. Connect verified versioned publishing, protected media and resources, academic results, certificate issuance and final artwork before staff release. | feat/course-administration / Codex Cloud |
 | PLATFORM-ADMIN | Frontend implemented | [PR #62](https://github.com/stemboticacontact/STEMBotica/pull/62) covers Part 8.7A. Connect verified account and enrolment services before enabling operations. | feat/platform-administration / Codex Cloud |

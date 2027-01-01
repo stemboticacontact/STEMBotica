@@ -59,6 +59,14 @@ Operations and audit entries use fictional data and reset on reload. Only the pr
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_platform_operations.py` against the preview. Set `OPERATIONS_CAPTURES` to an existing directory outside the repository. Run `scripts/check_platform_admin_gate.py` against the Pages export and live base URL, and confirm no operations fixtures appear in the public JavaScript bundle. Before real use, implement server-side permissions and staff verification, payment and shipment reconciliation, protected institutional rates, audit persistence and privacy controls.
 
+### Course, kit and checkout preview
+
+Run `npm ci` and `npm run preview:student`, then open [the cart](http://127.0.0.1:3055/cart/) on that computer. Add any published course from its overview, choose a compatible kit if wanted, or add a standalone kit from its guide. Use the cart's **Preview scenario** selector for existing access, expiry, stock and price changes. The checkout sign-in and registration screens provide a fictional personal account for review. Cart selections and coupon survive this handoff. Payer and recipient details stay in checkout memory.
+
+Try `STEM10` for an approved sample percentage, `KIT100` for a fixed kit discount, and `PENDING10` or `EXPIRED10` for inactive cases. The sample Arduino pairing has a bundle discount. Taxes and delivery rates are fictional. PIN `999999` is the unserviceable sample. Review payment handoff validates the form and keeps the cart. Part 8.8B covers payment results, order confirmation, order tracking and renewal checkout.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_checkout_preview.py`. Set `CHECKOUT_CAPTURES` to an existing directory outside the repository. Run `scripts/check_checkout_gate.py` against the Pages export and live base URL. Keep public commerce and authentication flags disabled until approved services are available. The future hosted gateway must accept a protected request with product IDs and validated billing/delivery details, calculate stock, offers, taxes and amounts server-side, and create the session for the authenticated personal account. The browser's sample totals and state are never authoritative.
+
 ### Account screens
 
 Run `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_accounts.py http://127.0.0.1:8765/STEMBotica/` against a served Pages export and repeat on the live base URL. Verify disabled account actions, keyboard tabs, validation, course retention and no public sample credentials. Use fictional inputs only.

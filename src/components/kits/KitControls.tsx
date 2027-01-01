@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import Image from "@/components/ui/ProductImage";
 import { useState } from "react";
@@ -8,6 +9,7 @@ import { siteConfig } from "@/data/site";
 import type { Kit } from "@/data/kits";
 import { matchingCourses } from "@/data/catalogue";
 import { release } from "@/data/release";
+import { checkoutPreview } from "@/lib/checkout-preview";
 import { offers, kitLine } from "@/lib/preview-cart";
 import { useApp } from "@/context/AppContext";
 import { bundleQuote, mayOrder } from "@/lib/products";
@@ -142,8 +144,8 @@ const ready = release.pricing && release.kitOrdering && release.shipping;
 export function PurchasePanel({ kit }: { kit: Kit }) {
   const [quantity, setQuantity] = useState("1");
   const [gift, setGift] = useState("");
-  const { cart, addToCart } = useApp();
-  const sample = release.mode === "testing" && kitLine(kit);
+  const { cart, cartReady, addToCart } = useApp();
+  const sample = checkoutPreview && kitLine(kit);
   const quote = (message: string) =>
     siteConfig.contact.whatsappUrl +
     "?text=" +
@@ -192,13 +194,15 @@ export function PurchasePanel({ kit }: { kit: Kit }) {
         </>
       )}
       {sample && (
-        <button
-          className={secondary}
-          onClick={() => addToCart(sample)}
-          disabled={cart.some((line) => line.id === kit.id)}
-        >
-          Add kit only · Sample {formatINR(sample.unitPrice)}
-        </button>
+        <div className="space-y-2 rounded-xl border border-brand-secondary bg-brand-primary-light/45 p-3">
+          <p className="text-sm font-semibold">Sample STEM kit price · {formatINR(sample.unitPrice)}</p>
+          <p className="text-sm text-slate-600">Physical kit only. Shop for equipment before or after enrolment.</p>
+          <div className="flex flex-wrap gap-2">
+            <button className={primary} onClick={() => addToCart(sample)}
+              disabled={!cartReady || cart.some((line) => line.id === kit.id)}>Add kit to cart</button>
+            {cart.some((line) => line.id === kit.id) && <Link className={secondary} href="/cart/">View cart</Link>}
+          </div>
+        </div>
       )}
       {kit.stockStatus !== "discontinued" && (
         <div className="flex flex-wrap gap-2">

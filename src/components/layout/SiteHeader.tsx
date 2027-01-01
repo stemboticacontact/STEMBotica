@@ -1,6 +1,6 @@
 "use client";
 
-import { useSandbox } from "@/lib/useSandbox";
+import { checkoutPreview } from "@/lib/checkout-preview";
 import { release } from "@/data/release";
 import React, { useState } from "react";
 import Link from "next/link";
@@ -13,9 +13,8 @@ import { SearchModal } from "./SearchModal";
 import { MobileDrawer } from "./MobileDrawer";
 
 export function SiteHeader() {
-  const { testing } = useSandbox();
   const ordering =
-    testing ||
+    checkoutPreview ||
     (release.pricing &&
       ((release.shipping && release.kitOrdering) || (release.authentication && release.paidEnrolment)));
   const { t, cartCount } = useApp();

@@ -1,10 +1,19 @@
 import { catalogue, guides } from "@/data/catalogue";
 import { samplePrices } from "@/data/previewPrices";
+import { checkoutPreview, previewBundles } from "./checkout-preview";
 import type { Kit } from "@/data/kits";
-import { availableLines, insert, mayOrder, type CartItem, type Discount } from "./products";
+import {
+  availableLines,
+  insert,
+  mayOrder,
+  type CartItem,
+  type Discount,
+} from "./products";
 
-export const offers: Discount[] = [];
-export function courseLine(slug: string): Omit<CartItem, "quantity"> | undefined {
+export const offers: Discount[] = previewBundles;
+export function courseLine(
+  slug: string,
+): Omit<CartItem, "quantity"> | undefined {
   const c = catalogue.find((c) => c.slug === slug);
   if (c && samplePrices[c.id] != null)
     return {
@@ -16,8 +25,15 @@ export function courseLine(slug: string): Omit<CartItem, "quantity"> | undefined
       unitPrice: samplePrices[c.id],
     };
 }
-export function kitLine(k: Kit, withCourse = false): Omit<CartItem, "quantity"> | undefined {
-  if (mayOrder(k, withCourse, true) && k.kitOnlyPrice != null)
+export function kitLine(
+  k: Kit,
+  withCourse = false,
+): Omit<CartItem, "quantity"> | undefined {
+  if (
+    checkoutPreview &&
+    mayOrder(k, withCourse, true) &&
+    k.kitOnlyPrice != null
+  )
     return {
       id: k.id,
       slug: k.slug,
@@ -28,12 +44,30 @@ export function kitLine(k: Kit, withCourse = false): Omit<CartItem, "quantity"> 
     };
 }
 // Rebuild the browser-local cart from current sample prices, never by subtracting bundle prices.
-export function restoreCart(lines: (Partial<Omit<CartItem, "purchaseMode">> & { purchaseMode?: string })[]) {
+export function restoreCart(
+  lines: (Partial<Omit<CartItem, "purchaseMode">> & {
+    purchaseMode?: string;
+  })[],
+  keepQuote = false,
+) {
+  if (!checkoutPreview) return [];
   let result: CartItem[] = [];
   for (const line of lines) {
     if (!line?.slug) continue;
     const c = catalogue.find((c) => c.slug === line.slug);
-    const q = Number.isSafeInteger(line.quantity) && line.quantity! > 0 ? line.quantity! : 1;
+    const q =
+      Number.isSafeInteger(line.quantity) && line.quantity! > 0
+        ? Math.min(line.quantity!, 99)
+        : 1;
+    const previous = line.unitPrice;
+    const price = (current: number) =>
+      keepQuote &&
+      previous != null &&
+      Number.isSafeInteger(previous) &&
+      previous >= 0 &&
+      previous <= 10000000
+        ? previous
+        : current;
     if (
       line.purchaseMode === "school-package" &&
       c &&
@@ -56,19 +90,49 @@ export function restoreCart(lines: (Partial<Omit<CartItem, "purchaseMode">> & { 
         q,
       );
     }
-    if (c && (line.purchaseMode === "course-only" || line.purchaseMode === "course-kit")) {
+    if (
+      c &&
+      (line.purchaseMode === "course-only" ||
+        line.purchaseMode === "course-kit")
+    ) {
       const course = courseLine(c.slug);
-      if (course) result = insert(result, course);
+      if (course)
+        result = insert(result, {
+          ...course,
+          unitPrice:
+            line.purchaseMode === "course-only"
+              ? price(course.unitPrice)
+              : course.unitPrice,
+        });
     }
-    if (line.purchaseMode === "kit-only" || line.purchaseMode === "course-kit") {
+    if (
+      line.purchaseMode === "kit-only" ||
+      line.purchaseMode === "course-kit"
+    ) {
       const kit = guides.find(
-        (k) => k.id === (line.purchaseMode === "course-kit" ? c?.recommendedKitIds[0] : line.id),
+        (k) =>
+          k.id ===
+          (line.purchaseMode === "course-kit"
+            ? c?.recommendedKitIds[0]
+            : line.id),
       );
       const k = kit && (kitLine(kit) || kitLine(kit, true));
-      if (k) result = insert(result, k, q);
+      if (k)
+        result = insert(
+          result,
+          {
+            ...k,
+            unitPrice:
+              line.purchaseMode === "kit-only"
+                ? price(k.unitPrice)
+                : k.unitPrice,
+          },
+          q,
+        );
     }
   }
   return filterCart(result);
 }
 
-export const filterCart = (cart: CartItem[]) => availableLines(cart, catalogue, guides, true);
+export const filterCart = (cart: CartItem[]) =>
+  availableLines(cart, catalogue, guides, true);

@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-01 · PURCHASE-CHECKOUT · Codex Cloud
+
+- Part 8.8A from `5c950fc`. Added the gated course and kit purchase controls, persistent cart, explicit sample personal account, and single-page checkout. The quote separates items, approved sample discounts, taxes and shipping. Checkout handles duplicates, stock, price changes and renewal guidance without placing an order.
+- [PR #65](https://github.com/stemboticacontact/STEMBotica/pull/65) records testing and deployment. The public pricing and order controls remain gated. Production payment and authenticated order services require backend integration.
+
 ## 2027-01-01 · PLATFORM-OPERATIONS · Codex Cloud
 
 - Part 8.7C from `9246bff`. Added fictional kit inventory, order and payment review, pricing and dated offers, filtered CSV reports, Contact drafts, staff permissions, activity and platform settings. Payment, fulfilment and enrolment state stay independent. Activities log record references and reasons where relevant.

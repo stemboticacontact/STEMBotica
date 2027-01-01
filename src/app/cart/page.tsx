@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function CartPage() {
   return (
-    <section className={`${siteStyles.spacing} ${siteStyles.container}`}>
+    <section className={`${siteStyles.container} py-6 sm:py-9`}>
       <Breadcrumb items={[{ label: "Cart" }]} />
       <h1 className={`${siteStyles.pageTitle} mb-6 text-slate-900`}>
-        Your Cart (UI Preview)
+        Shopping cart
       </h1>
       <CartClient />
     </section>
