@@ -152,7 +152,7 @@ def admin_checks(page, width, role, extensive):
             )
 
         load(b"invalid")
-        expect(page.get_by_role("alert")).to_be_visible()
+        expect(page.get_by_role("alert").filter(has_text="invalid zip data")).to_be_visible()
         load(fixture(template, [
             ("WILLOW", "Aarav Sharma", "8", "B", "08", "course-intro-robotics"),
             ("CEDAR", "Sample Learner", "7", "B", "22", "Nonexistent course"),
