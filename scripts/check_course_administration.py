@@ -65,6 +65,7 @@ def verify(page, role, width):
     expect(page.get_by_text("Course validation passed.", exact=True)).to_be_visible()
     if width == 1440:
         handle = page.get_by_test_id("module-handle-0")
+        handle.evaluate("(element) => scrollBy(0, element.getBoundingClientRect().top - 100)")
         handle.drag_to(page.get_by_test_id("module-handle-1"))
         expect(page.get_by_label("Module 1 title")).to_have_value("Review")
         button("Move module 1 down").click()
