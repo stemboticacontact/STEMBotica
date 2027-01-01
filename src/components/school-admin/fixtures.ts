@@ -1,30 +1,88 @@
+import { identities } from "@/data/courseIdentity";
+import { courseCompletion } from "../student/course-completion";
+import { previewModules } from "../student/lesson-data";
+import type { Course } from "../student/learning";
+import type { LessonProgress } from "../student/lesson-progress";
 import type { Enrolment, Learner } from "./records";
 
 export const schools = [
-  { id: "willow", name: "Willow Grove School", administrator: "school-admin-willow" },
-  { id: "cedar", name: "Cedar Valley School", administrator: "school-admin-cedar" },
-  { id: "meadow", name: "Meadow Brook School", administrator: "school-admin-meadow" },
+  {
+    id: "willow",
+    name: "Willow Grove School",
+    administrator: "school-admin-willow",
+    coordinator: "Nisha Rao",
+  },
+  {
+    id: "cedar",
+    name: "Cedar Valley School",
+    administrator: "school-admin-cedar",
+    coordinator: "Rohan Shah",
+  },
+  {
+    id: "meadow",
+    name: "Meadow Brook School",
+    administrator: "school-admin-meadow",
+    coordinator: "Aditi Sen",
+  },
 ] as const;
 
 export function schoolFixtures(today: string): Learner[] {
   const date = (days: number) => new Date(Date.parse(today) + days * 86400000).toISOString().slice(0, 10);
-  const robotics = "Introduction to Robotics",
-    arduino = "Smart Street Light with Arduino",
-    python = "Python Programming for Beginners";
+  const robotics = "course-intro-robotics",
+    arduino = "course-arduino-ldr",
+    python = "course-coding-python";
+  const lessonCounts = { [robotics]: 12, [arduino]: 10, [python]: 16 };
   const row = (
-    course: string,
-    progress: number,
+    id: keyof typeof lessonCounts,
+    completedLessons: number,
     days: number,
     assessment: number | null,
-    certificate: Enrolment["certificate"] = "Not eligible",
-  ): Enrolment => ({
-    course,
-    progress,
-    expires: date(days),
-    assessment,
-    certificate,
-    lastActivity: progress ? date(-3) : null,
-  });
+    sampleIssued = false,
+  ): Enrolment => {
+    const course: Course = {
+      id,
+      lessons: lessonCounts[id],
+      completed: 0,
+      expires: date(days),
+      module: "Module 2 · Applying concepts",
+      lesson: "Making a prediction",
+    };
+    const lessons = previewModules(course).flatMap((module) => module.lessons);
+    const record: LessonProgress = {
+      completed: lessons.slice(0, completedLessons).map((lesson) => lesson.id),
+      positions: {},
+      assessments: {
+        ...(completedLessons >= course.lessons - 1
+          ? {
+              module: { best: 100, last: 100, attempts: 1 },
+              knowledge: { best: 100, last: 100, attempts: 1 },
+            }
+          : {}),
+        ...(assessment === null ? {} : { final: { best: assessment, last: assessment, attempts: 1 } }),
+      },
+    };
+    const completion = courseCompletion(course, lessons, record);
+    return {
+      course: identities[id].title,
+      assessment,
+      expires: course.expires,
+      progress: Math.floor((completedLessons * 100) / course.lessons),
+      certificate: completion.eligible ? (sampleIssued ? "Issued" : "Eligible") : "Not eligible",
+      lastActivity: completedLessons ? date(-3) : null,
+      academic: {
+        complete: completion.complete,
+        eligible: completion.eligible,
+        lessons: course.lessons,
+        completedLessons,
+        practicals: completion.practicals.length,
+        completedPracticals: completion.practicals.filter((item) => completion.done.has(item.id)).length,
+        assessments: completion.requiredAssessments.length,
+        passedAssessments: completion.requiredAssessments.length - completion.pendingAssessments.length,
+        finalMark: completion.plan.final.passingMark,
+        completedOn: completion.complete ? date(-31) : undefined,
+      },
+    };
+  };
   return [
     {
       id: "willow-01",
@@ -34,7 +92,7 @@ export function schoolFixtures(today: string): Learner[] {
       grade: "8",
       section: "B",
       roll: "08",
-      enrolments: [row(robotics, 100, 120, 90, "Issued"), row(arduino, 55, 12, 67)],
+      enrolments: [row(robotics, 12, 120, 90, true), row(arduino, 5, 12, 67)],
     },
     {
       id: "willow-02",
@@ -44,7 +102,7 @@ export function schoolFixtures(today: string): Learner[] {
       grade: "8",
       section: "A",
       roll: "14",
-      enrolments: [row(robotics, 100, 25, 84, "Eligible")],
+      enrolments: [row(robotics, 12, 25, 84)],
     },
     {
       id: "willow-03",
@@ -54,7 +112,7 @@ export function schoolFixtures(today: string): Learner[] {
       grade: "7",
       section: "A",
       roll: "05",
-      enrolments: [row(arduino, 30, -6, 50), row(python, 0, 245, null)],
+      enrolments: [row(arduino, 3, -6, 50), row(python, 0, 245, null)],
     },
     {
       id: "willow-04",
@@ -63,7 +121,7 @@ export function schoolFixtures(today: string): Learner[] {
       username: "wgs-meera",
       grade: "7",
       section: "B",
-      enrolments: [row(python, 100, 95, 100, "Issued")],
+      enrolments: [row(python, 16, 95, 100, true)],
     },
     {
       id: "willow-05",
@@ -73,7 +131,7 @@ export function schoolFixtures(today: string): Learner[] {
       grade: "8",
       section: "B",
       roll: "23",
-      enrolments: [row(robotics, 65, 7, 70)],
+      enrolments: [row(robotics, 12, 7, 33)],
     },
     {
       id: "willow-06",
@@ -93,7 +151,7 @@ export function schoolFixtures(today: string): Learner[] {
       grade: "8",
       section: "C",
       roll: "09",
-      enrolments: [row(arduino, 20, 16, null)],
+      enrolments: [row(arduino, 2, 16, null)],
     },
   ];
 }

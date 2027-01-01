@@ -12,7 +12,6 @@ import {
   ChartNoAxesColumn,
   CircleHelp,
   ClipboardCheck,
-  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -22,10 +21,11 @@ import {
 } from "lucide-react";
 import { clearDemoRole } from "@/lib/demo-session";
 import { BrandLogo } from "../layout/BrandLogo";
-import { Modal } from "../ui/Modal";
+import { SchoolAccount, SchoolRecords, SchoolRequest, type SchoolInfo } from "./SchoolServices";
 import { schoolFixtures, schools } from "./fixtures";
 import {
-  completion,
+  enrolmentCompletion,
+  isCompleted,
   courseSummaries,
   filteredRoster,
   noFilters,
@@ -52,17 +52,6 @@ const navigation = [
   ["Help & Support", "support", CircleHelp],
   ["Account Settings", "settings", Settings],
 ] as const;
-const later = {
-  reports: "Detailed reports and exports are planned for Part 8.6B.",
-  certificates:
-    "Certificate downloads are planned for Part 8.6B. You can already review certificate status in each student record.",
-  access:
-    "Renewal workflows are planned for Part 8.6B. View access dates in Assigned Courses or a student record.",
-  support: "School support tools are planned for Part 8.6B.",
-  settings:
-    "Account settings are planned for Part 8.6B. STEMBotica centrally manages the school administrator account.",
-};
-
 function Access({ expiry, today }: { expiry: string; today: string }) {
   const state = validity(expiry, today);
   return (
@@ -95,7 +84,17 @@ function Meter({ value, label }: { value: number; label: string }) {
   );
 }
 
-function StudentRecord({ learner, today, back }: { learner: Learner; today: string; back: string }) {
+function StudentRecord({
+  learner,
+  today,
+  back,
+  school,
+}: {
+  learner: Learner;
+  today: string;
+  back: string;
+  school: SchoolInfo;
+}) {
   const [request, setRequest] = useState("");
   return (
     <div className="space-y-4">
@@ -145,13 +144,43 @@ function StudentRecord({ learner, today, back }: { learner: Learner; today: stri
             <Meter value={row.progress} label={row.course + " progress"} />
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-slate-600">Completion</dt>
-                <dd>{completion(row.progress)}</dd>
+                <dt className="text-slate-600">Course completion</dt>
+                <dd>{enrolmentCompletion(row)}</dd>
               </div>
               <div>
-                <dt className="text-slate-600">Assessment</dt>
+                <dt className="text-slate-600">Final assessment</dt>
                 <dd>{row.assessment === null ? "Not attempted" : row.assessment + "%"}</dd>
               </div>
+              {row.academic && (
+                <>
+                  <div>
+                    <dt className="text-slate-600">Completed lessons</dt>
+                    <dd>
+                      {row.academic.completedLessons} of {row.academic.lessons}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-slate-600">Required practicals</dt>
+                    <dd>
+                      {row.academic.completedPracticals} of {row.academic.practicals} complete
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-slate-600">Passed assessments</dt>
+                    <dd>
+                      {row.academic.passedAssessments} of {row.academic.assessments}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-slate-600">Final pass mark</dt>
+                    <dd>{row.academic.finalMark}%</dd>
+                  </div>
+                  <div>
+                    <dt className="text-slate-600">Certificate eligibility</dt>
+                    <dd>{row.academic.eligible ? "Eligible" : "Requirements outstanding"}</dd>
+                  </div>
+                </>
+              )}
               <div>
                 <dt className="text-slate-600">Last activity</dt>
                 <dd>{row.lastActivity ? date(row.lastActivity) : "No activity"}</dd>
@@ -171,12 +200,12 @@ function StudentRecord({ learner, today, back }: { learner: Learner; today: stri
         ))}
       </div>
       {request && (
-        <Modal label={request} close={() => setRequest("")}>
-          <p className="text-sm">
-            STEMBotica manages this request centrally. This preview shows the request for {learner.name} (
-            {learner.username}). Request submission will be available when school support is connected.
-          </p>
-        </Modal>
+        <SchoolRequest
+          title={request}
+          school={school}
+          description="This request concerns one student. The student reference will be shared through a secure channel."
+          close={() => setRequest("")}
+        />
       )}
     </div>
   );
@@ -396,7 +425,7 @@ export default function SchoolAdmin({ direct }: { direct: boolean }) {
   const stats = [
     ["Total students", roster.length, Users],
     ["Assigned courses", courseSummaries(roster).length, BookOpen],
-    ["Completed enrolments", enrolments.filter((row) => row.progress === 100).length, ClipboardCheck],
+    ["Completed enrolments", enrolments.filter(isCompleted).length, ClipboardCheck],
     ["Issued certificates", enrolments.filter((row) => row.certificate === "Issued").length, Award],
   ] as const;
   const nav = (
@@ -553,6 +582,7 @@ export default function SchoolAdmin({ direct }: { direct: boolean }) {
                 <StudentRecord
                   key={learner.id}
                   learner={learner}
+                  school={school}
                   today={today}
                   back={href("students", course ? { course } : {})}
                 />
@@ -582,14 +612,18 @@ export default function SchoolAdmin({ direct }: { direct: boolean }) {
               <CourseCards roster={roster} today={today} directory={directory} />
             </section>
           )}
-          {view in later && (
-            <section className={card + " space-y-4"}>
-              <GraduationCap size={25} aria-hidden />
-              <p className="text-sm">{later[view as keyof typeof later]}</p>
-              <Link href={href("dashboard")} className={link}>
-                Back to Dashboard
-              </Link>
-            </section>
+          {(view === "reports" || view === "certificates" || view === "access") && (
+            <SchoolRecords
+              key={school.id + "-" + view}
+              mode={view}
+              roster={roster}
+              school={school}
+              today={today}
+              studentHref={(id) => href("students", { student: id })}
+            />
+          )}
+          {(view === "settings" || view === "support") && (
+            <SchoolAccount key={school.id + "-" + view} school={school} supportOnly={view === "support"} />
           )}
         </div>
       </div>

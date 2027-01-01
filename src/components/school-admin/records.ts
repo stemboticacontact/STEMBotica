@@ -1,6 +1,18 @@
 export type Enrolment = {
   course: string;
   progress: number;
+  academic?: {
+    complete: boolean;
+    eligible: boolean;
+    lessons: number;
+    completedLessons: number;
+    practicals: number;
+    completedPracticals: number;
+    assessments: number;
+    passedAssessments: number;
+    finalMark: number;
+    completedOn?: string;
+  };
   assessment: number | null;
   lastActivity: string | null;
   expires: string;
@@ -30,6 +42,14 @@ export function completion(progress: number) {
   return progress === 100 ? "Completed" : progress === 0 ? "Not started" : "In progress";
 }
 
+export function isCompleted(row: Enrolment) {
+  return row.academic?.complete ?? row.progress === 100;
+}
+
+export function enrolmentCompletion(row: Enrolment) {
+  return isCompleted(row) ? "Completed" : row.progress === 0 ? "Not started" : "In progress";
+}
+
 export function courseSummaries(roster: Learner[]) {
   const courses = new Map<string, { course: string; students: Set<string>; enrolments: Enrolment[] }>();
   for (const learner of roster) {
@@ -45,7 +65,7 @@ export function courseSummaries(roster: Learner[]) {
     }
   }
   return Array.from(courses.values(), (row) => {
-    const completed = row.enrolments.filter((item) => item.progress === 100).length;
+    const completed = row.enrolments.filter((item) => isCompleted(item)).length;
     return {
       ...row,
       count: row.students.size,
@@ -87,7 +107,7 @@ export function filteredRoster(roster: Learner[], search: string, filters: Filte
     return learner.enrolments.some(
       (row) =>
         (!filters.course || filters.course === row.course) &&
-        (!filters.completion || filters.completion === completion(row.progress)) &&
+        (!filters.completion || filters.completion === enrolmentCompletion(row)) &&
         (!filters.access || filters.access === validity(row.expires, today)) &&
         (!filters.certificate || filters.certificate === row.certificate),
     );
