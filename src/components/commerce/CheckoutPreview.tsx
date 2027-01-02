@@ -2,6 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  paymentResultHref,
+  sampleReference,
+  saveSampleOrder,
+} from "@/lib/order-session";
+import {
+  checkedOrder,
+  paymentStates,
+  type PaymentState,
+} from "@/lib/purchase-results";
 import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useSandbox } from "@/lib/useSandbox";
@@ -55,7 +66,10 @@ const example: CheckoutDetails = {
 
 export default function CheckoutPreview() {
   const { role } = useSandbox();
-  const { cart, cartReady, lines, appliedCoupon } = useApp();
+  const { cart, cartReady, lines, appliedCoupon, removePurchased } = useApp();
+  const router = useRouter();
+  const [outcome, setOutcome] = useState<PaymentState | "">("");
+  const [resultIssue, setResultIssue] = useState("");
   const personal = role === "student" && checkoutAccount();
   const physical = cart.some((item) => item.itemType === "kit");
   const [details, setDetails] = useState<CheckoutDetails>(empty);
@@ -315,6 +329,58 @@ export default function CheckoutPreview() {
                 The amount has been reviewed. A hosted payment gateway is
                 unavailable in this preview. Your cart stays open.
               </p>
+              <div
+                className="mt-3 space-y-2"
+                aria-label="Fictional payment controls"
+              >
+                <label className="grid gap-1 text-sm font-semibold">
+                  Sample payment outcome
+                  <select
+                    className={field}
+                    aria-label="Sample payment outcome"
+                    value={outcome}
+                    onChange={(event) =>
+                      setOutcome(event.target.value as PaymentState | "")
+                    }
+                  >
+                    <option value="">Choose an outcome</option>
+                    {paymentStates.map((state) => (
+                      <option key={state}>{state}</option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className={secondary}
+                  disabled={!outcome}
+                  onClick={() => {
+                    if (!outcome || reviewed !== reviewKey || !personal) return;
+                    const order = checkedOrder(
+                      sampleReference(),
+                      outcome,
+                      new Date().toISOString().slice(0, 10),
+                      lines,
+                      quote,
+                    );
+                    if (!order || !saveSampleOrder(order)) {
+                      setResultIssue(
+                        "The sample payment result could not be saved in this browser.",
+                      );
+                      return;
+                    }
+                    if (outcome === "Successful")
+                      removePurchased(order.lines.map((item) => item.id));
+                    router.push(paymentResultHref(order.reference));
+                  }}
+                >
+                  Open sample payment result
+                </button>
+                {resultIssue && (
+                  <p role="alert" className="text-sm text-red-800">
+                    {resultIssue}
+                  </p>
+                )}
+              </div>
             </section>
           )}
       </div>

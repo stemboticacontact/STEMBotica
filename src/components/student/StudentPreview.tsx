@@ -11,6 +11,10 @@ import { previewModules } from "./lesson-data";
 import { useSearchParams } from "next/navigation";
 import { StudentHub } from "./StudentHub";
 import type { Student, Course } from "./learning";
+import { checkoutPreview } from "@/lib/checkout-preview";
+import { purchasedCourseIds, renewedExpiry } from "@/lib/purchase-results";
+import { useSampleOrders } from "../orders/useSampleOrders";
+import { sampleHistory } from "../orders/fixtures";
 import { PurchasedAccess } from "../workspaces/PurchasedAccess";
 
 // Local fixtures only. The service must eventually supply enrolments and exact expiry dates.
@@ -107,11 +111,27 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
   const scenario = scenarios.find((name) => name.toLowerCase() === params.get("preview")) ?? "Personal";
   const today = new Date().toISOString().slice(0, 10);
   const student = sample(scenario, today);
+  const purchase = useSampleOrders();
+  const personalOrders = checkoutPreview && !student.school;
+  if (personalOrders) {
+    const courseIds = purchasedCourseIds(purchase.orders);
+    for (const id of courseIds) {
+      if (!Object.hasOwn(identities, id) || student.courses.some((item) => item.id === id)) continue;
+      const order = purchase.orders.find((item) => item.payment === "Successful" && item.lines.some((line) => line.kind === "course" && line.id === id));
+      if (!order) continue;
+      student.courses.push({ id: id as Course["id"], completed: 0, lessons: 8, module: "Getting started",
+        lesson: "Course introduction", expires: renewalExpiry(order.date, order.date) });
+    }
+    student.courses = student.courses.map((item) => ({ ...item, expires:
+      renewedExpiry(purchase.orders, scenario.toLowerCase(), item.id, item.expires) }));
+  }
   const selection = params.get("learn");
   const course = student.courses.find((item) => item.id === selection && item.expires >= today);
   const storageKey = (id: Course["id"]) => "stembotica.lesson-preview." + scenario + "." + id;
   const back =
     "/dashboard/student/?" + new URLSearchParams({ preview: scenario.toLowerCase(), section: "My courses" });
+  if (selection && !course && personalOrders && purchase.state === "loading")
+    return <p role="status" className="mx-auto max-w-3xl px-4 py-10">Loading course access…</p>;
   if (selection)
     return course ? (
       <LessonPlayer
@@ -184,6 +204,8 @@ export default function StudentPreview({ direct }: { direct: boolean }) {
         key={scenario}
         student={{ ...student, courses: updated }}
         today={today}
+        orders={personalOrders ? { ...purchase, orders: [...purchase.orders, ...(scenario === "Personal" ? sampleHistory(today) : [])] } : undefined}
+        scenarioName={scenario.toLowerCase()}
         certificates={certificates}
         certificateNameKey={"stembotica.sample-names." + (student.school ? "school" : "personal")}
         preview={

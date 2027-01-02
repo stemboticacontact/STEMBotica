@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   CircleHelp,
   GraduationCap,
+  ReceiptText,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -31,6 +32,10 @@ import { type Course, type Student, progress } from "./learning";
 import { StudentCertificates, type CertificateRecord } from "./StudentCertificates";
 import { StudentSettings } from "./StudentSettings";
 import { renewalExpiry } from "./renewal";
+
+import { OrderHistory } from "../orders/OrderHistory";
+import { RenewalCheckout } from "../orders/RenewalCheckout";
+import type { SampleOrder } from "@/lib/purchase-results";
 
 const tabs = ["All Courses", "In Progress", "Completed", "Expired"];
 const panel = "rounded-2xl border border-[#183d35]/10 bg-white shadow-[0_3px_12px_#183d3506]";
@@ -169,18 +174,24 @@ export function StudentHub({
   preview,
   certificates,
   certificateNameKey,
+  orders,
+  scenarioName,
 }: {
   student: Student;
   today: string;
   preview?: ReactNode;
   certificates: CertificateRecord[];
   certificateNameKey: string;
+  orders?: { orders: SampleOrder[]; state: "loading" | "ready" | "error"; refresh: () => void };
+  scenarioName: string;
 }) {
   const router = useRouter();
   const params = useSearchParams();
   const section = params.get("section");
   const all = section === "My courses";
-  const service = section === "My certificates" || section === "Account settings";
+  const myOrders = section === "My orders" && Boolean(orders);
+  const renew = section === "Renew access" && Boolean(orders);
+  const service = section === "My certificates" || section === "Account settings" || myOrders || renew;
   const [collapsed, collapse] = useState(false);
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState(0);
@@ -221,6 +232,7 @@ export function StudentHub({
       href: sectionHref("My certificates"),
       current: section === "My certificates",
     },
+    ...(orders ? [{ name: "My Orders", icon: ReceiptText, href: sectionHref("My orders"), current: myOrders }] : []),
     { name: "Help & Support", icon: CircleHelp, href: supportLink("student") },
     {
       name: "Account Settings",
@@ -259,9 +271,9 @@ export function StudentHub({
             <PanelLeft size={19} />
           </button>
         </div>
-        <div className="grid gap-2">{nav(navigation.slice(0, 5))}</div>
+        <div className="grid gap-2">{nav(navigation.slice(0, -2))}</div>
         <div className="mt-auto grid gap-1 border-t border-brand-primary/10 pt-4">
-          {nav(navigation.slice(5))}
+          {nav(navigation.slice(-2))}
         </div>
       </nav>
       <header className="flex items-center justify-between border-b border-brand-primary/10 bg-white px-4 py-2 lg:hidden">
@@ -281,7 +293,7 @@ export function StudentHub({
                 {service
                   ? section === "My certificates"
                     ? "My Certificates"
-                    : "Account Settings"
+                    : myOrders ? "My Orders" : renew ? "Renew course access" : "Account Settings"
                   : all
                     ? "My Courses"
                     : `Welcome${courses.length ? " back" : ""}, ${name}!`}
@@ -296,7 +308,11 @@ export function StudentHub({
             {preview}
           </header>
           {service ? (
-            section === "My certificates" ? (
+            myOrders && orders ? (
+              <OrderHistory {...orders} scenario={scenarioName} reference={params.get("view") ?? undefined} />
+            ) : renew ? (
+              <RenewalCheckout course={courses.find((item) => item.id === params.get("view"))} today={today} scenario={scenarioName} back={list} />
+            ) : section === "My certificates" ? (
               <StudentCertificates
                 key={params.get("view")}
                 records={certificates}
@@ -305,7 +321,7 @@ export function StudentHub({
                 nameKey={certificateNameKey}
               />
             ) : (
-              <StudentSettings student={student} signOut={signOut} />
+              <StudentSettings student={student} signOut={signOut} orderHistoryHref={orders ? sectionHref("My orders") : undefined} />
             )
           ) : (
             <>
@@ -553,6 +569,10 @@ export function StudentHub({
                 ? `A renewal today would extend access through ${formatDate.format(new Date(renewalExpiry(dialog.course.expires, today)))}. Renewals preserve your progress, assessment results and earned certificates. Renewal and payment require the account service.`
                 : "The lesson player is not available in this preview."}
           </p>
+          {dialog.title === "Renew Access" && orders && (
+            <Link className={primary + " mt-3"} onClick={() => open(null)}
+              href={sectionHref("Renew access") + "&view=" + dialog.course.id}>Review renewal checkout</Link>
+          )}
           {dialog.title === "Renew Access" && (
             <Link
               className="mt-3 flex min-h-11 items-center text-sm font-semibold underline"

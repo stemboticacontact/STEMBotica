@@ -13,7 +13,7 @@ const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-brand-primary/20 px-3 text-sm font-semibold hover:bg-brand-primary-light";
 const input = "mt-1 block min-h-11 w-full rounded-xl border border-slate-300 px-3 text-base";
 
-export function StudentSettings({ student, signOut }: { student: Student; signOut: () => void }) {
+export function StudentSettings({ student, signOut, orderHistoryHref }: { student: Student; signOut: () => void; orderHistoryHref?: string }) {
   const { school, name } = student;
   const [dialog, setDialog] = useState<"password" | "email" | "profile" | "delete" | null>(null);
   const nameLabel = school ? name + " Sharma" : name + " Rao";
@@ -111,7 +111,7 @@ export function StudentSettings({ student, signOut }: { student: Student; signOu
         <>
           <section className={panel}>
             <h2 className="text-lg font-semibold">Order history</h2>
-            {student.courses.length > 0 ? (
+            {orderHistoryHref ? <Link className={button} href={orderHistoryHref}>View My Orders</Link> : student.courses.length > 0 ? (
               <dl className="grid gap-3 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-slate-600">Sample reference</dt>
