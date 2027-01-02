@@ -121,7 +121,8 @@ def verify(page, width):
     expect(page.get_by_role("heading",name="Sample renewal confirmed")).to_be_visible()
 
     page.goto(dashboard("archived%20certificate", "My%20courses"))
-    button("Renew Access").click()
+    archived = page.get_by_role("article").filter(has_text="Build an RGB Mood Lamp")
+    archived.get_by_role("button", name="Renew Access", exact=True).click()
     link("Review renewal checkout").click()
     expect(page.get_by_text("For an expired course",exact=False)).to_be_visible()
     capture("expired-renewal")
