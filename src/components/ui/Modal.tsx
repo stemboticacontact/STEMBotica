@@ -27,7 +27,7 @@ export function Modal({
     const dialog = ref.current!;
     const opener = document.activeElement;
     dialog.showModal();
-    if (focusInput) dialog.querySelector("input:not([disabled])")?.focus();
+    if (focusInput) dialog.querySelector<HTMLInputElement>("input:not([disabled])")?.focus();
     return () => {
       dialog.close();
       if (opener instanceof HTMLElement && opener.isConnected)
