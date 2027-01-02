@@ -112,7 +112,7 @@ def verify(page, width):
         capture("course-confirmation")
 
     page.goto(dashboard("expiring%20soon", "My%20courses"))
-    button("Renew Access").click()
+    page.get_by_role("article").filter(has_text="Smart Street Light").get_by_role("button", name="Renew Access", exact=True).click()
     link("Review renewal checkout").click()
     expect(page.get_by_text("Renewing early adds 12 months",exact=False)).to_be_visible()
     capture("early-renewal")
