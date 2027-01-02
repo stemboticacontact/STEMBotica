@@ -6,7 +6,12 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { activeAccess } from "@/lib/courseAccess";
 import { release } from "@/data/release";
+import dynamic from "next/dynamic";
 import { formatINR } from "@/lib/format";
+
+const CoursePurchasePreview = process.env.NEXT_PUBLIC_STUDENT_PREVIEW === "true"
+  ? dynamic(() => import("@/components/commerce/CoursePurchasePreview").then((module) => module.CoursePurchasePreview), { ssr: false })
+  : null;
 
 const action =
   "inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-3 text-center text-sm font-semibold";
@@ -62,6 +67,11 @@ export function CourseAccess({ id, slug, price, children }: Offer & { slug:strin
     }, 1000);
     return () => clearInterval(timer);
   }, [expiry]);
+  if (CoursePurchasePreview) return (
+    <aside className="w-full min-w-0 self-start overflow-hidden rounded-2xl border border-[#dae4da] bg-white shadow-sm lg:col-start-2 lg:row-start-1 lg:row-span-2">
+      {children}<CoursePurchasePreview key={slug} slug={slug} />
+    </aside>
+  );
   const purchasable =
     ready && release.authentication && release.paidEnrolment && release.pricing && price != null;
   const actions = access ? (

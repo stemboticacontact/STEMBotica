@@ -7,6 +7,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LoaderCircle, Info } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { accountLink, accountDestination } from "@/lib/account-links";
+import { checkoutPreview } from "@/lib/checkout-preview";
+import { selectSampleCheckoutAccount } from "@/lib/checkout-account";
+import { schoolLink } from "@/lib/support";
 import { setDemoRole } from "@/lib/demo-session";
 import { workspaceIds } from "@/data/workspaces";
 import { Fields, link, validate, type Stage } from "./Fields";
@@ -288,6 +291,20 @@ export function AccountPanel({ page }: { page: Page }) {
               </Link>
             )}
           </div>
+          {checkoutPreview && /^\/checkout\/?$/.test(path) && (
+            <div className="space-y-2 rounded-xl border border-brand-secondary bg-brand-primary-light p-3 text-sm">
+              <p>Your cart stays saved while you review account options.</p>
+              {school || page === "forgot-password" ? (
+                <Link className={link} href={school ? schoolLink : accountLink("/login", path)}>
+                  {school ? "School purchase assistance" : "Return to checkout sign-in"}
+                </Link>
+              ) : <button className={primary} type="button" onClick={() => {
+                if (!selectSampleCheckoutAccount()) { setNotice("The browser cannot store the sample personal session."); return; }
+                setDemoRole("student");
+                router.push(accountDestination("student", path));
+              }}>{page === "register" ? "Continue with sample registration" : "Use sample personal account"}</button>}
+            </div>
+          )}
           {active && (
             <Modal label="Already signed in" close={() => setActive(false)}>
               <p>Your account is active on another device. Continuing here will end that session.</p>
