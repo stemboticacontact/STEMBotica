@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-02 · POST-PURCHASE · Codex Cloud
+
+- Part 8.8B from `5ac8b19`. Added four fictional payment outcomes and contextual confirmation, personal My Orders, shipment milestones, sample PDF receipts, support links and manual 12-month renewal. Progress and earned certificates are retained. The public payment result and student workspaces remain gated.
+- [PR #66](https://github.com/stemboticacontact/STEMBotica/pull/66) records tests and deployment. Real payment verification, order ownership, shipment, tax invoices and enrolment updates remain backend work.
+
 ## 2027-01-01 · PURCHASE-CHECKOUT · Codex Cloud
 
 - Part 8.8A from `5c950fc`. Added the gated course and kit purchase controls, persistent cart, explicit sample personal account, and single-page checkout. The quote separates items, approved sample discounts, taxes and shipping. Checkout handles duplicates, stock, price changes and renewal guidance without placing an order.

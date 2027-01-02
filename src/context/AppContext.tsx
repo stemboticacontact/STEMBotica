@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { en } from "@/data/locales/en";
 import type { LocaleDictionary } from "@/data/locales/types";
-import { guides } from "@/data/catalogue";
+import { catalogue, guides } from "@/data/catalogue";
 import { insert, type CartItem } from "@/lib/products";
 import {
   courseLine,
@@ -12,6 +12,8 @@ import {
   filterCart,
   offers,
 } from "@/lib/preview-cart";
+import { purchaseUpdate, readSampleOrders } from "@/lib/order-session";
+import { purchasedCourseIds } from "@/lib/purchase-results";
 import { readOrders, previewEnrolments } from "@/lib/preview-orders";
 import {
   checkoutPreview,
@@ -46,6 +48,7 @@ interface AppContextValue {
     qty: number,
   ) => void;
   acceptPrices: () => void;
+  removePurchased: (ids: string[]) => void;
   applyCouponCode: (code: string) => {
     valid: boolean;
     message: string;
@@ -99,12 +102,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* Storage is optional. */
     }
-    try {
-      setLegacyAccess(previewEnrolments(readOrders()));
-    } catch {
-      /* Older preview orders are optional. */
+    function refreshAccess() {
+      const existing = new Set<string>();
+      try {
+        previewEnrolments(readOrders()).forEach((slug) => existing.add(slug));
+      } catch {
+        /* Legacy preview is optional. */
+      }
+      try {
+        const ids = purchasedCourseIds(readSampleOrders());
+        for (const course of catalogue)
+          if (ids.includes(course.id)) existing.add(course.slug);
+      } catch {
+        /* A malformed sample cannot enable access. */
+      }
+      setLegacyAccess(existing);
     }
+    refreshAccess();
     setHydrated(true);
+    window.addEventListener(purchaseUpdate, refreshAccess);
+    return () => window.removeEventListener(purchaseUpdate, refreshAccess);
   }, []);
 
   useEffect(() => {
@@ -243,6 +260,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         acceptPrices,
         applyCouponCode,
         clearCoupon: () => setAppliedCoupon(null),
+        removePurchased: (ids) => {
+          setCart((previous) =>
+            previous.filter((item) => !ids.includes(item.id)),
+          );
+          setAppliedCoupon(null);
+        },
         toastMessage,
         showToast,
       }}
