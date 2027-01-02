@@ -9,6 +9,7 @@ import { Modal } from "@/components/ui/Modal";
 import { accountLink, accountDestination } from "@/lib/account-links";
 import { checkoutPreview } from "@/lib/checkout-preview";
 import { selectSampleCheckoutAccount } from "@/lib/checkout-account";
+import { actionStyles } from "@/lib/siteStyles";
 import { schoolLink } from "@/lib/support";
 import { setDemoRole } from "@/lib/demo-session";
 import { workspaceIds } from "@/data/workspaces";
@@ -16,7 +17,7 @@ import { Fields, link, validate, type Stage } from "./Fields";
 
 const testing = process.env.NEXT_PUBLIC_RELEASE_MODE === "testing";
 const primary =
-  "flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b84708] px-4 font-semibold text-white disabled:cursor-not-allowed";
+  "flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold disabled:cursor-not-allowed " + actionStyles.purchase;
 const titles = {
   login: "Sign in",
   register: "Create a personal account",

@@ -63,7 +63,7 @@ export function Introduction({ course: c }: { course: PublicCourse }) {
             {c.title}
           </h1>
           <p className="mt-3 max-w-xl leading-relaxed text-slate-600 sm:text-lg">{c.shortDescription}</p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-brand-primary/15 pt-4 text-sm font-medium">
             <li className="flex items-center gap-2">
               <ChartNoAxesColumn size={18} aria-hidden />
               {c.level}

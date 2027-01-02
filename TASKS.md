@@ -4,6 +4,7 @@ Use this list to coordinate across chats. Claim planned work in its task branch 
 
 | ID | Status | Task and next decision | Branch / origin |
 |---|---|---|---|
+| UI-REFINEMENT | Frontend implemented | Part 8.9A shares form and dialog styles and addresses checkout, curriculum, order history and report usability. See [frontend audit](UI_AUDIT.md). The task PR records verification and deployment. Curriculum and certificate artwork approvals remain independent. | ui/part-8-9a / Codex Cloud |
 | POST-PURCHASE | Frontend implemented | [PR #66](https://github.com/stemboticacontact/STEMBotica/pull/66) covers Part 8.8B payment results, personal order history, shipments, sample receipts and renewal. Connect server-verified payments, authorised order and invoice services, and enrolment persistence before enabling real operation. | feat/post-purchase-preview / Codex Cloud |
 | PURCHASE-CHECKOUT | Frontend implemented | [PR #65](https://github.com/stemboticacontact/STEMBotica/pull/65) covers Part 8.8A, including the personal account handoff, cart validation and checkout preview. Backend pricing, stock, authentication and hosted payment sessions remain pending. | feat/checkout-preview / Codex Cloud |
 | PLATFORM-OPERATIONS | Frontend implemented | [PR #64](https://github.com/stemboticacontact/STEMBotica/pull/64) covers Part 8.7C inventory, orders, payments, pricing, reports, support, permissions, activity and settings. Connect verified staff access, commerce workflows and audit persistence before enabling real operations. | feat/platform-operations / Codex Cloud |

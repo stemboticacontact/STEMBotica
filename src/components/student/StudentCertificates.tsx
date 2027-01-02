@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Award, Download, Eye, ShieldCheck } from "lucide-react";
 import { supportLink } from "@/lib/support";
+import { Badge } from "../ui/Badge";
 import { Modal } from "../ui/Modal";
 import {
   certificateArtwork,
@@ -110,9 +111,9 @@ export function StudentCertificates({
               <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-base font-semibold">{record.course}</h2>
-                  <span className="rounded-full bg-brand-primary-light px-2.5 py-1 text-xs font-semibold">
+                  <Badge variant={record.state === "issued" ? "green" : record.state === "pending" ? "warning" : "neutral"}>
                     {labels[record.state]}
-                  </span>
+                  </Badge>
                 </div>
                 <dl className="grid grid-cols-2 gap-2 text-sm">
                   <div>

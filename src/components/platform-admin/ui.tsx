@@ -1,15 +1,16 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import { X } from "lucide-react";
+import type { ReactNode } from "react";
+import { Modal } from "@/components/ui/Modal";
+import { actionStyles, formControl } from "@/lib/siteStyles";
 import { courses } from "./fixtures";
 
 export const panel =
   "rounded-2xl border border-brand-primary/12 bg-white p-4 sm:p-5";
 export const control =
-  "min-h-11 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3 py-2 text-sm text-slate-900";
+  formControl + " w-full";
 export const secondary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-brand-primary/25 bg-white px-3 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary-light disabled:opacity-55";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold disabled:opacity-55 " + actionStyles.outline;
 export const primary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white hover:bg-[#28554a] disabled:opacity-55";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-55 " + actionStyles.solid;
 export const caption = "text-sm leading-relaxed text-slate-600";
 export const heading = "text-lg font-bold tracking-tight";
 export const prettyDate = (date: string) =>
@@ -116,37 +117,16 @@ export function Dialog({
   close: () => void;
   children: ReactNode;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby="platform-dialog-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        close();
-      }}
-      className="m-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl p-0 text-brand-primary shadow-xl backdrop:bg-slate-950/45"
+    <Modal
+      label={title}
+      close={close}
+      closeLabel="Close dialog"
+      focusInput={false}
+      dismissOnBackdrop={false}
     >
-      <section className="max-h-[85dvh] overflow-y-auto p-4 sm:p-6">
-        <header className="mb-4 flex items-start justify-between gap-3">
-          <h2 id="platform-dialog-title" className={heading}>
-            {title}
-          </h2>
-          <button
-            className={secondary}
-            type="button"
-            onClick={close}
-            aria-label="Close dialog"
-          >
-            <X size={18} />
-          </button>
-        </header>
-        {children}
-      </section>
-    </dialog>
+      {children}
+    </Modal>
   );
 }
 

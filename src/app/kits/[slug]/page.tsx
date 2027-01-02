@@ -77,7 +77,7 @@ export default async function KitDetails(props: Params) {
             {[kit.productType, ...categories(kit), kit.level].filter(Boolean).join(" · ")}
           </p>
           <h1 className={siteStyles.pageTitle}>{kit.name}</h1>
-          <p className="leading-relaxed text-slate-600">{kit.description}</p>
+          <p className="max-w-xl leading-relaxed text-slate-600">{kit.description}</p>
           <Dependencies kit={kit} />
           <div className={box}>
             <PurchasePanel kit={kit} />
@@ -87,7 +87,7 @@ export default async function KitDetails(props: Params) {
             </p>
           </div>
           <BundlePicker kit={kit} />
-          <Link className="inline-flex min-h-11 items-center gap-2 font-semibold underline" href={path}>
+          <Link className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4" href={path}>
             Open kit guide <ArrowRight size={16} aria-hidden />
           </Link>
         </div>

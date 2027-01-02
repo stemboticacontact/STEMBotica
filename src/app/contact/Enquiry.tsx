@@ -1,4 +1,5 @@
 "use client";
+import { formControl } from "@/lib/siteStyles";
 import Link from "next/link";
 import { catalogue, guides } from "@/data/catalogue";
 import { takeSchoolDraft } from "@/lib/school-support-draft";
@@ -73,8 +74,7 @@ const topics = [
   ["General Enquiries", "Ask a question or share an idea.", MessagesSquare],
 ] as const;
 const school = "School Partnerships";
-const input =
-  "mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 focus:border-brand-green focus:outline-2 focus:outline-brand-green";
+const input = formControl + " w-full mt-1.5";
 type Field = [label: string, options?: string[]];
 function fieldsFor(topic: string, courses: string[], kits: string[]): Field[] {
   switch (topic) {

@@ -1,5 +1,7 @@
 "use client";
 
+import { Badge } from "@/components/ui/Badge";
+import { formControl } from "@/lib/siteStyles";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -39,7 +41,7 @@ const root = "/dashboard/school-admin/";
 const card = "rounded-2xl border border-brand-primary/15 bg-white p-4 shadow-sm sm:p-5";
 const link =
   "inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand-primary/20 px-3 text-sm font-semibold hover:bg-brand-primary-light";
-const field = "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal";
+const field = formControl + " w-full";
 const formatDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 const date = (value: string) => formatDate.format(new Date(value));
 const navigation = [
@@ -55,18 +57,9 @@ const navigation = [
 function Access({ expiry, today }: { expiry: string; today: string }) {
   const state = validity(expiry, today);
   return (
-    <span
-      className={
-        "inline-block rounded-full px-2 py-1 text-xs font-semibold " +
-        (state === "Active"
-          ? "bg-brand-primary-light"
-          : state === "Expired"
-            ? "bg-red-50 text-red-800"
-            : "bg-amber-50 text-amber-900")
-      }
-    >
+    <Badge variant={state === "Active" ? "green" : state === "Expired" ? "danger" : "warning"}>
       {state}
-    </span>
+    </Badge>
   );
 }
 

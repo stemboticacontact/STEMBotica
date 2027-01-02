@@ -6,6 +6,10 @@
 - The [Pages workflow](.github/workflows/pages.yml) lints and builds pull requests targeting `main`. It builds and deploys automatically when a PR merge updates `main`. It also supports manual dispatch for recovery. Builds use Node 22, `npm ci`, and `npm run build` with `NEXT_PUBLIC_BASE_PATH=/STEMBotica`. Only production runs publish `out/`. The old v0.2.0 archive and tag are historical references.
 - Pages is a static host. Real LMS account data, payments, and orders require server-side services. Changes to approved design and content should go through the shared PR workflow in [AGENTS.md](AGENTS.md).
 
+### Part 8.9A checks
+
+Use `CHROMIUM_PATH=/usr/bin/chromium python3 scripts/check_ui_refinement.py` against `npm run preview:student`. It covers keyboard focus, catalogue filters, mobile curriculum, checkout review and report tables at 320, 390, 768, 1024 and 1440 px. Run the existing browser suites and compare the production export before merging. See [frontend audit](UI_AUDIT.md) for the reviewed routes and the pull request for the live gate checks.
+
 ### Student preview
 
 Run `npm ci` and `npm run preview:student` from the repository, then open [Personal](http://127.0.0.1:3055/dashboard/student/?preview=personal) or [School](http://127.0.0.1:3055/dashboard/student/?preview=school) on that computer. The Preview menu also covers single-course, ready-to-start, empty, expiring-soon, expired, renewed and completion examples with and without certificate eligibility. Only the dedicated loopback development command opens the preview directly. Use fictional data only. Stop it before building in the same directory.

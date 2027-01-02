@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import Image from "@/components/ui/ProductImage";
 import Link from "next/link";
+import { formControl } from "@/lib/siteStyles";
 import { Modal } from "@/components/ui/Modal";
 import { catalogue, guides, matchingCourses, relevance } from "@/data/catalogue";
 
@@ -74,7 +75,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
         <div className="flex gap-2">
           <input
             ref={input}
-            className="min-w-0 flex-1 rounded-xl border border-slate-400 p-3"
+            className={formControl + " flex-1"}
             aria-label="Search courses and STEM kits"
             value={query}
             placeholder="Try robot car"
@@ -82,7 +83,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
           />
           <button
             aria-label="Clear search"
-            className="min-w-11 text-sm font-semibold text-brand-green"
+            className="min-h-11 min-w-11 rounded-xl px-2 text-sm font-semibold text-brand-green hover:bg-brand-primary-light"
             onClick={() => {
               setQuery("");
               input.current?.focus();
@@ -107,7 +108,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
         </div>
         <p role="status" className="text-sm text-slate-600">
           {matches.length
-            ? `${matches.length} results`
+            ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
             : "No matches. Try a topic above, a kit name or a component such as LED."}
         </p>
         <div ref={list} className="mt-3 max-h-[46dvh] overflow-auto overscroll-contain">

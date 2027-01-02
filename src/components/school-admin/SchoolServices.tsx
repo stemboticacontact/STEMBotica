@@ -1,5 +1,6 @@
 "use client";
 
+import { actionStyles, formControl } from "@/lib/siteStyles";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,10 +17,10 @@ import { enrolmentCompletion, isCompleted, validity, type Enrolment, type Learne
 
 const panel = "rounded-2xl border border-brand-primary/15 bg-white p-4 shadow-sm sm:p-5";
 const action =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-[#245647] disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-50 " + actionStyles.solid;
 const control =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-brand-primary/20 px-3 text-sm font-semibold hover:bg-brand-primary-light";
-const input = "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal";
+const input = formControl + " w-full";
 const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 const date = (value: string) => format.format(new Date(value));
 export type SchoolInfo = { id: string; name: string; administrator: string; coordinator: string };
@@ -472,7 +473,7 @@ export function SchoolRecords({
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-primary/10 pt-3">
           <p className="text-sm text-slate-600" role="status">
             {rows.length} {mode === "certificates" ? "issued certificates" : "enrolments"} ·{" "}
             {new Set(rows.map((item) => item.learner.id)).size} students with matching enrolments

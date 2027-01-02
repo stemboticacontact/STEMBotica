@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { actionStyles, formControl } from "@/lib/siteStyles";
 import {
   BookOpen,
   Minus,
@@ -26,12 +27,11 @@ export const panel =
   "rounded-2xl border border-[#dbe6dc] bg-white p-4 shadow-sm sm:p-5";
 export const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary disabled:opacity-50";
-export const primary = button + " bg-[#b84708] text-white hover:bg-[#9c3907]";
+export const primary = button + " " + actionStyles.purchase;
 export const secondary =
-  button +
-  " border border-brand-secondary bg-white text-brand-primary hover:bg-brand-primary-light";
+  button + " " + actionStyles.outline;
 export const field =
-  "min-h-11 w-full min-w-0 rounded-xl border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 focus:border-brand-primary focus:outline-2 focus:outline-brand-primary";
+  formControl + " w-full";
 export const muted = "text-sm leading-relaxed text-slate-600";
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",

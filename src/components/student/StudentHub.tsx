@@ -31,6 +31,7 @@ import { type Course, type Student, progress } from "./learning";
 
 import { StudentCertificates, type CertificateRecord } from "./StudentCertificates";
 import { StudentSettings } from "./StudentSettings";
+import { actionStyles } from "@/lib/siteStyles";
 import { renewalExpiry } from "./renewal";
 
 import { OrderHistory } from "../orders/OrderHistory";
@@ -40,7 +41,7 @@ import type { SampleOrder } from "@/lib/purchase-results";
 const tabs = ["All Courses", "In Progress", "Completed", "Expired"];
 const panel = "rounded-2xl border border-[#183d35]/10 bg-white shadow-[0_3px_12px_#183d3506]";
 const primary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b84708] px-5 text-sm font-semibold text-white hover:bg-[#953a07]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold " + actionStyles.purchase;
 const formatDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",

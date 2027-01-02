@@ -11,6 +11,10 @@
   --color-brand-accent: #F47719;
   --color-brand-accent-dark: #C44D08;
   --color-brand-accent-light: #FFF1E4;
+  --color-brand-action: #B84B0B;
+  --color-brand-action-hover: #953B07;
+  --color-brand-surface: #F7F5EF;
+  --color-brand-ink: #30343B;
 
   --color-brand-green: #246447;
   --color-brand-green-light: #EAF3E9;
@@ -23,8 +27,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #30343B;
-    background-color: #F7F5EF;
+    color: var(--color-brand-ink);
+    background-color: var(--color-brand-surface);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -33,7 +37,7 @@
 
   /* Accessible keyboard focus indicator */
   :focus-visible {
-    outline: 2px solid #183D35;
+    outline: 2px solid var(--color-brand-primary);
     outline-offset: 2px;
   }
 }
@@ -67,7 +71,7 @@
   }
 }
 
-@layer base { body { background: #F7F5EF; } }
+@layer base { body { background: var(--color-brand-surface); } }
 
 html { scroll-padding-top: 5rem; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -87,6 +91,7 @@ button:enabled { cursor: pointer; }
     outline-color: white;
     box-shadow: 0 0 0 2px var(--color-brand-primary);
   }
+  :is(input, select, textarea) { accent-color: var(--color-brand-primary); }
   :is(button, input, select, textarea):disabled { cursor: not-allowed; }
   :is(input, textarea, select):user-invalid { border-color: #b42318; }
   @media (max-width: 40rem) {

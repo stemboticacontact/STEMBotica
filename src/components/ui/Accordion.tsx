@@ -28,11 +28,11 @@ export function Accordion({ items, defaultOpenId }: { items: AccordionItem[]; de
                 if (!isOpen && item.id.startsWith("faq-")) measure("faq", item.id);
                 setOpenId(isOpen ? null : item.id);
               }}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium text-slate-900 transition-colors hover:bg-slate-50 cursor-pointer"
+              className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left font-medium text-brand-primary transition-colors hover:bg-brand-primary-light focus-visible:outline-offset-[-3px] sm:px-5"
             >
               <span className="text-sm sm:text-base font-semibold">{item.title}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#183D35] transition-transform duration-150 ${
+                className={`h-5 w-5 shrink-0 text-brand-primary transition-transform duration-150 ${
                   isOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
@@ -45,7 +45,7 @@ export function Accordion({ items, defaultOpenId }: { items: AccordionItem[]; de
               className={`grid motion-safe:transition-[grid-template-rows] duration-200 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 pb-5 pt-1 text-sm leading-relaxed text-slate-600">{item.content}</div>
+                <div className="px-4 pb-4 pt-1 text-sm leading-relaxed text-slate-600 sm:px-5">{item.content}</div>
               </div>
             </div>
           </div>

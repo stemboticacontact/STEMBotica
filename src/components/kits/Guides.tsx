@@ -6,7 +6,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { guides, matchingCourses } from "@/data/catalogue";
 import { release } from "@/data/release";
 import { categories, stockLabels } from "@/lib/kitDisplay";
-import { siteStyles } from "@/lib/siteStyles";
+import { catalogueStyles, formControl, siteStyles } from "@/lib/siteStyles";
 import { KitBundleCard } from "./KitBundleCard";
 
 const unique = (items: string[]) => Array.from(new Set(items));
@@ -28,7 +28,7 @@ const labels: Record<string, string> = {
   availability: "Availability",
 };
 const filters = Object.entries(options).filter(([, values]) => values.length > 1);
-const control = "min-h-11 rounded-xl border border-[#cedbd3] bg-white px-3 text-sm text-brand-primary";
+const control = formControl;
 
 export function Guides() {
   const params = useSearchParams();
@@ -110,13 +110,13 @@ export function GuideList({ query }: { query: string }) {
             type="search"
             aria-label="Search kits"
             placeholder="Search kits"
-            className={control + " w-full pl-10 text-base lg:text-sm"}
+            className={catalogueStyles.search}
             value={value("q")}
             onChange={(e) => update("q", e.target.value)}
           />
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className={catalogueStyles.toolbar}>
         {topics.length > 1 && (
           <div className="flex flex-wrap gap-2">
             {["", ...topics].map((t) => (
@@ -124,7 +124,7 @@ export function GuideList({ query }: { query: string }) {
                 key={t}
                 aria-pressed={category === t}
                 onClick={() => update("category", t)}
-                className="min-h-11 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-brand-primary aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white"
+                className={catalogueStyles.category}
               >
                 {t || "All"}
               </button>
@@ -136,7 +136,7 @@ export function GuideList({ query }: { query: string }) {
             <button
               className={
                 control +
-                " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-brand-primary"
+                " inline-flex items-center gap-2 font-semibold text-brand-primary hover:border-brand-primary aria-expanded:border-brand-primary aria-expanded:bg-brand-primary-light"
               }
               onClick={() => setOpen(!open)}
               aria-controls="kit-filters"
@@ -160,7 +160,7 @@ export function GuideList({ query }: { query: string }) {
         </div>
       </div>
       <div id="kit-filters" hidden={!open}>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={catalogueStyles.options}>
           {filters.map(([key, items]) => (
             <label className="grid min-w-0 gap-1 text-sm" key={key}>
               {labels[key]}
@@ -190,12 +190,12 @@ export function GuideList({ query }: { query: string }) {
           )}
         </div>
       </div>
-      <div className="my-2 flex min-h-11 flex-wrap items-center justify-between gap-2 text-sm">
+      <div className={catalogueStyles.resultLine}>
         <p role="status">
           {results.length} {results.length === 1 ? "kit" : "kits"}
         </p>
         {results.length > 0 && !!(count || sort || legacy || value("q")) && (
-          <button className="min-h-11 cursor-pointer font-semibold underline" onClick={() => update()}>
+          <button className={catalogueStyles.clear} onClick={() => update()}>
             Clear Filters
           </button>
         )}

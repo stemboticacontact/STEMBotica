@@ -343,34 +343,34 @@ export default function Reports({
           </button>
         </div>
         <p className={caption}>
-          The CSV contains the rows shown. Date filters use activation,
-          certificate activity, order date or stock and listing update,
-          depending on the report.
+          The CSV includes the rows shown. Date filters use the event date for each report.
         </p>
         {rows.length ? (
+          <>
+          <p className={caption + " lg:hidden"}>Scroll across the table to see all columns.</p>
           <div
-            className="overflow-x-auto rounded-lg border border-brand-primary/15"
+            className="min-w-0 overflow-x-auto overscroll-x-contain rounded-xl border border-brand-primary/20"
             tabIndex={0}
             role="region"
             aria-label={name + " report table"}
           >
-            <table className="w-full text-left text-sm">
+            <table className="w-full border-separate border-spacing-0 text-left text-sm tabular-nums">
               <thead className="bg-brand-primary-light">
                 <tr>
                   {report.headers.map((label) => (
-                    <th scope="col" className="px-3 py-2" key={label}>
+                    <th scope="col" className="border-b border-brand-primary/15 bg-brand-primary-light px-3 py-2.5 font-semibold first:sticky first:left-0 first:z-10" key={label}>
                       {label}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-brand-primary/10">
+              <tbody>
                 {rows.map((row, index) => (
-                  <tr key={index}>
+                  <tr key={index} className="group odd:bg-white even:bg-brand-primary-light/35">
                     {row.map((cell, column) => (
                       <td
                         key={column}
-                        className="min-w-24 break-words px-3 py-2 align-top"
+                        className="min-w-24 border-b border-brand-primary/10 px-3 py-2.5 align-top group-last:border-b-0 first:sticky first:left-0 first:min-w-32 first:bg-white first:font-medium group-even:first:bg-[#f5f8f4]"
                       >
                         {cell}
                       </td>
@@ -380,6 +380,7 @@ export default function Reports({
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <Empty>No report rows match this selection.</Empty>
         )}
