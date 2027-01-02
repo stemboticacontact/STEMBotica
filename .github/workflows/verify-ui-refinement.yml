@@ -1,0 +1,87 @@
+name: Verify Part 8.9A regression suites
+on:
+  push:
+    branches: [test/part-8-9a]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - check_ui_refinement
+          - check_checkout_preview
+          - check_post_purchase
+          - check_student
+          - check_student_services
+          - check_lesson
+          - check_assessments
+          - check_school_admin
+          - check_school_services
+          - check_platform_admin
+          - check_course_administration
+          - check_platform_operations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: python3 -m pip install playwright==1.55.0
+      - name: Run preview browser suite
+        env:
+          SUITE: ${{ matrix.suite }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          export CHROMIUM_PATH=$(which google-chrome)
+          npm run preview:student > /tmp/stembotica-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 45); do
+            if curl -fsS --max-time 15 http://127.0.0.1:3055/dashboard/student/ >/dev/null; then break; fi
+            sleep 2
+          done
+          python3 "scripts/$SUITE.py" || { tail -60 /tmp/stembotica-preview.log; exit 1; }
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        suites:
+          - 'smoke check_public check_contact'
+          - 'check_accounts check_about check_schools'
+          - 'check_checkout_gate check_student_gate check_platform_admin_gate check_post_purchase_gate'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/*.mjs
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /STEMBotica
+      - run: python3 -m pip install playwright==1.55.0
+      - name: Exercise the production export
+        env:
+          SUITES: ${{ matrix.suites }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          export CHROMIUM_PATH=$(which google-chrome)
+          mkdir -p /tmp/pages
+          ln -s "$PWD/out" /tmp/pages/STEMBotica
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/pages >/tmp/pages.log 2>&1 &
+          sleep 2
+          failures=0
+          for suite in $SUITES; do
+            python3 "scripts/$suite.py" http://127.0.0.1:8765/STEMBotica/ || failures=$((failures+1))
+          done
+          test "$failures" -eq 0
