@@ -1,0 +1,37 @@
+name: Verify live Part 8.9A
+on:
+  push:
+    branches: [test/part-8-9a-live]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install playwright==1.55.0
+      - name: Wait for the Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for attempt in $(seq 1 52); do
+            merged=$(gh pr view 67 --json mergeCommit --jq '.mergeCommit.oid // empty' 2>/dev/null || true)
+            if [ -n "$merged" ] && gh run list --commit "$merged" --workflow pages.yml --json conclusion --jq '.[].conclusion' | grep -qx success; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - name: Verify live navigation, keyboard flows and release gates
+        env:
+          PUBLIC_BASE: https://stemboticacontact.github.io/STEMBotica/
+          PYTHONUNBUFFERED: '1'
+        run: |
+          export CHROMIUM_PATH=$(which google-chrome)
+          python3 scripts/check_public.py "$PUBLIC_BASE"
+          python3 scripts/check_checkout_gate.py "$PUBLIC_BASE"
+          python3 scripts/check_post_purchase_gate.py "$PUBLIC_BASE"
+          python3 scripts/check_student_gate.py "$PUBLIC_BASE"
+          python3 scripts/check_platform_admin_gate.py "$PUBLIC_BASE"
