@@ -29,6 +29,9 @@ def verify(page, width):
     visit("/dashboard/student/?preview=personal&learn=course-intro-robotics")
     lesson = page.locator("#lesson-title")
     expect(lesson).to_have_text("Testing the ultrasonic sensor")
+    page.wait_for_function("document.querySelector('video').readyState >= 1")
+    page.locator("video").dispatch_event("waiting")
+    expect(page.get_by_text("Loading video…", exact=True)).to_be_hidden()
     if width < 1024:
         curriculum = page.locator("details").filter(has_text="Course Curriculum")
         summary = curriculum.locator("summary")

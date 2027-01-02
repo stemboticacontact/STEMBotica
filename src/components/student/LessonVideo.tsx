@@ -70,7 +70,9 @@ export function LessonVideo({
           setLoading(false);
           setFailed(false);
         }}
-        onWaiting={() => setLoading(true)}
+        onWaiting={(event) => {
+          if (!event.currentTarget.paused) setLoading(true);
+        }}
         onPlaying={() => {
           setLoading(false);
           setFailed(false);
@@ -95,7 +97,11 @@ export function LessonVideo({
         }}
         onTimeUpdate={(e) => savePosition(e.currentTarget.currentTime)}
         onSeeked={(e) => savePosition(e.currentTarget.currentTime)}
-        onPause={(e) => savePosition(e.currentTarget.currentTime)}
+        onPause={(event) => {
+          const media = event.currentTarget;
+          savePosition(media.currentTime);
+          if (media.readyState >= HTMLMediaElement.HAVE_METADATA) setLoading(false);
+        }}
         onEnded={() => {
           savePosition(0);
           onEnd();
