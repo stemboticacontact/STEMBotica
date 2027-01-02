@@ -12,6 +12,7 @@ import {
   secondary,
   Select,
 } from "../ui";
+import { PaymentBadge } from "@/components/ui/PaymentBadge";
 import { Text } from "../studio/Fields";
 import {
   advanceShipping,
@@ -133,16 +134,18 @@ export default function Orders({
                       {payments ? item.payment.reference : item.id}
                     </p>
                     <p className={caption}>
-                      {item.customer} · {money(orderTotal(item))} ·{" "}
-                      {item.payment.state}
+                      {item.customer} · {money(orderTotal(item))}
                     </p>
-                    <p className={caption}>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <PaymentBadge state={item.payment.state} />
+                      <p className={caption}>
                       {payments
                         ? item.payment.reconciled
                           ? "Reconciled in preview"
                           : "Unreconciled"
                         : (item.shipping?.state ?? "Digital order")}
-                    </p>
+                      </p>
+                    </div>
                   </div>
                 </button>
               </li>

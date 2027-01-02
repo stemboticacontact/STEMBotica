@@ -5,14 +5,14 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { relevance, type PublicCourse } from "@/data/catalogue";
 import { release } from "@/data/release";
-import { siteStyles } from "@/lib/siteStyles";
+import { catalogueStyles, formControl, siteStyles } from "@/lib/siteStyles";
 import { catalogueKeys, filterKeys } from "./catalogueKeys";
 import { CatalogueCard, hardwareLabels } from "./CatalogueCard";
 
 const categoryOrder = ["Coding", "Electronics", "Robotics", "AI", "IoT", "STEM Basics"];
 const topic = (name: string) => (name === "Arduino" ? "Electronics" : name);
 const topics = (c: PublicCourse) => [c.category, ...(c.additionalCategories ?? [])].map(topic);
-const control = "min-h-11 rounded-xl border border-[#cedbd3] bg-white px-3 text-sm text-[#183D35]";
+const control = formControl;
 const prices = { "under-1000": "Under ₹1,000", "1000-1500": "₹1,000 – ₹1,500", "over-1500": "Over ₹1,500" };
 
 export function CoursesCatalogClient({ courses }: { courses: PublicCourse[] }) {
@@ -95,14 +95,14 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
         </div>
         {multiple && (
           <div className="relative lg:w-72 lg:shrink-0">
-            <Search aria-hidden className="absolute left-4 top-3.5 size-4 text-slate-500" />
+            <Search aria-hidden className="pointer-events-none absolute left-4 top-3.5 size-4 text-slate-500" />
             <input
               type="search"
               aria-label="Search courses"
               placeholder="Search courses"
               value={search}
               onChange={(e) => update("q", e.target.value)}
-              className={control + " w-full pl-10 text-base lg:text-sm"}
+              className={catalogueStyles.search}
               id="catalogue-search"
             />
           </div>
@@ -110,7 +110,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
       </div>
       {multiple && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className={catalogueStyles.toolbar}>
             <div className="flex flex-wrap gap-2">
               {categories.length > 1 &&
                 ["", ...categories].map((topic) => (
@@ -118,7 +118,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
                     key={topic}
                     aria-pressed={category === topic}
                     onClick={() => update("category", topic)}
-                    className="min-h-11 cursor-pointer rounded-full border border-[#cedbd3] bg-white px-3 text-sm font-medium hover:border-[#183D35] aria-pressed:border-[#183D35] aria-pressed:bg-[#183D35] aria-pressed:text-white"
+                    className={catalogueStyles.category}
                   >
                     {topic || "All"}
                   </button>
@@ -132,7 +132,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
                   onClick={() => setOpen(!open)}
                   className={
                     control +
-                    " inline-flex cursor-pointer items-center gap-2 font-medium hover:border-[#183D35]"
+                    " inline-flex items-center gap-2 font-semibold text-brand-primary hover:border-brand-primary aria-expanded:border-brand-primary aria-expanded:bg-brand-primary-light"
                   }
                 >
                   <SlidersHorizontal size={16} aria-hidden />
@@ -159,9 +159,9 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
             </div>
           </div>
           <div hidden={!open} id="catalogue-options">
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className={catalogueStyles.options}>
               {levels.length > 1 && (
-                <label className="grid flex-1 gap-1 text-sm">
+                <label className="grid min-w-0 gap-1 text-sm">
                   Difficulty
                   <select className={control} value={level} onChange={(e) => update("level", e.target.value)}>
                     <option value="">All levels</option>
@@ -172,7 +172,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
                 </label>
               )}
               {hardware.length > 1 && (
-                <label className="grid flex-1 gap-1 text-sm">
+                <label className="grid min-w-0 gap-1 text-sm">
                   Hardware
                   <select
                     className={control}
@@ -189,7 +189,7 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
                 </label>
               )}
               {priced && (
-                <label className="grid flex-1 gap-1 text-sm">
+                <label className="grid min-w-0 gap-1 text-sm">
                   Course price
                   <select className={control} value={price} onChange={(e) => update("price", e.target.value)}>
                     <option value="">Any price</option>
@@ -203,13 +203,13 @@ export function CatalogueView({ courses, query }: { courses: PublicCourse[]; que
               )}
             </div>
           </div>
-          <div className="my-2 flex min-h-11 flex-wrap items-center justify-between gap-2 text-sm">
+          <div className={catalogueStyles.resultLine}>
             <p role="status">
               {results.length} {results.length === 1 ? "course" : "courses"}
               {stage && ` · ${stage}`}
             </p>
             {results.length > 0 && !!(count || category || search || stage || sort) && (
-              <button className="min-h-11 cursor-pointer font-semibold underline" onClick={() => update()}>
+              <button className={catalogueStyles.clear} onClick={() => update()}>
                 Clear Filters
               </button>
             )}

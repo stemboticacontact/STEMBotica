@@ -129,7 +129,7 @@ export function AssessmentPanel({
               ))}
             </nav>
           )}
-          <p className="text-xs font-medium text-slate-600">
+          <p className="text-sm font-medium text-slate-600" aria-live="polite">
             Question {index + 1} of {total} · {answered} answered
           </p>
           <fieldset className="space-y-2">
@@ -140,7 +140,7 @@ export function AssessmentPanel({
             {question.options.map((label, option) => (
               <label
                 key={label}
-                className="flex min-h-11 items-center gap-3 rounded-lg border border-brand-primary/15 bg-white p-2.5 text-sm has-checked:border-brand-primary"
+                className="flex min-h-11 items-center gap-3 rounded-lg border border-brand-primary/15 bg-white p-2.5 text-sm has-checked:border-brand-primary has-checked:bg-brand-primary-light has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-primary"
               >
                 <input
                   className="size-4 shrink-0 accent-[#183d35]"

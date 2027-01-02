@@ -2,6 +2,11 @@
 
 This is the technical handoff record. See [Changelog](CHANGELOG.md) for changes visible to visitors and [Tasks](TASKS.md) for remaining work.
 
+## 2027-01-02 · UI-REFINEMENT · Codex Cloud
+
+- Part 8.9A from `f88f125`. [The frontend audit](UI_AUDIT.md) covers the public site, purchasing, student learning and administration. The refinement aligns form controls, calls to action, badges and dialog behavior. It also improves catalogue filters, checkout review focus, mobile curriculum, order history and report tables.
+- The task branch is `ui/part-8-9a`. The pull request records browser regression results, Pages deployment and live verification. Existing release rules, approved pricing, teaching content and certificate artwork retain their established review process.
+
 ## 2027-01-02 · POST-PURCHASE · Codex Cloud
 
 - Part 8.8B from `5ac8b19`. Added four fictional payment outcomes and contextual confirmation, personal My Orders, shipment milestones, sample PDF receipts, support links and manual 12-month renewal. Progress and earned certificates are retained. The public payment result and student workspaces remain gated.

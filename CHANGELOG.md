@@ -2,6 +2,10 @@
 
 This file records public-facing website changes. See [Development log](DEVELOPMENT_LOG.md) for implementation details and [Tasks](TASKS.md) for upcoming work.
 
+## Part 8.9A
+
+- Aligned course and kit filters, support and account fields, and keyboard focus in shared dialogs. Improved checkout review placement, mobile curriculum and order history, and administrative report readability.
+
 ## 2026-12-30
 
 - Added a public certificate ID and QR landing page. Live verification awaits the certificate service.

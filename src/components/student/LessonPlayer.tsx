@@ -29,6 +29,8 @@ import { assessmentResult, courseCompletion } from "./course-completion";
 import { recordResult, type Assessment } from "./assessment-data";
 import { CourseCompletion } from "./CourseCompletion";
 
+import { actionStyles } from "@/lib/siteStyles";
+
 const kinds = {
   video: { label: "Video", icon: PlayCircle },
   practical: { label: "Practical", icon: FlaskConical },
@@ -39,7 +41,7 @@ const panel = "rounded-2xl border border-[#183d35]/10 bg-white p-4 shadow-sm sm:
 const secondary =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#183d35]/20 px-3 text-sm font-semibold hover:bg-brand-primary-light disabled:opacity-45";
 const primary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b84708] px-4 text-sm font-semibold text-white hover:bg-[#953a07]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold " + actionStyles.purchase;
 
 export function LessonPlayer({
   course,
@@ -57,6 +59,7 @@ export function LessonPlayer({
   const lessons = modules.flatMap((module) => module.lessons);
   const [record, setRecord] = useState(() => loadProgress(storageKey));
   const liveRecord = useRef(record);
+  const mobileCurriculum = useRef<HTMLDetailsElement>(null);
   const [active, setActive] = useState(() => {
     const initial = lessons.findIndex(
       (lesson) =>
@@ -130,6 +133,7 @@ export function LessonPlayer({
     expand((previous) =>
       previous.includes(destinationModule.title) ? previous : [...previous, destinationModule.title],
     );
+    if (mobileCurriculum.current) mobileCurriculum.current.open = false;
     requestAnimationFrame(() => heading.current?.focus());
   }
   function submitAssessment(item: Assessment, score: number) {
@@ -181,7 +185,7 @@ export function LessonPlayer({
                 return (
                   <li key={item.id}>
                     <button
-                      className="flex min-h-12 w-full items-center gap-2 rounded-lg p-2 text-left text-sm hover:bg-brand-primary-light aria-[current=step]:bg-brand-primary-light disabled:text-slate-600"
+                      className="flex min-h-12 w-full items-center gap-2 rounded-lg p-2 text-left text-sm border border-transparent hover:bg-brand-primary-light aria-[current=step]:border-brand-primary/25 aria-[current=step]:bg-brand-primary-light disabled:text-slate-600"
                       disabled={isLocked}
                       aria-current={item.id === lesson.id ? "step" : undefined}
                       onClick={() => navigate(lessons.indexOf(item))}
@@ -267,6 +271,17 @@ export function LessonPlayer({
               overviewHref={"/courses/" + info.slug + "/#overview"}
             />
           )}
+          <details
+            ref={mobileCurriculum}
+            className="group rounded-xl border border-brand-primary/20 bg-white lg:hidden"
+          >
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-semibold text-brand-primary [&::-webkit-details-marker]:hidden">
+              <BookOpen size={18} aria-hidden />
+              Course Curriculum
+              <ChevronDown size={16} aria-hidden className="ml-auto shrink-0 group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-brand-primary/10 p-3">{curriculum("mobile")}</div>
+          </details>
           <section className={panel + " space-y-5"} aria-labelledby="lesson-title">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -366,7 +381,7 @@ export function LessonPlayer({
                   : "Pass the assessment to mark this lesson complete."}
               </p>
             )}
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#183d35]/10 pt-4">
+            <div className="grid grid-cols-2 items-center gap-2 border-t border-brand-primary/10 pt-4 sm:flex sm:flex-wrap">
               <button className={secondary} disabled={active === 0} onClick={() => navigate(active - 1)}>
                 <ArrowLeft size={15} aria-hidden />
                 Previous Lesson
@@ -381,7 +396,7 @@ export function LessonPlayer({
               </button>
               {lesson.kind !== "assessment" && (!completed.has(lesson.id) || next) && (
                 <button
-                  className={primary + " disabled:opacity-45"}
+                  className={primary + " col-span-2 sm:ml-auto disabled:opacity-45"}
                   disabled={!canComplete}
                   onClick={() => finish()}
                 >
@@ -418,10 +433,7 @@ export function LessonPlayer({
               {announcement}
             </p>
           </section>
-          <details className={panel + " lg:hidden"}>
-            <summary className="cursor-pointer font-semibold">Course Curriculum</summary>
-            <div className="mt-4">{curriculum("mobile")}</div>
-          </details>
+
           {!showOverview && (lesson.kind === "assessment" || completion.complete) && (
             <CourseCompletion
               state={completion}
@@ -439,7 +451,7 @@ export function LessonPlayer({
         </div>
         <aside
           id="desktop-curriculum"
-          className={(collapsed ? "hidden" : "hidden lg:block") + " " + panel + " min-w-0"}
+          className={(collapsed ? "hidden" : "hidden lg:block") + " " + panel + " min-w-0 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"}
         >
           <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
             <BookOpen aria-hidden size={19} />

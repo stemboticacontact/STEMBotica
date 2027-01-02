@@ -1,18 +1,19 @@
 import Link from "next/link";
 import React from "react";
+import { actionStyles } from "@/lib/siteStyles";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#B84B0B] text-white hover:bg-[#C44D08] shadow-sm focus-visible:outline-[#F47719]",
+    actionStyles.purchase + " shadow-sm",
   secondary:
-    "bg-[#183D35] text-white hover:bg-[#102D27] shadow-sm focus-visible:outline-[#183D35]",
+    actionStyles.solid + " shadow-sm",
   outline:
-    "border border-[#183D35] text-[#183D35] bg-white hover:bg-[#EAF0E9] focus-visible:outline-[#183D35]",
+    actionStyles.outline,
   ghost:
-    "text-slate-700 hover:bg-slate-100 hover:text-[#183D35] focus-visible:outline-[#183D35]",
+    "text-slate-700 hover:bg-slate-100 hover:text-brand-primary",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

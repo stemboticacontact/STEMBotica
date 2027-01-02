@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
+
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 export function Modal({
@@ -7,44 +8,67 @@ export function Modal({
   children,
   close,
   style = "m-auto max-w-xl rounded-2xl",
+  closeLabel = "Close",
+  focusInput = true,
+  dismissOnBackdrop = true,
 }: {
   label: string;
   children: ReactNode;
   close: () => void;
   style?: string;
+  closeLabel?: string;
+  focusInput?: boolean;
+  dismissOnBackdrop?: boolean;
 }) {
+  const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
+  const backdropPress = useRef(false);
   useEffect(() => {
     const dialog = ref.current!;
     const opener = document.activeElement;
     dialog.showModal();
-    dialog.querySelector("input")?.focus();
+    if (focusInput) dialog.querySelector("input:not([disabled])")?.focus();
     return () => {
       dialog.close();
-      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+      if (opener instanceof HTMLElement && opener.isConnected)
+        opener.focus({ preventScroll: true });
     };
-  }, []);
+  }, [focusInput]);
+
   return (
     <dialog
       ref={ref}
-      aria-label={label}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === ref.current) close();
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
       }}
-      className={`w-[94vw] max-h-[92dvh] overflow-y-auto bg-white text-slate-900 shadow-xl ${style}`}
+      onPointerDown={(event) => {
+        backdropPress.current = event.target === ref.current;
+      }}
+      onClick={(event) => {
+        if (dismissOnBackdrop && backdropPress.current && event.target === ref.current)
+          close();
+      }}
+      className={
+        "w-[94vw] max-h-[92dvh] overflow-y-auto overscroll-contain border border-brand-primary/15 bg-white text-slate-900 shadow-xl " +
+        style
+      }
     >
       <div className="p-4 sm:p-6">
-        <div className="mb-3 flex items-center justify-between gap-2 font-bold text-brand-primary">
-          {label}
+        <header className="mb-4 flex items-start justify-between gap-3 border-b border-brand-primary/10 pb-3">
+          <h2 id={titleId} className="my-auto text-lg font-bold leading-snug text-brand-primary">
+            {label}
+          </h2>
           <button
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-primary-light"
+            type="button"
+            className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-primary-light text-brand-primary hover:bg-brand-secondary-light"
             onClick={close}
-            aria-label="Close"
+            aria-label={closeLabel}
           >
-            <X size={20} />
+            <X size={20} aria-hidden />
           </button>
-        </div>
+        </header>
         {children}
       </div>
     </dialog>

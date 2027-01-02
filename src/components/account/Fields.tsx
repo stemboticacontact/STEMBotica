@@ -1,5 +1,6 @@
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { formControl } from "@/lib/siteStyles";
 import { useState, type ComponentProps } from "react";
 
 export const link =
@@ -46,7 +47,7 @@ function Field({
           id={name}
           name={name}
           type={visible ? "text" : type}
-          className={`min-h-11 w-full rounded-xl border border-slate-400 px-3 text-base text-slate-900 aria-invalid:border-red-700 ${secret ? "pr-12" : ""} ${name === "otp" ? "text-center text-2xl tracking-[.45em]" : ""}`}
+          className={`${formControl} w-full ${secret ? "pr-12" : ""} ${name === "otp" ? "text-center text-2xl tracking-[.45em] sm:text-2xl" : ""}`}
           aria-invalid={!!errors[name]}
           aria-describedby={name + "-hint"}
           {...props}
@@ -54,11 +55,11 @@ function Field({
         {secret && (
           <button
             type="button"
-            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-brand-primary"
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-brand-primary hover:bg-brand-primary-light"
             aria-label={(visible ? "Hide " : "Show ") + label.toLowerCase()}
             onClick={() => show(!visible)}
           >
-            {visible ? <EyeOff size={19} /> : <Eye size={19} />}
+            {visible ? <EyeOff size={19} aria-hidden /> : <Eye size={19} aria-hidden />}
           </button>
         )}
       </div>

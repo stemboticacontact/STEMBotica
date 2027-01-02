@@ -11,7 +11,8 @@ import {
   primary,
   secondary,
 } from "../commerce/CommerceSummary";
-import { OrderDetails, orderDate, PaymentBadge } from "./OrderDetails";
+import { PaymentBadge } from "@/components/ui/PaymentBadge";
+import { OrderDetails, orderDate } from "./OrderDetails";
 
 export function OrderHistory({
   orders,
@@ -91,24 +92,24 @@ export function OrderHistory({
           key={item.reference}
           className={
             panel +
-            " grid items-center gap-3 sm:grid-cols-[1.25fr_1.2fr_.75fr_auto]"
+            " grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[1.35fr_1.2fr_.75fr_auto]"
           }
         >
           <div>
-            <p className="font-bold text-brand-primary">{item.reference}</p>
+            <p className="break-words font-bold text-brand-primary">{item.reference}</p>
             <p className={muted}>{orderDate(item.date)}</p>
           </div>
-          <p className={muted}>
+          <p className={muted + " col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto"}>
             {orderKind(item)} · {item.lines.length}{" "}
             {item.lines.length === 1 ? "item" : "items"}
             <br />
-            {money(item.total)}
+            <strong className="font-semibold tabular-nums text-brand-primary">{money(item.total)}</strong>
           </p>
-          <div>
+          <div className="col-start-2 row-start-1 justify-self-end sm:col-start-auto sm:row-start-auto sm:justify-self-start">
             <PaymentBadge state={item.payment} />
           </div>
           <Link
-            className={secondary + " justify-self-start"}
+            className={secondary + " col-start-2 row-start-2 justify-self-end sm:col-start-auto sm:row-start-auto"}
             href={orderHref(item.reference, scenario)}
             aria-label={"View order " + item.reference}
           >

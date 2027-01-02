@@ -1,4 +1,5 @@
 "use client";
+import { formControl } from "@/lib/siteStyles";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -31,7 +32,7 @@ const fields = [
   ["Approximate student count", "number", "off", false],
 ] as const;
 const control =
-  "mt-1.5 block min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-base font-normal text-slate-900";
+  formControl + " mt-1.5 block w-full";
 function localToday() {
   const now = new Date();
   return [

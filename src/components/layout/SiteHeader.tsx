@@ -34,6 +34,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search courses and STEM kits"
+              aria-haspopup="dialog"
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#183D35] cursor-pointer"
             >
               <Search className="h-5 w-5" />
@@ -47,7 +48,7 @@ export function SiteHeader() {
               >
                 <ShoppingCart className="h-5 w-5" />
                 {cartCount > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B84B0B] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-action px-1 text-[10px] font-bold text-white">
                     {cartCount}
                   </span>
                 )}
@@ -59,6 +60,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label={t.nav.openMenu}
+              aria-haspopup="dialog"
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" />

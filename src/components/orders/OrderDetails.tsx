@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download, ExternalLink, Mail, Package } from "lucide-react";
+import { PaymentBadge } from "@/components/ui/PaymentBadge";
 import { siteConfig } from "@/data/site";
 import {
   orderShipment,
@@ -15,26 +16,6 @@ export const orderDate = (date: string) =>
     dateStyle: "medium",
     timeZone: "UTC",
   }).format(new Date(date));
-const tones = {
-  Successful: "bg-brand-primary-light text-brand-primary",
-  Pending: "bg-amber-100 text-amber-950",
-  Failed: "bg-red-100 text-red-950",
-  Cancelled: "bg-slate-100 text-slate-800",
-};
-
-export function PaymentBadge({ state }: { state: SampleOrder["payment"] }) {
-  return (
-    <span
-      className={
-        "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold " +
-        tones[state]
-      }
-    >
-      {state}
-    </span>
-  );
-}
-
 export function orderSupport(reference: string) {
   return (
     "mailto:" +

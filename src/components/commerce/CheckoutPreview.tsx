@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -81,6 +81,7 @@ export default function CheckoutPreview() {
   const quote = useQuote(delivery);
   const [checked, setChecked] = useState(false);
   const [reviewed, setReviewed] = useState("");
+  const handoffHeading = useRef<HTMLHeadingElement>(null);
   const errors = checked ? checkoutErrors(details, physical) : {};
   const reviewKey = JSON.stringify([
     details,
@@ -156,7 +157,10 @@ export default function CheckoutPreview() {
     );
     // A future authenticated server endpoint will exchange the validated intent for
     // a hosted-session URL. This preview neither sends nor stores the intent.
-    if (intent) setReviewed(reviewKey);
+    if (intent) {
+      setReviewed(reviewKey);
+      requestAnimationFrame(() => handoffHeading.current?.focus());
+    }
   }
 
   return (
@@ -289,7 +293,7 @@ export default function CheckoutPreview() {
                   {Object.entries(previewDelivery).map(([method, option]) => (
                     <label
                       key={method}
-                      className="flex min-h-11 items-center gap-3 rounded-xl border border-brand-secondary px-3 text-sm"
+                      className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-brand-primary/25 px-3 text-sm has-checked:border-brand-primary has-checked:bg-brand-primary-light"
                     >
                       <input
                         type="radio"
@@ -314,20 +318,45 @@ export default function CheckoutPreview() {
             )}
           </form>
         )}
+
+      </div>
+      <aside
+        className={panel + " min-w-0 space-y-4"}
+        aria-label="Order summary"
+      >
+        <h2 className="text-lg font-bold text-brand-primary">Order summary</h2>
+        <PriceChanges quote={quote} />
+        <CartItems compact />
+        <CouponForm />
+        <Totals quote={quote} />
+        {personal && reviewed !== reviewKey && (
+          <button
+            type="submit"
+            form="preview-checkout-details"
+            disabled={quote.blocked || !!quote.changed.length}
+            className={primary + " w-full"}
+          >
+            Review payment handoff <ArrowRight size={16} aria-hidden />
+          </button>
+        )}
         {personal &&
           reviewed === reviewKey &&
           !quote.blocked &&
           !quote.changed.length && (
             <section
-              className={panel + " border-brand-primary bg-brand-primary-light"}
-              role="status"
+              className="space-y-2 rounded-xl border border-brand-primary/20 bg-brand-primary-light p-4"
+              aria-labelledby="payment-handoff-title"
             >
-              <h2 className="font-bold text-brand-primary">
+              <h3
+                ref={handoffHeading}
+                id="payment-handoff-title"
+                tabIndex={-1}
+                className="scroll-mt-2 font-bold text-brand-primary"
+              >
                 Payment handoff preview ready
-              </h2>
+              </h3>
               <p className={muted}>
-                The amount has been reviewed. A hosted payment gateway is
-                unavailable in this preview. Your cart stays open.
+                Choose an outcome to preview the payment result.
               </p>
               <div
                 className="mt-3 space-y-2"
@@ -351,7 +380,7 @@ export default function CheckoutPreview() {
                 </label>
                 <button
                   type="button"
-                  className={secondary}
+                  className={primary + " w-full"}
                   disabled={!outcome}
                   onClick={() => {
                     if (!outcome || reviewed !== reviewKey || !personal) return;
@@ -383,26 +412,6 @@ export default function CheckoutPreview() {
               </div>
             </section>
           )}
-      </div>
-      <aside
-        className={panel + " min-w-0 space-y-4"}
-        aria-label="Order summary"
-      >
-        <h2 className="text-lg font-bold text-brand-primary">Order summary</h2>
-        <PriceChanges quote={quote} />
-        <CartItems compact />
-        <CouponForm />
-        <Totals quote={quote} />
-        {personal && (
-          <button
-            type="submit"
-            form="preview-checkout-details"
-            disabled={quote.blocked || !!quote.changed.length}
-            className={primary + " w-full"}
-          >
-            Review payment handoff <ArrowRight size={16} aria-hidden />
-          </button>
-        )}
         {(quote.blocked || !!quote.changed.length) && (
           <p className={muted}>
             Resolve unavailable items or accept updated prices before
